@@ -23,7 +23,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 interface ServicesGridProps {
   showAll?: boolean
-  columns?: 2 | 3 | 5
+  columns?: 2 | 3 | 4 | 5
   className?: string
 }
 
@@ -37,6 +37,7 @@ export function ServicesGrid({
   const gridCols = {
     2: 'md:grid-cols-2',
     3: 'md:grid-cols-2 lg:grid-cols-3',
+    4: 'md:grid-cols-2 lg:grid-cols-4',
     5: 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5',
   }
 

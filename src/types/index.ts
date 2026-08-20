@@ -89,6 +89,8 @@ export type Industry =
   | 'education'
   | 'logistics'
   | 'energy'
+  | 'enterprise'
+  | 'proptech'
 
 export type BlogCategory =
   | 'ai-ml'
