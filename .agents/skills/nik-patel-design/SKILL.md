@@ -1,6 +1,6 @@
 ---
 name: nik-patel-design
-description: Design, extend or review Nik-Patel.com and its personal design system. Use for original SVG icons, visual identity, tokens, typography, spacing, interface states, the kite, Blog, Lens, Pursuits, Contact, Markdown reading layouts and Polished / Raw diagrams. Scope this to Nik Patel’s personal site and its reusable assets. Skip unrelated company sites, infrastructure and prose-only edits.
+description: Design, extend or review Nik-Patel.com and its personal design system. Use for original SVG icons, visual identity, tokens, typography, spacing, interface states, the kite, Blog, Lens, Pursuits, Contact, Markdown reading layouts, Polished / Raw diagrams and production checks for these components. Scope this to Nik Patel’s personal site and its reusable assets. Skip unrelated company sites, infrastructure and prose-only edits.
 ---
 
 # Nik Patel design
@@ -32,7 +32,14 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - Keep the section title in words. Use the entries layout for Blog, Lens and Pursuits. Draw beside the individual entry when it helps a reader recognize a subject. Leave unfamiliar subjects in type. Use the smaller Blog heading token. Check a long title at phone width.
 - Use inline SVG with `currentColor`. Reuse the existing outline for color variations. Check the copied and saved artwork. Use `destinationLinks` for homepage navigation. At container widths up to 40rem, show just the four icons with red details. Above 40rem, show the words. Preserve link names in HTML and Markdown and reveal them on focus, press and hover. Keep comparison controls in the guide.
 - Show a finished diagram first. Offer Raw in one tap above it when a real draft adds insight. Provide Compare on suitable desktops, with keyboard access. Preserve the disclosure fallback. Use consecutive Markdown images titled `Polished` and `Raw` as shown in the guide. Never fabricate raw notes, handwriting or personal claims. Identify an illustrative study as such.
-- Keep the guide and production build separate. Preserve useful Markdown, canonical links and the existing discovery files. Keep private drafts, the signature master, credentials and private preview links out of the public repository.
+- Keep guide controls and experiments out of production. The site imports approved modules from the design system. Preserve useful Markdown, canonical links and the existing discovery files. Keep private drafts, the signature master, credentials and private preview links out of the public repository.
+
+## Follow the release path
+
+- The production entry is `scripts/build-personal-site.mjs`. It reads the opening of `content/profile.md` and renders the signed homepage. Use `public/nik-signature.webp` for the web. Keep the master private. Leave `src/pages/personal/home.html` to the generator.
+- For Blog use `content/posts/` and the publication checks in `PERSONAL-SITE.md`. For Lens and Pursuits edit one Markdown file per entry in `content/lens/` or `content/pursuits/`. Keep file names stable for links and copy actions. Use `scripts/collections.mjs` for editorial icon assignments.
+- Keep the guide unsigned. Check that the built homepage, reading pages and contact panel use the same approved components as the guide. Preview content and comparison controls stay out of the public build. Do not infer permission to publish drafts from a design approval.
+- Keep the existing 4.6 second kite breeze. Make new motion options opt-in examples until selected. Check the still state with reduced motion, the keyboard path, and the layout without scripts.
 
 ## Record a decision
 
@@ -44,6 +51,6 @@ Keep proposals in the guide and out of approved decisions. Approval of a process
 
 Use the repository's Node version. Install missing dependencies with `npm ci` in each affected package. Run `npm test --prefix design-system`. Serve the built guide with `python3 -m http.server 4174 --bind 127.0.0.1 --directory design-system/dist` and inspect `/design/` when changing visible work.
 
-Check phone and desktop widths, keyboard focus, reduced motion, the no-script path, copy feedback and meaningful failure states as applicable. Inspect the Markdown counterpart. For a guide-only change, check that production output stays unchanged. Follow the root repository checks for a PR.
+Check phone and desktop widths, keyboard focus, reduced motion, the no-script path, copy feedback and meaningful failure states as applicable. Inspect the Markdown counterpart. Run `npm run test:content` and `npm run build` from the root for shared code. Check `npm run preview` at phone and desktop widths. Test Contact with Escape and without JavaScript. For a guide-only change, check that production output stays unchanged. Follow the root repository checks for a PR.
 
 Report the design choice, where to see it, relevant checks and any open decision. Keep publication, merging and deployment separate from design review.

@@ -8,7 +8,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
-| [Icons](#icons) | Original editorial drawings, controls and service logos | Growth policy approved. Drawings in review |
+| [Icons](#icons) | Original editorial drawings, controls and service logos | Approved navigation and entry placement. Review new drawings individually |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
@@ -28,7 +28,7 @@ python3 -m http.server 4174 --bind 127.0.0.1 --directory design-system/dist
 
 Open [the guide](http://127.0.0.1:4174/design/) and try [the icon library](http://127.0.0.1:4174/design/#icons) or [the diagram reveal](http://127.0.0.1:4174/design/#humanity). Try the email copy button, keyboard navigation and Escape. The first three navigation links jump to the relevant patterns in the guide. Contact opens a working dialog with a standalone fallback.
 
-The guide builds separately from the website. Running `npm run build --prefix design-system` updates only the ignored `design-system/dist/` folder. Serve that directory as its own root. The production site continues to use its [existing publishing workflow](../PERSONAL-SITE.md).
+The guide builds separately from the website. The [production generator](../scripts/build-personal-site.mjs) imports the shared components, writes the tokens and selects the styles and scripts needed by each page. Check the website too when changing shared code. Running `npm run build --prefix design-system` updates only the ignored `design-system/dist/` folder. Serve that directory as its own root. The production site continues to use its [existing publishing workflow](../PERSONAL-SITE.md).
 
 | Change | Source |
 | --- | --- |
@@ -63,7 +63,7 @@ Keep unapproved options in the guide. An approved growth policy decides when to 
 
 The vermilion kite above Lake Michigan connects Ahmedabad and Chicago. The handwritten mark has a tall N, a dot above the i and a single rising stroke joining the i and k. Preserve its proportions.
 
-The public guide uses the unsigned kite illustration. The 1536 × 1024 signature master stays outside the repository. The identity module supports a signed rendering when the host supplies the approved image at `/nik-ink.png`. Never commit the original drawing or private review links.
+The public guide uses the unsigned kite illustration. The 1536 × 1024 signature master stays outside the repository. The production homepage and essays use the 384 × 256 export in `public/nik-signature.webp`. Never commit the original drawing or private review links.
 
 ### Signature placement · approved
 

@@ -1,18 +1,18 @@
 import {icon} from './design/icons.mjs'
 import {breeze,thread} from '../public/kite-motion.js'
 
-// All placements use the approved PNG at its original aspect ratio. The
+// All placements use the web derivative at its original aspect ratio. The
 // viewport excludes only unmarked paper. Increase ink contrast at small sizes.
 const inkFilter = '<filter id="ink" color-interpolation-filters="sRGB"><feComponentTransfer>'+
   ['R','G','B'].map(channel=>'<feFunc'+channel+' type="linear" slope="2.4" intercept="-1.35"/>').join('')+
   '</feComponentTransfer></filter>'
-const mark='<image href="/nik-ink.png" width="1536" height="1024" filter="url(#ink)"/>'
+const mark='<image href="/nik-signature.webp" width="1536" height="1024" filter="url(#ink)"/>'
 export const signoff='<svg class="signoff" viewBox="422 98 814 778" role="img" aria-label="Signed, Nik" xmlns="http://www.w3.org/2000/svg"><defs>'+inkFilter+'</defs>'+mark+'</svg>'
 
 // Coordinates in the original 1536 × 1024 illustration. Only the tether
 // and kite move. Keep the ink, waterline and skyline in a fixed frame.
 const source='<image width="1536" height="1024" href="/kite.webp"/>'
-// The master is supplied separately when rendering a signed edition.
+// Signed pages use the small web export. The original stays private.
 export function renderSkyline({signed=false}={}){
   const link=signed
     ? '<g transform="translate(421.25 507) scale(.25)" clip-path="url(#signature)" class="hand">'+mark+'</g>'

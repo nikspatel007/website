@@ -39,7 +39,7 @@ Treat the second use as a review prompt. Grow with the work and avoid quotas. Fo
 | Controls | 24 units, 1.75 stroke | 16, 18 and 20 px inside a minimum 44 × 44 px target |
 | Services | Original logo proportions | 20 px, accessible service name and visible feedback |
 
-For reading titles, pass an optional `mark` key such as `photography` to the heading renderer. Try the subject beside the words at phone width and in the margin on desktop. Keep the same left edge for all body text. Compare with type alone. For other components use `icon('photography')` beside visible text. Keep decorative SVGs hidden from assistive technology. Give the parent a name when there is no visible text. Use `icon('photography',{file:true})` for the labeled standalone SVG. Keep presentation markup out of Markdown.
+For a published entry, map the stable filename in `scripts/collections.mjs` or use a matching Pursuits key. Leave an unfamiliar subject in type. Verify the actual link and its Markdown target in the production build. For reading titles, pass an optional `mark` key such as `photography` to the heading renderer. Try the subject beside the words at phone width and in the margin on desktop. Keep the same left edge for all body text. Compare with type alone. For other components use `icon('photography')` beside visible text. Keep decorative SVGs hidden from assistive technology. Give the parent a name when there is no visible text. Use `icon('photography',{file:true})` for the labeled standalone SVG. Keep presentation markup out of Markdown.
 
 ## Navigation and color
 

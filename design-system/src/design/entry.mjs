@@ -62,10 +62,10 @@ function picker(layout){
     ).join('')+'</fieldset>'
 }
 
-export function readingList({title,mark,items,collection=reviewRoute,files=collection,layout='entries',compare=false,links=false}){
+export function readingList({title,mark,items,collection=reviewRoute,files=collection,layout='entries',compare=false,links=false,outDir='dist'}){
   if(!modes.includes(layout))throw Error('Unknown reading layout')
   checkDirectory(files)
-  const dir='dist'+files
+  const dir=outDir+files
   if(!links)mkdirSync(dir,{recursive:true})
   const keys=new Set()
   const blocks=items.map(item=>{

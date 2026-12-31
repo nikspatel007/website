@@ -1,4 +1,4 @@
 interface:
   display_name: "Nik Patel Design"
-  short_description: "Design icons, pages and diagrams for Nik-Patel.com"
-  default_prompt: "Use $nik-patel-design to extend the Nik-Patel.com design system. Check the existing patterns, show the result in context and verify the change."
+  short_description: "Design and verify the Nik-Patel.com website and its icons"
+  default_prompt: "Use $nik-patel-design to extend the Nik-Patel.com design system. Check the existing patterns, show the result in context and verify it in the guide and production build."

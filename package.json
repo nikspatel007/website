@@ -13,6 +13,8 @@
     "test:content": "node --test scripts/personal-content.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.2",
+    "@fontsource-variable/newsreader": "6.0.3",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-dialog": "^1.1.15",

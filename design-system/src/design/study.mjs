@@ -19,7 +19,7 @@ export function study(polished,raw,{labels=['Polished','Raw'],name='Diagram view
 
 // Only an isolated pair of local Markdown images opts in. Ordinary Markdown
 // and unavailable drafts still render normally, with no empty toggle.
-export function renderWriting(source,{imageExample}={}){
+export function studyRenderer({imageExample}={}){
   const renderer=new marked.Renderer()
   const normal=renderer.paragraph
   renderer.paragraph=function(paragraph){
@@ -35,5 +35,9 @@ export function renderWriting(source,{imageExample}={}){
     }
     return normal.call(this,paragraph)
   }
-  return marked.parse(source,{renderer})
+  return renderer
+}
+
+export function renderWriting(source,options){
+  return marked.parse(source,{renderer:studyRenderer(options)})
 }
