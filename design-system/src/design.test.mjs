@@ -2,7 +2,8 @@ import {test} from 'node:test'
 import {runInNewContext} from 'node:vm'
 import {tokens} from './design/tokens.mjs'
 import {contactComponent} from './design/contact.mjs'
-import {icon,names} from './design/icons.mjs'
+import {renderWriting} from './design/study.mjs'
+import {catalog,icon,names} from './design/icons.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync,readdirSync} from 'node:fs'
 import {animateKite,breeze,breezeMs,thread,enableStory} from '../public/kite-motion.js'
@@ -53,7 +54,7 @@ test('The red accent is reserved for interaction states and remains legible on w
   }
   const contrast=(luminance(token('paper'))+.05)/(luminance(token('interaction'))+.05)
   assert.ok(contrast>=4.5)
-  for(const sheet of [styles,read('guide.css')]){
+  for(const sheet of [styles,read('guide.css'),read('study.css')]){
     for(const [,selectors,rule] of sheet.matchAll(/([^{}]+)\{([^{}]+)\}/g)){
       if(!rule.includes('var(--interaction)'))continue
       for(const selector of selectors.split(','))assert.match(selector,/:(?:hover|focus-visible|active)\b/)
@@ -321,4 +322,100 @@ test('Unsigned artwork renders independently of the private signature',()=>{
   assert.match(signed,/href="\/nik-ink.png"/)
   assert.match(signoff,/aria-label="Signed, Nik"/)
   for(const key of ['play','pause'])assert.ok(signed.includes(icon(key)))
+})
+
+test('The icon catalog exposes every drawing, control and social logo once',()=>{
+  const list=JSON.parse(read('design/icons/index.json'))
+  assert.deepEqual(list,catalog)
+  assert.equal(new Set(list.map(x=>x.name)).size,list.length)
+  assert.equal(new Set(list.map(x=>x.href)).size,list.length)
+  const html=read('design/index.html')
+  assert.equal((html.match(/data-drawing=/g)||[]).length,list.length)
+  for(const {name,label,group,grid,href} of list){
+    const svg=read(href.slice(1))
+    assert.match(name,/^[a-z-]+$/)
+    assert.ok(svg.includes('role="img" aria-label="'+label+'"'))
+    assert.ok(svg.includes('viewBox="0 0 '+grid+' '+grid+'"'))
+    assert.doesNotMatch(svg,/<script|<image|<foreignObject|href=|\son\w+=/)
+    assert.equal(grid,group==='Controls'?24:group==='Services'?16:48)
+  }
+  assert.deepEqual(list.filter(x=>x.group==='Sections').map(x=>x.name),['blog','lens','pursuits'])
+  assert.ok(list.filter(x=>x.grid===48).length>=24)
+  assert.deepEqual(list.filter(x=>x.grid===16).map(x=>x.name),['linkedin','x','github'])
+  assert.ok(read('studies/lens.svg').includes(icon('lens').match(/<path .*(?=<\/svg>)/)[0]))
+  assert.ok(html.includes('src="/gallery.js"'))
+  assert.ok(html.includes('href="#humanity"'))
+})
+
+test('An isolated Polished and Raw image pair is a progressive enhancement to Markdown',()=>{
+  const final='![A & B](/studies/lens.svg "Polished")'
+  const draft='![Initial line](/studies/lens-draft.svg "Raw")'
+  const pair=final+'\n'+draft
+  const html=renderWriting(pair)
+  assert.match(html,/^<figure class="study">/)
+  assert.match(html,/class="views"[^>]* hidden>/)
+  assert.match(html,/data-view="polished" aria-pressed="true">Polished/)
+  assert.match(html,/<details class="draft"><summary>Raw<\/summary>/)
+  assert.match(html,/alt="A &amp; B"/)
+  assert.match(html,/<input type="range"[^>]* hidden>/)
+  for(const source of [final,draft,final+'\n\n'+draft,'Text '+pair,draft+'\n'+final,
+    pair.replace('Initial line',''),pair.replace('/studies/','https://other.test/')]){
+    assert.doesNotMatch(renderWriting(source),/<figure/)
+  }
+  const md=read('design/index.md')
+  assert.match(md,/lens.svg "Polished"\)\n!\[.+lens-draft.svg "Raw"\)/)
+  assert.doesNotMatch(md,/<(?:input|script|figure|dialog|svg)/)
+  assert.match(read('design/index.html'),/class="study"/)
+  assert.match(read('study.css'),/\.study\[data-mode=split\] \.divider::after/)
+})
+
+test('Raw is one action on touch and the optional range stays in sync on desktop',()=>{
+  const control=()=>{
+    const el={listeners:{},setAttribute(key,value){this[key]=value},
+      addEventListener(key,handler){this.listeners[key]=handler}}
+    return el
+  }
+  const buttons=['polished','raw','split'].map(view=>({...control(),dataset:{view},textContent:view}))
+  const views={querySelectorAll:()=>buttons}
+  const rawImage={...control(),complete:true,naturalWidth:360}
+  const raw={...control(),querySelector:()=>rawImage}
+  const media={...control(),matches:false}
+  const range={...control(),get valueAsNumber(){return Number(this.value)},focus(){this.focused=true}}
+  const art=control()
+  const figure={dataset:{},style:{setProperty(key,val){this[key]=val}},
+    querySelector:selector=>({'.views':views,'.finish':art,'.draft':raw,'input':range})[selector]}
+  runInNewContext(read('study.js'),{document:{querySelectorAll:()=>[figure]},matchMedia:()=>media})
+  assert.equal(figure.dataset.mode,'polished')
+  assert.equal(views.hidden,false)
+  assert.equal(buttons[2].hidden,true)
+  assert.equal(range.hidden,true)
+  assert.equal(raw['aria-hidden'],'true')
+  buttons[1].listeners.click()
+  assert.equal(figure.style['--reveal'],'100%')
+  assert.equal(art['aria-hidden'],'true')
+  assert.equal(buttons[1]['aria-pressed'],'true')
+  assert.equal(raw['aria-hidden'],'false')
+  media.matches=true
+  media.listeners.change()
+  assert.equal(buttons[2].hidden,false)
+  buttons[2].listeners.click()
+  assert.equal(range.focused,true)
+  assert.equal(range.hidden,false)
+  assert.equal(figure.style['--reveal'],'50%')
+  range.value=73
+  range.listeners.input()
+  assert.equal(figure.style['--reveal'],'73%')
+  assert.equal(range['aria-valuetext'],'73% raw, 27% polished')
+  media.matches=false
+  media.listeners.change()
+  assert.equal(figure.dataset.mode,'raw')
+  assert.equal(range.hidden,true)
+  rawImage.listeners.error()
+  assert.equal(figure.dataset.mode,'polished')
+  assert.equal(views.hidden,true)
+})
+
+test('The GitHub proof stays in sync with the original drawings',async()=>{
+  const {plate}=await import('./plate.mjs')
+  assert.equal(readFileSync('drawings.svg','utf8'),plate(),'Run node design-system/src/plate.mjs from the repository root')
 })

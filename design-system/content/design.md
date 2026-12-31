@@ -16,17 +16,34 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 ## Icons
 
-Keep the email address visible. Show LinkedIn, X and GitHub as icons alone on every screen. Reveal each name on hover or keyboard focus and keep it available to screen readers.
+The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail.
 
-<!-- specimen contact -->
+Open a drawing to compare sizes, copy the SVG or save the file.
 
 <!-- specimen icons -->
+
+Use one beside the title of [Blog](#blog), [Lens](#lens) and [Pursuits](#pursuits). Keep the homepage links in words.
+
+## Humanity
+
+### Inside the Lens mark
+
+![The dot of the i becomes a pupil. A curved line crosses the iris like a horizon.](/studies/lens.svg "Polished")
+![Working study of Lens. A flat eye is crossed out. Notes say “dot from i”, “lift” and “lake line”.](/studies/lens-draft.svg "Raw")
+
+The first eye looked flat. Lifting one corner gave the horizon room to cross the iris.
+
+Show the finished diagram first. Offer Raw when the draft reveals a decision. Keep real notes in the author’s hand and label any reconstruction.
 
 ## Components
 
 <!-- specimen navigation -->
 
 Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. The [full contact page](/contact/) works without JavaScript.
+
+Keep the email address visible. Show LinkedIn, X and GitHub as icons alone on every screen. Reveal each name on hover or keyboard focus and keep it available to screen readers.
+
+<!-- specimen contact -->
 
 <!-- specimen states -->
 

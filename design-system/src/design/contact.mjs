@@ -4,7 +4,7 @@ import {icon} from './icons.mjs'
 const services = new Map([['linkedin.com','linkedin'],['x.com','x'],['github.com','github']])
 const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
-// Only the Contact renderer adds symbols. Markdown remains useful by itself.
+// Map contact links to recognizable symbols while preserving the source text.
 // A new service stays readable even before an icon has been chosen for it.
 function link({href,text}) {
   const url=new URL(href)

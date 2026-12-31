@@ -28,7 +28,7 @@ const system=guide(read('content/design.md'),{details,nav,navMarkdown})
 
 rmSync('dist',{recursive:true,force:true})
 writeAssets()
-for (const asset of ['style.css','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
 const licenses=[read('public/credits.txt')]
@@ -52,7 +52,7 @@ function render(folder,title,body,md) {
     '<link rel="alternate" type="text/markdown" href="index.md">',
     '<link rel="stylesheet" href="/design/tokens.css">',
     '<link rel="stylesheet" href="/style.css">',
-    isGuide?'<link rel="stylesheet" href="/guide.css">':'',
+    isGuide?'<link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/study.css">':'',
     '</head><body class="interior'+(isGuide?' guide':'')+'"><main class="reading">',
     '<header><a class="return" href="/design/">Nik Patel</a><a href="index.md">View Markdown</a></header>',
     '<article>'+body+'</article>',
@@ -60,6 +60,7 @@ function render(folder,title,body,md) {
     isGuide?'<a href="/contact/">Contact</a>':'<a href="/design/">Design system</a>',
     '</footer></main>', isGuide?dialog:'',
     '<script src="/copy.js" defer></script><script src="/contact.js" type="module"></script>',
+    isGuide?'<script type="module" src="/gallery.js"></script><script type="module" src="/study.js"></script>':'',
     '</body></html>'
   ].join('\n'))
 }

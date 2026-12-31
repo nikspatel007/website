@@ -7,7 +7,8 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, red on interaction, balanced spacing | Approved for the homepage |
-| [Icons](#icons) | Six interface icons and three social marks | Icons only · approved |
+| [Icons](#icons) | 24 original drawings, six controls and three service logos | Drawings in review |
+| [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 
@@ -21,7 +22,7 @@ npm test --prefix design-system
 python3 -m http.server 4174 --bind 127.0.0.1 --directory design-system/dist
 ```
 
-Open [the guide](http://127.0.0.1:4174/design/) or [see the Contact icons](http://127.0.0.1:4174/design/#icons). Try the email copy button, keyboard navigation and Escape. The first three navigation links jump to the relevant patterns in the guide. Contact opens a working dialog with a standalone fallback.
+Open [the guide](http://127.0.0.1:4174/design/) and try [the icon library](http://127.0.0.1:4174/design/#icons) or [the diagram reveal](http://127.0.0.1:4174/design/#humanity). Try the email copy button, keyboard navigation and Escape. The first three navigation links jump to the relevant patterns in the guide. Contact opens a working dialog with a standalone fallback.
 
 The guide builds separately from the website. Running `npm run build --prefix design-system` updates only the ignored `design-system/dist/` folder. Serve that directory as its own root. The production site continues to use its [existing publishing workflow](../PERSONAL-SITE.md).
 
@@ -30,7 +31,8 @@ The guide builds separately from the website. Running `npm run build --prefix de
 | Decision and rationale | This README |
 | Guide wording and working examples | [Guide text](content/design.md) and [renderer](src/design/guide.mjs) |
 | Values for CSS and automation | [JSON tokens](tokens.json) and [CSS generator](src/design/tokens.mjs) |
-| Nine individual SVG exports | [Icon definitions](src/design/icons.mjs) and [brand marks](src/design/brands/) |
+| Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
+| Diagram reveal | [Markup and Markdown](src/design/study.mjs), [behavior](public/study.js) and [styles](public/study.css) |
 | Contact | [Markup](src/design/contact.mjs), [behavior](public/contact.js) and [published links](../content/profile.md) |
 | Identity and motion | [Artwork placement](src/identity.mjs), [kite illustration](public/kite.webp) and [motion](public/kite-motion.js) |
 | Type, layout and feedback | [Shared styles](public/style.css) and [guide styles](public/guide.css) |
@@ -118,18 +120,39 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 ## Icons
 
-**A · Icons only · approved.** Use the LinkedIn, X and GitHub marks without permanent labels on desktop and touchscreens. Show each name on hover or keyboard focus. Preserve the accessible name at all times.
+**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. The dot from the handwritten i becomes a focal point. Use it where it says something, such as the pupil in Lens or the dancer’s head in Garba.
 
-Keep the kite and signature as personal artwork. Reserve icons for recognizable actions and services.
+![The 24 original section, subject, writing and personal drawings](drawings.svg)
 
-| Purpose | Symbols | Rendering |
+**Placement.** Leave the homepage links in words. On an inside page, place a single drawing beside the section title. A pursuit can have a smaller drawing when it helps a reader find the subject. Leave the text visible and keep artwork out of copied Markdown.
+
+| Family | Drawing rules | Example sizes |
 | --- | --- | --- |
-| Send, copy and confirm | Email, Copy, Copied | 20 px at the default text size |
-| Dismiss | Close | Two simple strokes, distinct from the X logo |
-| Control the breeze | Play, Pause | 16 px at the default text size |
-| Reach Nik elsewhere | LinkedIn, X, GitHub | 20 px monochrome marks with original proportions |
+| 24 editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 48 px section, 28 px subject |
+| 6 controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 16 px breeze |
+| 3 service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
 
-Draw interface symbols on a 24-unit grid with rounded ends and a 1.75-unit stroke. Use the surrounding text color. Each interactive icon gets at least 44 × 44 CSS pixels. The surrounding link or button carries the accessible name. Hide its SVG from assistive technology to avoid repeated announcements. Brand artwork comes from Bootstrap Icons. Keep the [license](public/credits.txt) with the assets.
+**Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
+
+**Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid and file path. The same keys drive the SVG exports.
+
+**Add a drawing.** Start with a specific subject and test it in its smallest placement. Add one named entry to [drawings.mjs](src/design/drawings.mjs), then run `node design-system/src/plate.mjs` from the repository root to refresh the sheet. Keep existing names stable.
+
+## Humanity
+
+**Finished first.** When a draft explains a decision, let the reader uncover it in one tap. The reader can return to Polished in the same place. In the Lens example, the crossed-out eye explains why the horizon rises. The [draft](public/studies/lens-draft.svg) was drawn specifically for this guide.
+
+Write two standard Markdown images in a single paragraph. Give each local image a description and the exact title below. Include the important handwritten words in the second description.
+
+```md
+![A curved horizon crosses the iris.](/studies/lens.svg "Polished")
+![A flat eye is crossed out beside a note to lift one corner.](/studies/lens-draft.svg "Raw")
+```
+
+- Use matching proportions and align the subject in both images. Show original work with permission. Label any reconstruction. A post with no draft needs just its normal image.
+- Above the image, Polished and Raw are keyboard-accessible buttons. Wide screens with a fine pointer also get Compare. Drag the divider or use the arrow keys, Home and End. No view changes automatically.
+- With reduced motion, switch immediately. Without JavaScript, use the Raw disclosure below the diagram. Copied Markdown keeps both files and their descriptions.
+- The guide processes pairs with [renderWriting](src/design/study.mjs). The public site still has its own publishing pipeline. Use this renderer, [styles](public/study.css) and [interaction](public/study.js) together wherever the pattern is adopted.
 
 ## Contact
 
