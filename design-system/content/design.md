@@ -16,7 +16,7 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 ## Icons
 
-Use a symbol when the action is familiar. Keep the four navigation names in words. Leave the email address visible so someone can read or copy it.
+Keep the email address visible. Show LinkedIn, X and GitHub as icons alone on every screen. Reveal each name on hover or keyboard focus and keep it available to screen readers.
 
 <!-- specimen contact -->
 
@@ -60,6 +60,6 @@ Test with a keyboard and at phone width. Keep focus visible, give every icon con
 
 Start with a real task. Try a component here, test success and failure, then review it with Nik before applying it across pages. Record the choice and change the shared source once.
 
-### Current review
+### Approved decisions
 
-The signature, type, color, spacing, breeze and navigation are settled. The Contact icon treatment is in review. The example panel uses A while both options are under review.
+The signature, type, color, spacing, breeze and navigation are settled. Contact uses icons only for social profiles. Keep the main navigation in words.

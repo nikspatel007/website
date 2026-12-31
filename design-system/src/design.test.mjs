@@ -225,8 +225,14 @@ test('The guide uses shared tokens, icons and controls',()=>{
   assert.deepEqual(Array.from(nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g),m=>m.slice(1)),[
     ['#blog','Blog'],['#lens','Lens'],['#pursuits','Pursuits'],['/contact/','Contact']
   ])
-  assert.equal(html.split('class="contact-details"').length-1,3)
-  assert.ok(html.includes('with-labels'))
+  // One live example and the dialog share the same icon-only links.
+  const details=read('contact/index.html').match(/<div class="contact-details">.*?<\/div>/s)[0]
+  assert.equal(html.split(details).length-1,2)
+  assert.doesNotMatch(html+md+read('guide.css'),/with-labels|Icons and names|treatments/)
+  const styles=read('style.css')
+  assert.match(styles,/[.]hint\{[^}]*opacity:0/)
+  assert.match(styles,/[.]profile:hover [.]hint,[^{]+\{opacity:1/)
+  assert.match(styles,/[.]profile:focus-visible [.]hint,[^{]+\{opacity:1/)
   assert.throws(()=>icon('unknown'))
 })
 

@@ -22,14 +22,8 @@
 .guide .swatches li{display:grid;gap:2px;margin:0;line-height:1.5;font-size:.94rem}
 .swatches i{display:block;min-height:2.25rem;border-radius:4px;box-shadow:inset 0 0 0 1px rgb(20 24 28 / .10);margin-bottom:.4rem}
 .swatches small{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.guide .treatments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.75rem),1fr));gap:2rem clamp(2rem,4vw,3.5rem);margin:2rem 0}
-.treatment{margin:0;min-width:0}
-.treatment figcaption{font:500 1rem var(--sans);margin-bottom:.75rem}
-.guide .treatment .contact-details{max-width:none}
-.guide .treatment .contact-details p{color:var(--ink);margin:0}
-.guide .treatment .contact-details ul{margin-top:.55rem;padding-top:.6rem}
-.guide .treatment .contact-details li{margin:0;color:var(--ink);font-size:1rem}
-.with-labels .profile .hint{opacity:1;pointer-events:auto}
+.guide article .contact-details{margin:1.4rem 0 2rem}
+.guide article .contact-details p,.guide article .contact-details li{color:var(--ink);margin:0}
 .guide .specs{margin-top:1.2rem}
 .guide .specs li{margin:.45rem 0}
 .assets summary{cursor:pointer;font-weight:500;list-style-position:inside;font-size:1rem;line-height:var(--target)}
@@ -49,7 +43,6 @@
   .guide .reading article{margin-top:1rem}
   .guide section p{max-width:none}
   .guide .section-links{column-gap:1.25rem}
-  .guide .treatments{gap:2rem}
 }
 @media(max-width:565px){
   .guide-title{display:block;margin-top:2.5rem;position:relative}
@@ -59,5 +52,4 @@
   .guide .swatches{grid-template-columns:1fr 1fr;gap:1rem}
   .guide .downloads{grid-template-columns:1fr 1fr;gap:.35rem 1rem}
   .guide .states{display:grid;grid-template-columns:1fr 1fr}
-  .guide .treatment{width:min(100%,20rem)}
 }

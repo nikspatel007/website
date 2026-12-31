@@ -30,9 +30,6 @@ export function writeAssets(){
 
 // Paired HTML and plain Markdown keep the guide usable without any artwork.
 export function guide(source,{nav,navMarkdown,details}){
-  const comparisons=['A · Icons','B · Icons and names'].map((caption,i)=>
-    '<figure class="treatment'+(i?' with-labels':'')+'"><figcaption>'+caption+'</figcaption>'+details+'</figure>'
-  ).join('')
   const px=value=>Number.parseFloat(value)*16+' px'
   const policy='Use '+px(tokens.controls['icon-size'])+' for contact icons and '+px(tokens.controls['icon-small'])+
     ' for the breeze control at the default text size. Give each icon control at least '+tokens.controls.target.replace('px',' px')+' in both directions.'
@@ -46,7 +43,7 @@ export function guide(source,{nav,navMarkdown,details}){
     type:[typeSample,'Newsreader for names and headings. DM Sans for navigation and body text.'],
     specs:['<details class="assets specs"><summary>Type, spacing and motion</summary>'+marked.parse(specs)+'</details>',specs],
     colors:[swatches,Object.entries(palette).map(([key,label])=>'- '+label+' · '+colorValue(key)).join('\n')],
-    contact:['<div class="treatments">'+comparisons+'</div>','Compare icons alone with icons and names in the [Contact study](/design/#icons).'],
+    contact:[details,'[Open Contact](/contact/)'],
     icons:['<details class="assets"><summary>Download individual icons</summary>'+downloads+
       '<p>'+policy+'</p><a href="/credits.txt">Credits and licenses</a></details>',
       policy+'\n\n'+Object.entries(names).map(([key,label])=>'- ['+label+']('+iconPath(key)+')').join('\n')+'\n\n[Credits and licenses](/credits.txt)'],

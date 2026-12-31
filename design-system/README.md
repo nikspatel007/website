@@ -7,7 +7,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, red on interaction, balanced spacing | Approved for the homepage |
-| [Icons](#icons) | Six interface icons and three social marks | Social labels under review |
+| [Icons](#icons) | Six interface icons and three social marks | Icons only · approved |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 
@@ -21,7 +21,7 @@ npm test --prefix design-system
 python3 -m http.server 4174 --bind 127.0.0.1 --directory design-system/dist
 ```
 
-Open [the guide](http://127.0.0.1:4174/design/) or [compare social icons](http://127.0.0.1:4174/design/#icons). Try the email copy button, keyboard navigation and Escape. The first three navigation links jump to the relevant patterns in the guide. Contact opens a working dialog with a standalone fallback.
+Open [the guide](http://127.0.0.1:4174/design/) or [see the Contact icons](http://127.0.0.1:4174/design/#icons). Try the email copy button, keyboard navigation and Escape. The first three navigation links jump to the relevant patterns in the guide. Contact opens a working dialog with a standalone fallback.
 
 The guide builds separately from the website. Running `npm run build --prefix design-system` updates only the ignored `design-system/dist/` folder. Serve that directory as its own root. The production site continues to use its [existing publishing workflow](../PERSONAL-SITE.md).
 
@@ -40,7 +40,7 @@ The guide builds separately from the website. Running `npm run build --prefix de
 
 Keep the greeting short. Let a reader meet Nik through a choice he made, something he built or an activity he keeps returning to. Give each element a job.
 
-The first review is **restraint**. In Contact, keep the address readable and compare the social marks with and without permanent names. A useful test is whether someone on a phone can confidently choose the right destination before tapping.
+**Restraint.** Keep what helps a reader act. A visitor may want to read or copy the email address, so it stays visible. The three familiar social marks can stand alone. Keep navigation in words so a visitor can distinguish Blog, Lens and Pursuits.
 
 Review one tradeoff at a time. Record what changed, why it helps and where the rule applies. Keep trial defaults separate from approved decisions. Check the working example with a keyboard, touch input, reduced motion and a narrow screen before applying a change.
 
@@ -118,9 +118,9 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 ## Icons
 
-**A** shows the social marks alone with names on hover or keyboard focus. **B** also keeps the names visible beneath the marks. The example uses A while the choice is open.
+**A · Icons only · approved.** Use the LinkedIn, X and GitHub marks without permanent labels on desktop and touchscreens. Show each name on hover or keyboard focus. Preserve the accessible name at all times.
 
-Use text for Blog, Lens, Pursuits and Contact. Keep the kite and signature as personal artwork. Reserve icons for recognizable actions and services.
+Keep the kite and signature as personal artwork. Reserve icons for recognizable actions and services.
 
 | Purpose | Symbols | Rendering |
 | --- | --- | --- |
