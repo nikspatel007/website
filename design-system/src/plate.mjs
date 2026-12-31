@@ -22,7 +22,7 @@ export function plate(){
     }
     y+=group==='Sections'?164:140
   }
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 '+y+'" color="'+tokens.colors.ink+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="'+y+'" viewBox="0 0 960 '+y+'" color="'+tokens.colors.ink+
     '" fill="currentColor" font-family="DM Sans,Arial,sans-serif" text-anchor="middle">\n'+
     '<title>Original drawings for Nik Patel</title>\n<rect width="100%" height="100%" fill="#fff"/>\n'+rows.join('\n')+'\n</svg>\n'
 }
