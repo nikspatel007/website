@@ -4,6 +4,8 @@ const line = d => '<path d="'+d+'"/>'
 const fine = d => '<path stroke-width="1.16" d="'+d+'"/>'
 const ink = d => '<path fill="currentColor" stroke="none" d="'+d+'"/>'
 const dot = (x,y,r=2.1) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor" stroke="none"/>'
+// A second ink is optional. The same geometry always works in a single color.
+const detail = paths => '<g data-detail="ink" stroke="currentColor">'+paths+'</g>'
 const circle = (x,y,r) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'
 
 // Keep the sections in reading order. Each entry has a stable filename, a
@@ -13,17 +15,22 @@ export const drawings = {
     blog: ['Blog',
       line('M8 36 13 17Q22 16 30 8L40 18Q32 26 31 35L12 39M27 11l10 10M31 9l5-5 8 8-5 5M9 37l11-11')+
       circle(22,24,2.65)+
-      fine('M3 42C14 34 33 46 45 26')+
-      ink('M3 42Q8 36 18 37.5Q9 37.6 3 42Z'), ['essay','essays','pen','writing','blogs','blog post']],
+      detail(fine('M3 42C14 34 33 46 45 26')+
+      ink('M3 42Q8 36 18 37.5Q9 37.6 3 42Z')), ['essay','essays','pen','writing','blogs','blog post']],
     lens: ['Lens',
       line('M3 26C13 10 31 6 45 20C35 36 18 41 3 26Z')+
-      circle(24,23.25,10)+dot(24,21.8,3.35)+
+      circle(24,23.25,10)+detail(dot(24,21.8,3.35))+
       fine('M4 35C14 27 28 32 44 18'), ['perspective','worldview','world view','viewpoint','eye']],
     pursuits: ['Pursuits',
       line('M3 29 14.5 13 20 21M15 28 30 6 45 28')+
       fine('M24 15l4 1 3-4 5 3')+
-      line('M8 43C15 32 38 38 32 31C29 28 18 32 21 27Q23 24 30 23')+
-      dot(30,23,2.25), ['practice','hobbies','trail','mountains']]
+      detail(line('M8 43C15 32 38 38 32 31C29 28 18 32 21 27Q23 24 30 23')+
+      dot(30,23,2.25)), ['practice','hobbies','trail','mountains']],
+    contact: ['Contact',
+      line('M5 13Q5 11 7 11L40 9Q43 9 43 12L43 34Q43 36 41 36L7 38Q5 38 5 36Z')+
+      line('M5 13Q14 19 23 26Q24 27 26 25Q34 18 43 11')+
+      fine('M5 37Q11 30 18 25M31 23Q37 28 43 35')+
+      detail(dot(24.2,25.6,3.2)), ['get in touch','reach out','letter','contact panel','contact me']]
   },
   Pursuits: {
     work: ['Work',

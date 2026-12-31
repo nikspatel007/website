@@ -58,30 +58,50 @@ if(dialog?.showModal){
   const copy=dialog.querySelector('.icon-tools button')
   const status=dialog.querySelector('[role=status]')
   const source=dialog.querySelector('textarea')
+  const color=dialog.querySelector('#svg-color')
+  const custom=dialog.querySelector('input[type=color]')
+  const accent=color.querySelector('[value=detail]')
+  let active
+  function paint(){
+    const drawing=active.querySelector('svg')
+    const shade=color.value
+    custom.hidden=shade!=='custom'
+    const ink=shade==='custom'?custom.value:shade==='detail'?accent.dataset.base:shade
+    // Rebuild from the unmodified original. Downloads also work outside the page.
+    const svg=drawing.cloneNode(true)
+    for(const key of ['class','focusable','aria-hidden'])svg.removeAttribute(key)
+    svg.setAttribute('role','img')
+    svg.setAttribute('aria-label',label.textContent)
+    if(ink!=='inherit')svg.setAttribute('color',ink)
+    if(shade==='detail')svg.querySelector('[data-detail]').setAttribute('color',accent.dataset.color)
+    source.value=new XMLSerializer().serializeToString(svg)
+    save.href=shade==='inherit'?active.href:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source.value)
+    save.download=active.dataset.drawing+'.svg'
+    source.hidden=true
+    status.textContent=''
+    const sizes=drawing.classList.contains('drawing')?[28,48,96]:[16,20,40]
+    proof.replaceChildren(...sizes.map(px=>{
+      const sample=document.createElement('span')
+      const mark=svg.cloneNode(true)
+      mark.setAttribute('aria-hidden','true')
+      mark.setAttribute('width',px)
+      mark.setAttribute('height',px)
+      sample.append(mark,px+' px')
+      return sample
+    }))
+  }
+  color.addEventListener('change',paint)
+  custom.addEventListener('input',paint)
   for(const tile of document.querySelectorAll('[data-drawing]')){
     tile.setAttribute('aria-haspopup','dialog')
     tile.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return
       event.preventDefault()
-      const drawing=tile.querySelector('svg')
+      active=tile
       label.textContent=tile.getAttribute('aria-label')
-      save.href=tile.href
-      save.download=tile.dataset.drawing+'.svg'
-      const svg=drawing.cloneNode(true)
-      for(const key of ['class','focusable','aria-hidden'])svg.removeAttribute(key)
-      svg.setAttribute('role','img')
-      svg.setAttribute('aria-label',label.textContent)
-      source.value=new XMLSerializer().serializeToString(svg)
-      status.textContent=''
-      source.hidden=true
-      const sizes=drawing.classList.contains('drawing')?[28,48,96]:[16,20,40]
-      proof.replaceChildren(...sizes.map(px=>{
-        const sample=document.createElement('span')
-        const mark=drawing.cloneNode(true)
-        mark.style.width=mark.style.height=px+'px'
-        sample.append(mark,px+' px')
-        return sample
-      }))
+      accent.disabled=accent.hidden=!tile.querySelector('[data-detail]')
+      if(accent.disabled&&color.value==='detail')color.value='inherit'
+      paint()
       dialog.showModal()
     })
   }

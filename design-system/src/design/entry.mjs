@@ -55,14 +55,14 @@ export function entry({slug,title,body,mark,href,first},{collection=reviewRoute,
 }
 
 // Compare one variable. The index, destinations, reading measure and actions stay fixed.
-function picker(){
+function picker(layout){
   return '<fieldset class="mark-study"><legend>Where should the drawing go?</legend>'+
     ['A · Type only','B · Section','C · Entries'].map((label,i)=>
-      '<label><input type="radio" name="marks" value="'+modes[i]+'"'+(i?'':' checked')+'><span>'+label+'</span></label>'
+      '<label><input type="radio" name="marks" value="'+modes[i]+'"'+(modes[i]===layout?' checked':'')+'><span>'+label+'</span></label>'
     ).join('')+'</fieldset>'
 }
 
-export function readingList({title,mark,items,collection=reviewRoute,files=collection,layout='plain',compare=false,links=false}){
+export function readingList({title,mark,items,collection=reviewRoute,files=collection,layout='entries',compare=false,links=false}){
   if(!modes.includes(layout))throw Error('Unknown reading layout')
   checkDirectory(files)
   const dir='dist'+files
@@ -78,7 +78,7 @@ export function readingList({title,mark,items,collection=reviewRoute,files=colle
   })
   const head=heading(title,{mark:compare||layout==='section'?mark:undefined})
   const body=links?'<ul class="essay-list">'+blocks.join('\n')+'</ul>':'<div class="collection">'+blocks.join('\n')+'</div>'
-  const html=(compare?picker():'')+'<div class="reading-list" data-marks="'+layout+'">'+head+body+'</div>'+fallback()
+  const html=(compare?picker(layout):'')+'<div class="reading-list"'+(links?' data-essays':'')+' data-marks="'+layout+'">'+head+body+'</div>'+fallback()
   const md=links?null:['# '+title,...items.map(item=>'## '+item.title+'\n\n'+item.body)].join('\n\n')
   return {html,md}
 }

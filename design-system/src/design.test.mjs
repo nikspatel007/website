@@ -285,7 +285,7 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/reading/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/navigation/index.html','design/reading/index.html'])
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path
@@ -341,8 +341,8 @@ test('The icon catalog exposes every drawing, control and social logo once',()=>
     assert.doesNotMatch(svg,/<script|<image|<foreignObject|href=|\son\w+=/)
     assert.equal(grid,group==='Controls'?24:group==='Services'?16:48)
   }
-  assert.deepEqual(list.filter(x=>x.group==='Sections').map(x=>x.name),['blog','lens','pursuits'])
-  assert.ok(list.filter(x=>x.grid===48).length>=24)
+  assert.deepEqual(list.filter(x=>x.group==='Sections').map(x=>x.name),['blog','lens','pursuits','contact'])
+  assert.ok(list.filter(x=>x.grid===48).length>=25)
   assert.deepEqual(list.filter(x=>x.grid===16).map(x=>x.name),['linkedin','x','github'])
   assert.ok(read('studies/lens.svg').includes(icon('lens').match(/<path .*(?=<\/svg>)/)[0]))
   assert.ok(html.includes('src="/gallery.js"'))
@@ -533,8 +533,8 @@ test('Heading drawings are optional, keep the title and never stand in for tools
 test('One study changes only the drawings. The two links stand on their own without scripts',async()=>{
   const {reviewRoute}=await import('./design/entry.mjs')
   const html=read('design/reading/index.html'), md=read('design/reading/index.md')
-  assert.match(html,/name="marks" value="plain" checked/)
-  for(const pick of ['section','entries'])assert.ok(html.includes('name="marks" value="'+pick+'"'))
+  assert.match(html,/name="marks" value="entries" checked/)
+  for(const pick of ['section','plain'])assert.ok(html.includes('name="marks" value="'+pick+'"'))
   assert.doesNotMatch(html,/entry-trigger|entry-actions|name="layout"/)
   assert.doesNotMatch(md,/Copy link|Copy Markdown|<button|<svg|placement|A · |B · |C · /)
   const files=readdirSync('content/reading')
@@ -594,4 +594,46 @@ test('Copy writes only source Markdown, starts in the tap and keeps a manual fal
     assert.deepEqual(await copyEntry(url,{load:fail,Item,clipboard:{write(){throw Error('Denied')}}}),{state:'unavailable'})
   }
   assert.deepEqual(writes,[md,md])
+})
+
+test('Navigation uses four named links in the same order with optional visible labels',async()=>{
+  const {destinationLinks}=await import('./design/navigation.mjs')
+  const study=read('design/navigation/index.html')
+  const md=read('design/navigation/index.md')
+  const nav=study.match(/<nav aria-label="Explore">(.+?)<\/nav>/)[1]
+  const links=Array.from(md.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g),match=>match.slice(1))
+  assert.deepEqual(links.map(([label])=>label),['Blog','Lens','Pursuits','Contact'])
+  assert.equal(nav.split('<a ').length-1,4)
+  for(const [label,href] of links){
+    const drawing=icon(label.toLowerCase())
+    assert.ok(nav.includes('<a href="'+href+'">'+drawing+'<span>'+label+'</span></a>'))
+    assert.ok(drawing.includes('aria-hidden="true"'))
+  }
+  assert.match(study,/name="layout" value="icons" checked/)
+  assert.match(study,/name="tone" value="ink" checked/)
+  assert.doesNotMatch(md,/<svg|input|nav-choices|data-detail/)
+  assert.doesNotMatch(destinationLinks(links),/fieldset|input/)
+  assert.throws(()=>destinationLinks([['Contact','//example.test']]),/navigation/)
+  assert.ok(read('design/index.html').includes('href="/design/navigation/"'))
+  const style=read('navigation.css')
+  assert.ok(style.includes('@container destinations (max-width:40rem)'))
+  assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
+  assert.ok(style.includes('a:focus-visible span{opacity:1}'))
+})
+test('All icons can inherit a color. Only the navigation drawings have a second color channel',()=>{
+  const drawings=[]
+  for(const {name,href} of catalog){
+    const svg=read(href.slice(1))
+    assert.match(svg,/currentColor/)
+    assert.doesNotMatch(svg,/(?:stroke|fill|color)="#/i)
+    if(svg.includes('data-detail'))drawings.push(name)
+  }
+  assert.deepEqual(drawings,['blog','lens','pursuits','contact'])
+  assert.notEqual(icon('contact'),icon('mail'))
+  assert.doesNotMatch(icon('share'),/<circle/)
+  assert.match(icon('share'),/M12 15.25V2/)
+  const guide=read('design/index.html')
+  for(const value of [tokens.colors.ink,tokens.colors.lake,tokens.colors.interaction,'custom','detail','inherit']){
+    assert.ok(guide.includes('value="'+value+'"'))
+  }
 })

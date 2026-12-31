@@ -41,6 +41,12 @@ Treat the second use as a review prompt. Grow with the work and avoid quotas. Fo
 
 For reading titles, pass an optional `mark` key such as `photography` to the heading renderer. Try the subject beside the words at phone width and in the margin on desktop. Keep the same left edge for all body text. Compare with type alone. For other components use `icon('photography')` beside visible text. Keep decorative SVGs hidden from assistive technology. Give the parent a name when there is no visible text. Use `icon('photography',{file:true})` for the labeled standalone SVG. Keep presentation markup out of Markdown.
 
+## Navigation and color
+
+Use `blog`, `lens`, `pursuits` and `contact` for the four destinations in the mobile study. Keep each link’s name in the HTML and Markdown. Test whether a reader can identify Pursuits without a hint. The sealed letter opens Contact. Keep `mail` for the email address and `share` for sharing the entry.
+
+Use the original paths and `currentColor` for outlines and fills. Keep the default file free of a fixed palette. Where a second ink helps a section drawing, use the existing `detail()` group sparingly. Check the default, a single color and a colored detail in the gallery and the exported SVG. Protect service artwork and licenses.
+
 ## Review and maintain
 
 Render a focused comparison from the source, even before the gallery build. Pass keys from the same grid. Put the proposed key in the middle. Save the result outside the tracked source and inspect it at 100% zoom.

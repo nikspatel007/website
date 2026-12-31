@@ -1,6 +1,7 @@
 /* Titles. At large widths, hang the drawing in the margin to keep the text aligned. */
 .reading-heading{display:flex;align-items:flex-start;position:relative;--mark:var(--topic-mark);font-size:var(--entry-title);line-height:1.22;color:var(--ink)}
 .section-title{font-size:var(--reading-title);line-height:1.06;--mark:var(--section-mark);margin-bottom:var(--title-gap)}
+.reading-list[data-essays] .section-title{font-size:var(--blog-title);margin-bottom:clamp(1.6rem,4svh,2.1rem)}
 .reading .reading-list .reading-heading :is(h1,h2){min-width:0;overflow-wrap:anywhere;font-size:inherit;line-height:inherit;margin:0;text-wrap:pretty}
 .reading-heading h1{font-variation-settings:"opsz" 48;letter-spacing:-.045em}
 .reading-heading h2{letter-spacing:-.032em}
@@ -49,6 +50,7 @@
 .mark-study span{padding:.3rem 0;border-bottom:1px solid transparent}
 .mark-study input:checked+span{color:var(--ink);border-color:currentColor}
 .mark-study input:focus-visible+span{outline:var(--focus-width) solid var(--interaction);outline-offset:4px}
+.mark-study:has(input:checked)+.reading-list .drawing{display:none}
 .mark-study:has([value="section"]:checked)+.reading-list .section-title .drawing,
 .mark-study:has([value="entries"]:checked)+.reading-list .subject .drawing{display:block}
 @media(hover:hover) and (pointer:fine){

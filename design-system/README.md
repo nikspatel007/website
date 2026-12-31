@@ -7,10 +7,11 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, red on interaction, balanced spacing | Approved for the homepage |
+| [Mobile navigation](#mobile-navigation) | Compare icons, labeled drawings and text links at phone width | In review |
 | [Icons](#icons) | Original editorial drawings, controls and service logos | Growth policy approved. Drawings in review |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
-| [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls approved. Title drawings in review |
+| [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 
 ## Run the guide
@@ -36,6 +37,7 @@ The guide builds separately from the website. Running `npm run build --prefix de
 | Reading actions | [Renderer](src/design/entry.mjs), [behavior](public/entry.js) and [styles](public/entry.css) |
 | Guide wording and working examples | [Guide text](content/design.md) and [renderer](src/design/guide.mjs) |
 | Values for CSS and automation | [JSON tokens](tokens.json) and [CSS generator](src/design/tokens.mjs) |
+| Mobile navigation | [Destinations](src/design/navigation.mjs), [styles](public/navigation.css) and [comparison links](public/navigation.js) |
 | Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
 | Diagram reveal | [Markup and Markdown](src/design/study.mjs), [behavior](public/study.js) and [styles](public/study.css) |
 | Contact | [Markup](src/design/contact.mjs), [behavior](public/contact.js) and [published links](../content/profile.md) |
@@ -129,6 +131,18 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 - With reduced motion enabled, show the still illustration and hide the motion control.
 - Cancel animation and timers in background tabs. When the page becomes visible, wait a fresh interval. Preserve a manual pause.
 
+## Mobile navigation
+
+[Compare the phone layouts](http://127.0.0.1:4174/design/navigation/). The homepage keeps its word links while the mobile placement is in review. Check whether a first-time visitor can find Pursuits and predict what happens when they tap the envelope.
+
+- **A · Icons.** The nib, eye, trail and sealed letter lead to Blog, Lens, Pursuits and Contact. Each link has a text name. Keyboard focus, pointer hover and a press reveal that name. A tap always follows the link.
+- **B · Labeled.** Keep the same four drawings with a 14 px label beneath each. Consider this when a visitor could mistake the mountains for a travel section.
+- **C · Words.** Use underlined links. Compare readability at 320 and 390 px, keeping the same destinations.
+
+The proposed [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. A container wider than 40 rem shows words. The study stays at phone width for review on a desktop. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
+
+**Contact and Email.** The editorial envelope has a rising fold and a dot at the seal. It stands for the whole Contact panel. Keep the simpler 24-unit `mail` control inside the panel beside the email address. The square and upward arrow open Share.
+
 ## Icons
 
 **Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. The dot from the handwritten i becomes a focal point. Use it where it says something, such as the pupil in Lens or the dancer’s head in Garba.
@@ -144,6 +158,10 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 | Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
 
 **Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
+
+**Color.** The gallery can copy or save the selected SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
+
+For the four section drawings, “Red detail” applies a second color only to the pen stroke, pupil, trail or seal. The gallery reads the same `data-detail` group used by the navigation. The resting homepage keeps the kite as its single red accent. The color controls belong to the guide.
 
 **Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
 
@@ -209,13 +227,13 @@ Use separate **Share** and **Copy Markdown** controls at the end of each entry t
 - **Share** opens the platform share sheet with the original address. An essay has its own URL. A Lens entry or pursuit has a stable fragment on its collection page. If sharing is unavailable, offer Copy link and Email. Respect cancellation and let Escape return focus. The Link drawing represents a connection. The smaller Share control signals sending the entry.
 - **Copy Markdown** copies the full essay or the individual title and body directly. Show a check and announce success after the write. If copying fails, select the source for manual copying. If the source fails to load, offer the Markdown link. Without scripts, both controls are links. The footer still covers the whole page.
 
-### Heading study
+### Entry drawings · approved
 
-[Compare the same writing three ways](http://127.0.0.1:4174/design/reading/). A uses type alone. B adds a section drawing. C adds drawings to entries with recognizable subjects. Keep the words, measure and actions fixed. Check whether the drawing aids recognition on a phone and a wide screen. The three placements are under review.
+[Compare the same writing three ways](http://127.0.0.1:4174/design/reading/). A uses type alone. B adds a section drawing. C is the chosen layout. Pair each entry with its subject drawing where one fits. Keep the section heading in words. The smaller Blog heading uses `--blog-title`, from 1.875rem to 2.25rem. Preserve the reading measure and align the tools with the first line of longer titles.
 
 In [the renderer](src/design/entry.mjs), pass a title and items to `readingList`. Each item needs a stable slug and title. Supply its Markdown body or, for a Blog list, pass `links: true` with an essay directory in `href` and an optional first sentence. Use `collection` for the original directory and `files` for any separate Markdown directory. Include `entry.css` and `entry.js`. Keep the `compare` switch in the guide.
 
-The default layout is `plain`. A section or entry can take a `mark` from the editorial catalog. Use `layout: 'section'` or `layout: 'entries'` to display the chosen level. An absent drawing takes no space. In the study, a section drawing is 0.8 em and an entry drawing is about 25 px. Leave 0.32 em between the drawing and the title. At 50 rem and above the drawing moves into the margin. Keep artwork out of [the source Markdown](content/reading/).
+The default layout is `entries`. An entry can take a `mark` key from the editorial catalog. Use `plain` and `section` for comparison. An absent drawing takes no space. In the study, a section drawing is 0.8 em and an entry drawing is about 25 px. Leave 0.32 em between the drawing and the title. At 50 rem and above the drawing moves into the margin. Keep artwork out of [the source Markdown](content/reading/).
 
 ## Reading
 

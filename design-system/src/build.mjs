@@ -1,3 +1,5 @@
+import {destinationLinks,navigationRoute} from './design/navigation.mjs'
+import {renderSkyline} from './identity.mjs'
 import {readingList,reviewRoute} from './design/entry.mjs'
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -30,7 +32,7 @@ const system=guide(read('content/design.md'),{details,nav,navMarkdown,decisions}
 
 rmSync('dist',{recursive:true,force:true})
 writeAssets()
-for (const asset of ['entry.js','entry.css','style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
 const licenses=[read('public/credits.txt')]
@@ -70,6 +72,22 @@ function render(folder,title,body,md) {
   ].join('\n'))
 }
 render('design','Design system',system.html,system.md)
+// The public component guide uses an unsigned skyline and its own local anchors.
+const navDir='dist'+navigationRoute
+mkdirSync(navDir,{recursive:true})
+const guideLinks=links.map(([text,path])=>[text,path.startsWith('#')?'/design/'+path:path])
+writeFileSync(navDir+'index.md','# Nik Patel\n\n'+guideLinks.map(([name,path])=>'['+name+']('+path+')').join(' · ')+'\n')
+writeFileSync(navDir+'index.html',[
+  '<!doctype html><html lang="en"><head><meta charset="utf-8">',
+  '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">',
+  '<title>Mobile navigation · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">',
+  '<link rel="stylesheet" href="/design/tokens.css"><link rel="stylesheet" href="/style.css">',
+  '<link rel="stylesheet" href="/navigation.css"></head><body class="landing nav-study">',
+  '<main class="home"><div class="portrait">'+renderSkyline()+'</div><div class="intro"><h1>Nik Patel</h1></div>',
+  destinationLinks(guideLinks,{compare:true}),'<a class="guide-link" href="/design/#components">Design system</a></main>',
+  dialog,'<script type="module" src="/navigation.js"></script><script type="module" src="/contact.js"></script>',
+  '</body></html>'
+].join('\n'))
 const examples=['breeze','horizon','garba'].map(slug=>{
   const [heading,...body]=read('content/reading/'+slug+'.md').split('\n')
   return {slug,title:heading.slice(2),body:body.join('\n').trim(),mark:slug==='horizon'?'lens':slug}

@@ -16,13 +16,13 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 ## Icons
 
-The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail.
+The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail. The dot from the eye seals the letter.
 
-Try “camera”, “dance” or “perspective”. Open a mark to compare sizes, copy its SVG or save the file.
+Try “camera”, “dance” or “perspective”. Open a drawing to choose a color. Copy or save the SVG with that color, or choose “Follow text” so it inherits the surrounding ink.
 
 <!-- specimen icons -->
 
-Choose a drawing when it helps a reader find a subject. Keep the homepage links in words.
+The envelope opens all contact options. A smaller mail icon identifies the email address inside.
 
 ## Humanity
 
@@ -39,6 +39,10 @@ Show the finished diagram first. Offer Raw when the draft reveals a decision. Ke
 
 <!-- specimen navigation -->
 
+[Try the mobile navigation](/design/navigation/)
+
+Start with the four drawings. Can you find Pursuits before seeing a label? Switch to Labeled or Words to compare. The desktop homepage keeps its words.
+
 Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. The [full contact page](/contact/) works without JavaScript.
 
 Keep the email address visible. Show LinkedIn, X and GitHub as icons alone on every screen. Reveal each name on hover or keyboard focus and keep it available to screen readers.
@@ -53,7 +57,7 @@ Copying the email address shows a check and announces “Email address copied”
 
 [Compare three heading layouts](/design/reading/)
 
-Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. Keep the words visible in every heading. Try a drawing where it helps you recognize a topic at a glance.
+Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. Keep section titles in type. Pair an entry with its subject drawing when one fits. Leave a clear left edge for the text.
 
 ### Blog
 

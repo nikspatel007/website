@@ -36,7 +36,8 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     'Set entry titles at '+tokens.type['entry-title']+' and body text at '+tokens.type['entry-text']+'.',
     'Limit the reading column to '+tokens.space.measure+'. Allow '+tokens.space['entry-gap']+' between Lens entries and pursuits.',
     'Share and Copy use '+tokens.controls['action-size']+' symbols in separate '+tokens.controls.target+' targets. Align both with the first line of the title.',
-    'In the heading study, leave '+tokens.space['mark-gap']+' between a drawing and its title. Put the drawing in the margin on wide screens.',
+    'Leave '+tokens.space['mark-gap']+' between a drawing and its entry title. Put the drawing in the margin on wide screens.',
+    'The Blog heading ranges from 1.875rem to 2.25rem. Give each mobile drawing a '+tokens.controls.target+' or larger touch target.',
     'Reserve red for the kite, hover, press and keyboard focus.',
     'Each breeze lasts '+breezeMs/1000+' seconds. Keep the skyline, signature and text still.'
   ].map(line=>'- '+line).join('\n')

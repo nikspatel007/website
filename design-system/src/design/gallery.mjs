@@ -25,6 +25,12 @@ export function gallery(){
   html+='<dialog class="inspector" aria-labelledby="icon-label">'+
     '<form method="dialog"><button aria-label="Close icon preview" autofocus>'+icon('close')+'</button></form>'+
     '<h3 id="icon-label"></h3><div class="proof"></div>'+
+    '<div class="paint"><label for="svg-color">Color</label><select id="svg-color">'+
+    '<option value="inherit">Follow text</option><option value="'+tokens.colors.ink+'">Ink</option>'+
+    '<option value="'+tokens.colors.lake+'">Lake blue</option><option value="'+tokens.colors.interaction+'">Kite red</option>'+
+    '<option value="detail" data-color="'+tokens.colors.interaction+'" data-base="'+tokens.colors.ink+'">Red detail</option>'+
+    '<option value="custom">Custom</option></select>'+
+    '<input type="color" aria-label="Custom icon color" value="'+tokens.colors.lake+'" hidden></div>'+
     '<div class="icon-tools"><button type="button">Copy SVG</button><a download>Save SVG</a></div>'+
     '<p role="status"></p><textarea aria-label="SVG source" readonly hidden></textarea></dialog>'
   return [html,md+files]
