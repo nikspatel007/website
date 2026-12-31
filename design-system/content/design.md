@@ -22,7 +22,7 @@ Try “camera”, “dance” or “perspective”. Open a mark to compare sizes
 
 <!-- specimen icons -->
 
-Use one beside the title of [Blog](#blog), [Lens](#lens) and [Pursuits](#pursuits). Keep the homepage links in words.
+Choose a drawing when it helps a reader find a subject. Keep the homepage links in words.
 
 ## Humanity
 
@@ -47,11 +47,13 @@ Keep the email address visible. Show LinkedIn, X and GitHub as icons alone on ev
 
 <!-- specimen states -->
 
-A successful copy shows a check and announces “Email address copied”. If the browser blocks copying, the address is selected for manual copying.
+Copying the email address shows a check and announces “Email address copied”. If the browser blocks copying, the address is selected for manual copying.
 
 ## Patterns
 
-[Compare two ways to copy one entry](/design/reading/)
+[Compare three heading layouts](/design/reading/)
+
+Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. Keep the words visible in every heading. Try a drawing where it helps you recognize a topic at a glance.
 
 ### Blog
 

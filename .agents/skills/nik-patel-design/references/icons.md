@@ -35,11 +35,11 @@ Treat the second use as a review prompt. Grow with the work and avoid quotas. Fo
 
 | Family | Grid and strokes | Check in context |
 | --- | --- | --- |
-| Editorial | 48 units, 1.85 main stroke, 1.16 detail | 28 px beside a pursuit and 48 px beside a section. Enlarge to inspect curves. |
-| Controls | 24 units, 1.75 stroke | 16 and 20 px inside a minimum 44 × 44 px target |
+| Editorial | 48 units, 1.85 main stroke, 1.16 detail | Inspect at 28 and 48 px. Check the actual title with its type and spacing as well. |
+| Controls | 24 units, 1.75 stroke | 16, 18 and 20 px inside a minimum 44 × 44 px target |
 | Services | Original logo proportions | 20 px, accessible service name and visible feedback |
 
-Use `icon('photography')` beside a visible heading. Keep decorative SVGs hidden from assistive technology. Give the parent a name when there is no visible text. Use `icon('photography',{file:true})` for the labeled standalone SVG. Keep presentation markup out of Markdown.
+For reading titles, pass an optional `mark` key such as `photography` to the heading renderer. Try the subject beside the words at phone width and in the margin on desktop. Keep the same left edge for all body text. Compare with type alone. For other components use `icon('photography')` beside visible text. Keep decorative SVGs hidden from assistive technology. Give the parent a name when there is no visible text. Use `icon('photography',{file:true})` for the labeled standalone SVG. Keep presentation markup out of Markdown.
 
 ## Review and maintain
 

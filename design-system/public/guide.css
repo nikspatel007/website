@@ -88,10 +88,6 @@
   .plate:not(.first) ul:has(>li:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
   .plate.first a{font-size:1.3rem}
 }
-.guide .chapter{margin:1.8rem 0 .5rem;gap:.75rem}
-.guide .chapter:first-child{margin-top:0}
-.guide .chapter h3{margin:0;font:500 1.65rem/1.25 var(--serif);letter-spacing:-.035em}
-.guide .chapter .drawing{width:2rem;height:2rem}
 /* The catalog stays fully browsable before the search index loads. */
 .catalog-filter:not([hidden]){display:flex;align-items:center;gap:var(--control-gap);min-height:var(--target);margin-top:1.25rem;color:var(--muted);border-bottom:1px solid var(--underline)}
 .catalog-filter input{appearance:none;flex:1;min-width:0;min-height:var(--target);color:var(--ink);font:inherit;font-size:1rem;letter-spacing:inherit;padding:0;border:0;background:transparent}

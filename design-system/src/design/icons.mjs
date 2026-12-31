@@ -12,6 +12,7 @@ const groups={
   Controls: {
     search:['Search','<circle cx="10.15" cy="10" r="6.8"/><path d="M15.1 14.7Q17.45 18.55 21 20.8"/>', ['find','lookup','magnifier','magnifying glass']],
     mail:['Email','<path d="M5 5h14q3 0 3 3v9q0 2-3 2H5q-3 0-3-2V8q0-3 3-3ZM3 6l8 6q1 1 2 0l8-6"/>', ['envelope','email address']],
+    share:['Share','<circle cx="5.3" cy="12.2" r="2.65"/><circle cx="18.1" cy="5.15" r="2.65"/><circle cx="18.1" cy="18.85" r="2.65"/><path d="M7.6 10.85Q12 8.9 15.8 6.5M7.65 13.45Q12 15.35 15.7 17.65"/>', ['send','share link','share entry']],
     copy:['Copy','<rect x="8.5" y="8.5" width="12.5" height="13" rx="2.25"/><path d="M15.5 5V4.75a2.25 2.25 0 0 0-2.25-2.25h-8A2.25 2.25 0 0 0 3 4.75v8A2.25 2.25 0 0 0 5.25 15H5.5"/>', ['clipboard','copy address','copy markdown','copy svg']],
     check:['Copied','<path d="m3.5 12 5.6 5.6Q14 11 21 6"/>', ['confirmation','success','checkmark']],
     close:['Close','<path d="m5 5 14 14M5 19 19 5"/>', ['dismiss','cancel']],

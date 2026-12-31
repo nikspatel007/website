@@ -1,4 +1,4 @@
-import {readingStudy,reviewRoute} from './design/entry.mjs'
+import {readingList,reviewRoute} from './design/entry.mjs'
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {marked} from 'marked'
@@ -72,9 +72,9 @@ function render(folder,title,body,md) {
 render('design','Design system',system.html,system.md)
 const examples=['breeze','horizon','garba'].map(slug=>{
   const [heading,...body]=read('content/reading/'+slug+'.md').split('\n')
-  return {slug,title:heading.slice(2),body:body.join('\n').trim()}
+  return {slug,title:heading.slice(2),body:body.join('\n').trim(),mark:slug==='horizon'?'lens':slug}
 })
-const review=readingStudy('Design notes','note',examples)
-render(reviewRoute.slice(1,-1),'Design notes',review.html,review.md)
+const review=readingList({title:'Through my lens',mark:'lens',items:examples,compare:true})
+render(reviewRoute.slice(1,-1),'Through my lens',review.html,review.md)
 render('contact','Contact','<h1>Contact</h1>'+details,contactMD)
 writeFileSync('dist/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Nik Patel</title><meta http-equiv="refresh" content="0;url=/design/"><a href="/design/">Design system</a></html>\n')

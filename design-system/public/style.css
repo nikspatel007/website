@@ -118,16 +118,3 @@ a:active,.portrait button:active,.contact-details button:active,.contact-sheet f
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .icon.drawing{width:var(--drawing-size);height:var(--drawing-size)}
-.chapter{display:flex;align-items:center;gap:clamp(.65rem,2.5vw,1rem);margin-bottom:1.7rem}
-.chapter .drawing{height:var(--section-size);width:var(--section-size);align-self:flex-start}
-.reading .chapter h1{font-size:clamp(2.25rem,6.7vw,3.5rem);margin:0}
-.collection .topic{display:flex;align-items:center;gap:var(--control-gap);margin-bottom:.35rem}
-.collection .topic .drawing{height:1.75rem;width:1.75rem}
-.reading .collection .topic h2{margin:0}
-@media(max-width:640px){
-  .chapter .drawing{width:2.375rem;height:2.375rem}
-}
-@media(max-width:375px){
-  .chapter .drawing{width:2rem;height:2rem}
-  .reading .chapter h1{font-size:clamp(1.9rem,9.35vw,2.18rem)}
-}

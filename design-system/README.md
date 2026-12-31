@@ -10,7 +10,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Icons](#icons) | Original editorial drawings, controls and service logos | Growth policy approved. Drawings in review |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
-| [Copy one entry](#copy-one-entry) | Compare a single control beside the title with two actions beneath the text | In review |
+| [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls approved. Title drawings in review |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 
 ## Run the guide
@@ -33,7 +33,7 @@ The guide builds separately from the website. Running `npm run build --prefix de
 | --- | --- |
 | Approved choices | [Skill decision list](../.agents/skills/nik-patel-design/references/decisions.md). The guide reads this file directly. |
 | Rationale, examples and proposals | This README |
-| Copy one entry | [Renderer](src/design/entry.mjs), [behavior](public/entry.js) and [styles](public/entry.css) |
+| Reading actions | [Renderer](src/design/entry.mjs), [behavior](public/entry.js) and [styles](public/entry.css) |
 | Guide wording and working examples | [Guide text](content/design.md) and [renderer](src/design/guide.mjs) |
 | Values for CSS and automation | [JSON tokens](tokens.json) and [CSS generator](src/design/tokens.mjs) |
 | Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
@@ -135,12 +135,12 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 ![Original section, subject, writing and personal drawings](drawings.svg)
 
-**Placement.** Leave the homepage links in words. On an inside page, place a single drawing beside the section title. A pursuit can have a smaller drawing when it helps a reader find the subject. Leave the text visible and keep artwork out of copied Markdown.
+**Placement.** Leave the homepage links in words. Start with a title in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
 
 | Family | Drawing rules | Example sizes |
 | --- | --- | --- |
-| Editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 48 px section, 28 px subject |
-| Controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 16 px breeze |
+| Editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 28 and 48 px in the gallery, then at the size of the actual title |
+| Controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 18 px reading actions, 16 px breeze |
 | Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
 
 **Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
@@ -202,14 +202,20 @@ Keep **Contact** last on the homepage and beside Copy Markdown on reading pages.
 
 The [site profile](../content/profile.md) supplies each destination once. The panel, examples and standalone page read those same links. Links and the visible address work without JavaScript. An unfamiliar service keeps a text label until a mark is available.
 
-## Copy one entry
+## Reading actions
 
-**In review.** [Try the two placements](http://127.0.0.1:4174/design/reading/) with the same short pieces of writing. A uses one copy icon beside each heading and opens two actions. B puts Copy link and Copy Markdown beneath the text. A leaves the reading column quieter. B saves one tap. Keep the comparison in the guide until the placement is chosen.
+Use separate **Share** and **Copy Markdown** controls at the end of each entry title. Align both with the first line. Each 18 px symbol sits in its own 44 × 44 px target. Keep the title selectable and give each control an accessible name that includes the title. Reveal the action on hover or keyboard focus.
 
-- Each link resolves to the original heading, including when the comparison lives on another page. Preserve its slug across edits.
-- Each Markdown copy contains the title and body from one source. The footer still offers the complete page. Use [the existing examples](content/reading/) for the public guide.
-- With keyboard input, open the menu with Enter or Space, Tab to an action and use Escape to close it. Keep targets at least 44 px. Announce success only after copying succeeds. If copying fails, select the text for manual copying. Without JavaScript, direct links to the heading and its Markdown still work.
-- To reuse the pattern, render [entry](src/design/entry.mjs) within a collection marked `data-entry-layout="menu"` or `data-entry-layout="inline"`. Supply the canonical collection path and directory for each entry’s Markdown. Include `entry.css` and `entry.js`. The comparison switch belongs only in the guide.
+- **Share** opens the platform share sheet with the original address. An essay has its own URL. A Lens entry or pursuit has a stable fragment on its collection page. If sharing is unavailable, offer Copy link and Email. Respect cancellation and let Escape return focus. The Link drawing represents a connection. The smaller Share control signals sending the entry.
+- **Copy Markdown** copies the full essay or the individual title and body directly. Show a check and announce success after the write. If copying fails, select the source for manual copying. If the source fails to load, offer the Markdown link. Without scripts, both controls are links. The footer still covers the whole page.
+
+### Heading study
+
+[Compare the same writing three ways](http://127.0.0.1:4174/design/reading/). A uses type alone. B adds a section drawing. C adds drawings to entries with recognizable subjects. Keep the words, measure and actions fixed. Check whether the drawing aids recognition on a phone and a wide screen. The three placements are under review.
+
+In [the renderer](src/design/entry.mjs), pass a title and items to `readingList`. Each item needs a stable slug and title. Supply its Markdown body or, for a Blog list, pass `links: true` with an essay directory in `href` and an optional first sentence. Use `collection` for the original directory and `files` for any separate Markdown directory. Include `entry.css` and `entry.js`. Keep the `compare` switch in the guide.
+
+The default layout is `plain`. A section or entry can take a `mark` from the editorial catalog. Use `layout: 'section'` or `layout: 'entries'` to display the chosen level. An absent drawing takes no space. In the study, a section drawing is 0.8 em and an entry drawing is about 25 px. Leave 0.32 em between the drawing and the title. At 50 rem and above the drawing moves into the margin. Keep artwork out of [the source Markdown](content/reading/).
 
 ## Reading
 

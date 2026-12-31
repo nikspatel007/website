@@ -20,7 +20,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 | Draw, select or maintain icons | Follow [the icon workflow](references/icons.md). Search by meaning first. Distinguish reusable symbols, one-off illustrations, controls and service marks. Use named originals from the catalog. |
 | Adjust type, color, spacing or component states | Use the semantic tokens, `design-system/public/style.css` and the shared component in `design-system/src/design/`. Keep guide-only layout in `public/guide.css` under the design system. Demonstrate behavior in the guide. |
 | Change the identity or motion | Check `design-system/src/identity.mjs` and `design-system/public/kite-motion.js`. Retain the original signature proportions and the connection from the pen stroke to the thread. Keep the skyline still. |
-| Design a reading pattern | Check `design-system/src/writing.mjs`, `design-system/src/design/study.mjs` and the guide’s Reading and Humanity sections. Read `PERSONAL-SITE.md` before working on production templates or content. |
+| Design a reading pattern | Check `design-system/src/design/entry.mjs`, `design-system/src/writing.mjs`, `design-system/src/design/study.mjs` and the guide’s Reading and Humanity sections. Read `PERSONAL-SITE.md` before working on production templates or content. |
 
 ## Protect the character of the site
 
@@ -28,6 +28,8 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - Use upright Newsreader for names and headings, DM Sans for body and navigation, ink on white and a comfortable reading measure. Preserve the balanced spacing. The resting homepage reserves red for the kite. Give focus, press and hover a clear accent.
 - Let the kite move subtly. Keep ordinary reading surfaces still. Respect reduced motion. Retain manual pause and keyboard access.
 - Let Blog lead with the first sentence. Give a Lens entry a perspective and the detail that shaped it. Let Pursuits show ongoing practice. Keep Contact’s email readable, its copy state clear and its social icons individually named for screen readers.
+- Use the shared reading heading. Keep Share and Copy Markdown separate at the right of each entry. Share the original address. Copy the full essay or the individual entry. Preserve working links without scripts and test clipboard denial and cancelled shares.
+- Start with the title in words. Try an optional drawing only if it helps readers find a subject. Compare the same text with and without it, including a long title at phone width. Leave out a drawing that just repeats the words.
 - Show a finished diagram first. Offer Raw in one tap above it when a real draft adds insight. Provide Compare on suitable desktops, with keyboard access. Preserve the disclosure fallback. Use consecutive Markdown images titled `Polished` and `Raw` as shown in the guide. Never fabricate raw notes, handwriting or personal claims. Identify an illustrative study as such.
 - Keep the guide and production build separate. Preserve useful Markdown, canonical links and the existing discovery files. Keep private drafts, the signature master, credentials and private preview links out of the public repository.
 

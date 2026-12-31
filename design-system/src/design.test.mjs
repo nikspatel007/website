@@ -501,92 +501,97 @@ test('Icon search shares the command-line lookup and preserves the unfiltered fa
   assert.ok(!read('contact/index.html').includes('gallery.js'))
 })
 
-test('Single-entry actions preserve source and use stable fragment links without scripts',async()=>{
-  const {entry,reviewRoute}=await import('./design/entry.mjs')
-  const html=read('design/reading/index.html')
-  const all=read('design/reading/index.md')
-  assert.match(html,/name="layout" value="menu" checked/)
-  assert.ok(html.includes('name="layout" value="inline"'))
-  assert.doesNotMatch(all,/Copy link|Copy Markdown|<button|<svg|placement|A · |B · /)
-  for(const file of readdirSync('content/reading')){
+test('Heading drawings are optional, keep the title and never stand in for tools',async()=>{
+  const {entry,heading,readingList}=await import('./design/entry.mjs')
+  assert.match(heading('Through my lens'),/section-title"><h1>Through my lens<\/h1>/)
+  assert.ok(heading('Through my lens',{mark:'lens'}).includes(icon('lens')+'<h1>Through my lens</h1>'))
+  assert.throws(()=>heading('Title',{mark:'share'}),/editorial/)
+  assert.throws(()=>heading('   ',{mark:'lens'}),/words/)
+  const item={title:'A & B',slug:'something',body:'A [link](/) and `</textarea>`.',mark:'care'}
+  for(const slug of ['','../a','a#b'])assert.throws(()=>entry({...item,slug}),/slug/)
+  assert.throws(()=>entry({...item,href:'//another.test/'}),/directory/)
+  assert.throws(()=>readingList({title:'Lens',items:[],files:'/../'}),/directory/)
+  const {html,markdown}=entry(item,{collection:'/lens/'})
+  assert.ok(html.includes(icon('care')+'<h2 id="something">A &amp; B</h2>'))
+  assert.match(html,/aria-label="Actions for A &amp; B"/)
+  assert.doesNotMatch(html,/<\/textarea>/)
+  assert.equal(markdown,'# A & B\n\n'+item.body+'\n')
+  const post={title:'Post',slug:'post',mark:'garba',href:'/writing/post/',first:'First line.'}
+  const blog={title:'Blog',mark:'blog',items:[post],links:true}
+  for(const layout of ['plain','section','entries']){
+    const {html}=readingList({...blog,layout})
+    assert.equal(html.includes(icon('blog')),layout==='section')
+    assert.equal(html.includes(icon('garba')),layout==='entries')
+    assert.match(html,/<h2 id="post"><a href="\/writing\/post\/">Post<\/a><\/h2>/)
+    assert.ok(html.includes('data-action="share" href="/writing/post/"'))
+    assert.ok(html.includes('data-action="copy" href="/writing/post/index.md"'))
+    assert.doesNotMatch(html,/fieldset|mark-study/)
+  }
+  assert.throws(()=>readingList({...blog,items:[post,post]}),/Duplicate/)
+})
+
+test('One study changes only the drawings. The two links stand on their own without scripts',async()=>{
+  const {reviewRoute}=await import('./design/entry.mjs')
+  const html=read('design/reading/index.html'), md=read('design/reading/index.md')
+  assert.match(html,/name="marks" value="plain" checked/)
+  for(const pick of ['section','entries'])assert.ok(html.includes('name="marks" value="'+pick+'"'))
+  assert.doesNotMatch(html,/entry-trigger|entry-actions|name="layout"/)
+  assert.doesNotMatch(md,/Copy link|Copy Markdown|<button|<svg|placement|A · |B · |C · /)
+  const files=readdirSync('content/reading')
+  assert.equal(html.split('class="entry-tools"').length-1,files.length)
+  assert.equal(html.split('class="entry-sheet"').length,2)
+  for(const name of ['share','copy'])assert.equal(html.split(icon(name)).length-1,files.length)
+  for(const file of files){
     const slug=file.slice(0,-3)
     const source=readFileSync('content/reading/'+file,'utf8').trim()
     assert.equal(read('design/reading/'+file).trim(),source)
-    assert.ok(html.includes('href="'+reviewRoute+'#'+slug+'"'))
-    assert.ok(html.includes('href="'+reviewRoute+file+'"'))
-    assert.ok(all.includes('#'+source))
+    assert.ok(html.includes('data-action="share" href="'+reviewRoute+'#'+slug+'"'))
+    assert.ok(html.includes('data-action="copy" href="'+reviewRoute+file+'"'))
+    assert.ok(md.includes('#'+source))
   }
-  assert.throws(()=>entry({slug:'../private'}),/slug/)
-  const item=entry({slug:'example',title:'An & example',body:'A [link](/design/) with &amp; and `</textarea>`.'},{collection:'/lens/'})
-  assert.ok(item.html.includes('href="/lens/#example"'))
-  assert.equal(item.html.match(/<\/textarea>/g).length,1)
-  assert.ok(item.markdown.includes('[link](/design/)'))
+  assert.deepEqual(findIcons(catalog,'send').map(i=>i.name),['share'])
+  assert.ok(read('entry.css').includes('min-width:var(--target);min-height:var(--target)'))
 })
 
-test('One icon and inline actions copy the same values and recover from denial',async()=>{
-  const {enableEntryTools}=await import('../public/entry.js')
-  const element=(props={})=>({
-    hidden:true,dataset:{},handlers:{},attrs:{},
-    addEventListener(name,fn){this.handlers[name]=fn},
-    setAttribute(name,val){this.attrs[name]=val},
-    removeAttribute(name){if(name==='data-result')delete this.dataset.result},
-    focus(){doc.activeElement=this},...props
-  })
-  const doc=element()
-  const copyLink=element({dataset:{copy:'link'}}),copyText=element({dataset:{copy:'markdown'}})
-  const url='https://localhost/lens/#example'
-  const fallback=element({querySelector:()=>({href:url})})
-  const trigger=element(),status=element()
-  const manual=element({defaultValue:'# A title\n\nA [link](/) in Markdown.\n',select(){this.selected=true}})
-  const actions=element({querySelectorAll:()=>[copyLink,copyText],querySelector:()=>copyLink})
-  const root=element({contains:t=>[trigger,manual,copyLink,copyText].includes(t),querySelector:q=>({
-    '.entry-fallback':fallback,'.entry-trigger':trigger,'.entry-actions':actions,
-    '[role=status]':status,textarea:manual
-  })[q]})
-  const container=element({querySelectorAll:()=>[root],ownerDocument:doc})
-  const radio={value:'menu'}
-  const picker=element({querySelector:()=>radio})
+test('Sharing targets the original entry and respects native cancellation',async()=>{
+  const {shareEntry}=await import('../public/entry.js')
+  const payload={title:'Entry',url:'https://example.test/lens/#entry'}
+  const sent=[]
+  const share=async value=>sent.push(value)
+  assert.equal(await shareEntry(payload,{share}),'shared')
+  assert.equal(await shareEntry(payload,{}),'fallback')
+  assert.equal(await shareEntry(payload,{share,canShare:()=>false}),'fallback')
+  for(const [name,result] of [['AbortError','cancelled'],['NotAllowedError','fallback']]){
+    assert.equal(await shareEntry(payload,{share(){throw new DOMException('Unavailable',name)}}),result)
+  }
+  assert.deepEqual(sent,[payload])
+})
+
+test('Copy writes only source Markdown, starts in the tap and keeps a manual fallback',async()=>{
+  const {copyEntry}=await import('../public/entry.js')
+  const md='# Title\n\nA [link](/design/) and *emphasis*.\n'
+  const url='/lens/item.md', response={ok:true,text:async()=>md}
+  const load=async()=>response
   const writes=[]
-  let denied=false,pending
-  enableEntryTools(container,picker,text=>{
-    if(denied)throw Error('Copy denied')
-    if(pending)return new Promise(resolve=>{pending=resolve})
-    writes.push(text)
-  })
-  assert.ok(fallback.hidden&&actions.hidden&&!trigger.hidden&&!picker.hidden)
-  trigger.handlers.click()
-  assert.equal(trigger.attrs['aria-expanded'],'true')
-  copyLink.focus()
-  await copyLink.handlers.click()
-  assert.equal(doc.activeElement,trigger)
-  assert.equal(status.textContent,'Link copied')
-  assert.ok(actions.hidden)
-  trigger.handlers.click()
-  doc.handlers.click({target:doc})
-  assert.ok(actions.hidden)
-  trigger.handlers.click()
-  root.handlers.keydown({key:'Escape',preventDefault(){}})
-  assert.ok(actions.hidden&&doc.activeElement===trigger)
-  radio.value='inline'
-  picker.handlers.change()
-  assert.ok(!actions.hidden&&trigger.hidden)
-  await copyText.handlers.click()
-  assert.deepEqual(writes,[url,manual.defaultValue])
-  assert.equal(status.textContent,'Markdown copied')
-  denied=true
-  await copyLink.handlers.click()
-  assert.ok(manual.selected&&!manual.hidden)
-  assert.equal(manual.value,url)
-  await copyText.handlers.click()
-  assert.equal(manual.value,manual.defaultValue)
-  assert.match(status.textContent,/selected text/)
-  denied=false
-  pending=true
-  const finish=copyText.handlers.click()
-  radio.value='menu'
-  picker.handlers.change()
-  pending()
-  await finish
-  assert.ok(manual.hidden&&actions.hidden)
-  assert.equal(status.textContent,'')
+  const clipboard={writeText:async value=>writes.push(value)}
+  assert.deepEqual(await copyEntry(url,{load,clipboard}),{state:'copied'})
+  let deliver,started=false
+  const pending=new Promise(resolve=>{deliver=resolve})
+  class Item{constructor(data){this.data=data}}
+  const copying=copyEntry(url,{load:()=>pending,Item,clipboard:{async write([item]){
+    started=true
+    const file=await item.data['text/plain']
+    writes.push(await file.text())
+  }}})
+  assert.ok(started)
+  deliver(response)
+  assert.deepEqual(await copying,{state:'copied'})
+  for(const disabled of [null,{writeText(){throw Error('Denied')}},{write(){throw Error('Denied')}}]){
+    assert.deepEqual(await copyEntry(url,{load,clipboard:disabled,Item}),{state:'manual',text:md})
+  }
+  for(const fail of [async()=>({ok:false}),async()=>({ok:true,text:async()=>'<html>Sign in</html>'}),async()=>{throw Error('Offline')}]){
+    assert.deepEqual(await copyEntry(url,{load:fail,clipboard}),{state:'unavailable'})
+    assert.deepEqual(await copyEntry(url,{load:fail,Item,clipboard:{write(){throw Error('Denied')}}}),{state:'unavailable'})
+  }
+  assert.deepEqual(writes,[md,md])
 })

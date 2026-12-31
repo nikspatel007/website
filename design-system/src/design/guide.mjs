@@ -13,7 +13,7 @@ const typeSample = '<div class="type-sample"><span>Newsreader<small>Names and ti
 const swatches = '<ul class="swatches">'+Object.entries(palette).map(([key,label])=>
   '<li><i style="background:var(--'+key+')" aria-hidden="true"></i>'+label+'<small>'+colorValue(key)+'</small></li>'
 ).join('')+'</ul>'
-const states = '<ul class="states">'+[['copy','Copy'],['check','Copied'],['mail','Email'],['close','Close']].map(
+const states = '<ul class="states">'+[['share','Share'],['copy','Copy'],['check','Copied'],['mail','Email'],['close','Close']].map(
   ([name,label])=>'<li>'+icon(name)+label+'</li>'
 ).join('')+'</ul>'
 
@@ -35,6 +35,8 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
   const specs=[
     'Set entry titles at '+tokens.type['entry-title']+' and body text at '+tokens.type['entry-text']+'.',
     'Limit the reading column to '+tokens.space.measure+'. Allow '+tokens.space['entry-gap']+' between Lens entries and pursuits.',
+    'Share and Copy use '+tokens.controls['action-size']+' symbols in separate '+tokens.controls.target+' targets. Align both with the first line of the title.',
+    'In the heading study, leave '+tokens.space['mark-gap']+' between a drawing and its title. Put the drawing in the margin on wide screens.',
     'Reserve red for the kite, hover, press and keyboard focus.',
     'Each breeze lasts '+breezeMs/1000+' seconds. Keep the skyline, signature and text still.'
   ].map(line=>'- '+line).join('\n')
@@ -46,7 +48,7 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     contact:[details,'[Open Contact](/contact/)'],
     icons:gallery(),
     navigation:['<div class="nav-example">'+nav+'</div>',navMarkdown],
-    states:[states,'Email, Copy, Copied and Close share the same outline style.']
+    states:[states,'Share, Copy, Copied, Email and Close share the same outline style.']
   }
   function render(text,index){
     return text.replace(/<!-- specimen (\w+) -->/g,(_,key)=>specimens[key][index])
@@ -58,7 +60,7 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     const id=label.toLowerCase().replaceAll(' ','-')
     toc.push('<a href="#'+id+'">'+label+'</a>')
     const content=render(renderWriting(rest.join('\n'))
-      .replace(/<h3>(Blog|Lens|Pursuits)<\/h3>/g,(_,text)=>'<div class="chapter">'+icon(text.toLowerCase())+'<h3 id="'+text.toLowerCase()+'">'+text+'</h3></div>'),0)
+      .replace(/<h3>(Blog|Lens|Pursuits)<\/h3>/g,(_,text)=>'<h3 id="'+text.toLowerCase()+'">'+text+'</h3>'),0)
     markup.push('<section aria-labelledby="'+id+'"><h2 id="'+id+'">'+label+'</h2><div>'+content+'</div></section>')
   }
   const files='[Design tokens](/design/tokens.json) · [CSS variables](/design/tokens.css)'
