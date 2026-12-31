@@ -7,101 +7,101 @@ const dot = (x,y,r=2.1) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="curren
 const circle = (x,y,r) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'
 
 // Keep the sections in reading order. Each entry has a stable filename, a
-// short name and the paths shared by the guide, the inline SVG and the file.
+// label, paths and optional search terms. Aliases never create extra SVGs.
 export const drawings = {
   Sections: {
     blog: ['Blog',
       line('M8 36 13 17Q22 16 30 8L40 18Q32 26 31 35L12 39M27 11l10 10M31 9l5-5 8 8-5 5M9 37l11-11')+
       circle(22,24,2.65)+
       fine('M3 42C14 34 33 46 45 26')+
-      ink('M3 42Q8 36 18 37.5Q9 37.6 3 42Z')],
+      ink('M3 42Q8 36 18 37.5Q9 37.6 3 42Z'), ['essay','essays','pen','writing','blogs','blog post']],
     lens: ['Lens',
       line('M3 26C13 10 31 6 45 20C35 36 18 41 3 26Z')+
       circle(24,23.25,10)+dot(24,21.8,3.35)+
-      fine('M4 35C14 27 28 32 44 18')],
+      fine('M4 35C14 27 28 32 44 18'), ['perspective','worldview','world view','viewpoint','eye']],
     pursuits: ['Pursuits',
       line('M3 29 14.5 13 20 21M15 28 30 6 45 28')+
       fine('M24 15l4 1 3-4 5 3')+
       line('M8 43C15 32 38 38 32 31C29 28 18 32 21 27Q23 24 30 23')+
-      dot(30,23,2.25)]
+      dot(30,23,2.25), ['practice','hobbies','trail','mountains']]
   },
   Pursuits: {
     work: ['Work',
       line('M15 13 3 25l11 10M34 12l11 10-12 12')+
       ink('M17 44Q20 29 27 15Q24 32 17 44Z')+
-      fine('M17 44Q23 24 27 15')+dot(29,8,2.35)],
+      fine('M17 44Q23 24 27 15')+dot(29,8,2.35), ['code','software','programming']],
     tinkering: ['Tinkering',
       line('M22 15 9 42M26 15l13 27M12 35Q28 39 42 24M24 3v3')+
-      circle(24,11,4.5)+fine('M5 32Q16 39 31 35M12 30l4 2M29 23l6 12')+dot(38,28.3)],
+      circle(24,11,4.5)+fine('M5 32Q16 39 31 35M12 30l4 2M29 23l6 12')+dot(38,28.3), ['prototype','making','experiment','compass']],
     lumen: ['Lumen',
       line('M33 18V34H27V40H15V34H9V28H4V16H10V10H22V16H28')+
       fine('M14 10Q16 5 22 4M20 16q2-8 9-9')+
       line('M26 19C29 12 37 18 41 11C45 4 34 2 32 9C29 22 44 16 39 28')+
-      ink('M10 17h5v5h-5zM19 25h4v4h-4z')+dot(39,28,1.9)],
+      ink('M10 17h5v5h-5zM19 25h4v4h-4z')+dot(39,28,1.9), ['pixel art','strawberry','ai art']],
     garba: ['Garba',
       dot(25,8,3.45)+
       line('M12 5Q11 16 23 16Q33 16 39 7M20 16Q26 22 21 26Q17 31 6 34Q24 42 42 31Q26 30 26 16M23 37l-3 7M27 37l5 4')+
-      fine('M8 23C-2 30 14 34 31 29C41 26 48 19 38 18M17 38Q28 43 42 35')],
+      fine('M8 23C-2 30 14 34 31 29C41 26 48 19 38 18M17 38Q28 43 42 35'), ['dance','dancer','turn']],
     running: ['Running',
       line('M7 26 13 13Q20 20 24 9Q27 22 39 26Q44 27 44 33C26 37 20 28 7 26ZM6 30C16 31 31 42 44 36')+
-      fine('M22 19l6-3M25 23l6-3M29 26l6-3M3 35h9M6 40h11')+dot(15,22,1.55)],
+      fine('M22 19l6-3M25 23l6-3M29 26l6-3M3 35h9M6 40h11')+dot(15,22,1.55), ['run','runner','shoe','jogging','5k','10k']],
     photography: ['Photography',
       line('M11 14H6q-2 0-2 3v19q0 2 3 2h34q3 0 3-3V17q0-3-3-3h-8l-4-6H19l-4 6ZM7 10h4')+
-      circle(24,25,8.75)+fine('M19 25q0-5 5-5')+dot(37.5,19,1.65)]
+      circle(24,25,8.75)+fine('M19 25q0-5 5-5')+dot(37.5,19,1.65), ['photo','photos','camera','camera lens','photograph','photographer','pictures','taking pictures']]
   },
   Ideas: {
     agents: ['Agents',
       line('M12 21C10 2 26 0 33 14C41 31 35 45 24 44C18 43 15 39 14 34')+
       line('M22 15C44 5 51 20 37 29C20 41 0 37 4 25Q5 21 12 17')+
-      dot(23,24,3.2)+dot(38.4,12.7,1.75)],
+      dot(23,24,3.2)+dot(38.4,12.7,1.75), ['agent','ai agent','ai agents','automation']],
     decision: ['Decision',
       line('M23 43C23 24 20 21 6 12M23 40C23 26 32 24 37 13')+
       fine('M23 28V8')+
-      circle(6,10,3.2)+dot(23,29,2.5)+dot(38,9,4)],
+      circle(6,10,3.2)+dot(23,29,2.5)+dot(38,9,4), ['decisions','choice','tradeoff','trade-off','fork']],
     team: ['Team',
       circle(11,18,4.5)+circle(37,18,4.5)+dot(24,12,5)+
       line('M3 35Q3 25 12 25M45 35Q45 25 36 25M11 39C11 18 36 14 36 39')+
-      fine('M7 40Q22 41 40 35')],
+      fine('M7 40Q22 41 40 35'), ['people','leadership','collaboration']],
     conversation: ['Conversation',
       line('M29 24Q25 29 14 28L5 33 8 25C-2 16 7 6 19 6C31 6 37 14 33 21M21 33Q26 38 34 37L43 41 40 34Q49 24 37 19')+
-      fine('M10 20Q19 20 26 14')+dot(26,14)],
+      fine('M10 20Q19 20 26 14')+dot(26,14), ['message','chat','discussion','meeting','meetings']],
     time: ['Time',
       line('M19 6A18.5 18.5 0 1 0 29 6M24 13V25L37 18')+
-      fine('M8 25h3M24 38v3M37 25h3')+dot(24,5.5)+dot(24,25,2.5)],
+      fine('M8 25h3M24 38v3M37 25h3')+dot(24,5.5)+dot(24,25,2.5), ['clock','timer','duration']],
     care: ['Care',
       line('M23 40C15 34 3 26 4 16C5 5 19 4 24 15C31 2 45 7 44 18Q43 27 30 36')+
       fine('M9 38C16 27 21 32 28 24C31 20 25 18 24 22C22 28 32 30 39 27')+
-      dot(9,38,1.9)]
+      dot(9,38,1.9), ['heart','empathy']]
   },
   Writing: {
     note: ['Field note',
       line('M9 9Q19 9 36 5L39 37Q27 37 12 42ZM13 5l3 36')+
-      fine('M20 17l11-2M21 23l9-2M22 29l5-1')+dot(31,21,1.5)],
+      fine('M20 17l11-2M21 23l9-2M22 29l5-1')+dot(31,21,1.5), ['field notes','notebook','journal']],
     quote: ['Quote',
       ink('M21 8C3 15 0 36 12 36C22 36 22 22 12 23C13 17 17 12 21 8ZM43 8C25 15 22 36 34 36C44 36 44 22 34 23C35 17 39 12 43 8Z')+
-      fine('M10 42Q27 41 42 34')],
+      fine('M10 42Q27 41 42 34'), ['quotes','quotation','blockquote']],
     link: ['Link',
       line('M22 16l7-7C40-2 52 14 38 24l-7 6M17 19l-8 7C-2 36 13 50 23 38l5-6')+
-      fine('M13 33Q24 27 34 14')+dot(24,24)],
+      fine('M13 33Q24 27 34 14')+dot(24,24), ['anchor','permalink','hyperlink']],
     bookmark: ['Bookmark',
       line('M11 42V9Q11 6 14 6H35Q37 6 37 9V41L24 30Z')+
-      fine('M16 12H31M28 6v12l3-2 3 2V6')+dot(17,12,1.6)],
+      fine('M16 12H31M28 6v12l3-2 3 2V6')+dot(17,12,1.6), ['save','read later']],
     diagram: ['Diagram',
       line('M24 14V19C24 26 10 20 10 31M24 19C24 24 38 18 38 29M5 31h10v10H5zM33 29h10v10H33z')+
-      circle(24,9,5)+dot(24,21)],
+      circle(24,9,5)+dot(24,21), ['flowchart','flow chart','workflow','process map']],
     raw: ['Raw notes',
       line('M4 35 13 15Q11 36 19 25C27 13 28 1 23 6C15 14 16 41 23 35Q27 32 35 18Q24 43 44 23')+
-      fine('M8 42Q16 37 40 35')+dot(37,11)]
+      fine('M8 42Q16 37 40 35')+dot(37,11), ['draft','rough','sketch','handwriting','notes']]
   },
   'Kite and city': {
     kite: ['Kite',
       line('M17 8 39 4 44 26 23 28ZM17 8Q32 8 44 26M39 4 23 28')+
-      fine('M27 22C21 39 10 25 12 36Q13 42 3 44M21 28l-2 6 6-3Z')+dot(27,22,1.65)],
+      fine('M27 22C21 39 10 25 12 36Q13 42 3 44M21 28l-2 6 6-3Z')+dot(27,22,1.65), ['patang','kite flying']],
     breeze: ['Breeze',
       line('M4 22C19 22 43 18 39 8C36 1 25 8 31 13M9 29C25 29 47 23 44 35Q43 42 35 40')+
-      fine('M6 15Q18 16 22 11M14 36Q22 35 28 33')+dot(22,11,1.7)],
+      fine('M6 15Q18 16 22 11M14 36Q22 35 28 33')+dot(22,11,1.7), ['wind','air']],
     skyline: ['Chicago',
       line('M3 35h5V21h5v-7h4V9h6v16h5v-6h6v13h5v-6h4v9M18 9V3M22 9V4')+
-      fine('M4 39Q24 37 45 38M14 43l17-1M31 19v-5')+dot(39,13)]
+      fine('M4 39Q24 37 45 38M14 43l17-1M31 19v-5')+dot(39,13), ['city','buildings','lake michigan']]
   }
 }

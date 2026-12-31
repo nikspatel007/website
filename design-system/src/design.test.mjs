@@ -1,4 +1,6 @@
 import {test} from 'node:test'
+import {execFileSync} from 'node:child_process'
+import {findIcons,indexIcons} from './design/catalog.mjs'
 import {runInNewContext} from 'node:vm'
 import {tokens} from './design/tokens.mjs'
 import {contactComponent} from './design/contact.mjs'
@@ -418,4 +420,54 @@ test('Raw is one action on touch and the optional range stays in sync on desktop
 test('The GitHub proof stays in sync with the original drawings',async()=>{
   const {plate}=await import('./plate.mjs')
   assert.equal(readFileSync('drawings.svg','utf8'),plate(),'Run node design-system/src/plate.mjs from the repository root')
+})
+
+test('Aliases resolve to existing SVGs and words never match by substring',()=>{
+  const rows=JSON.parse(read('design/icons/index.json'))
+  const search=text=>findIcons(rows,text).map(row=>row.name)
+  for(const {name,label,aliases} of rows){
+    for(const query of [name,label,...aliases])assert.deepEqual(search(query),[name],query)
+  }
+  assert.deepEqual(search('Camera LENS'),['photography'])
+  assert.deepEqual(search('perspective'),['lens'])
+  assert.deepEqual(search('FIELD-notes'),['note'])
+  const subset=rows.filter(item=>['x','mail','copy'].includes(item.name))
+  assert.deepEqual(findIcons(subset,'copy the email address').map(item=>item.name).sort(),['copy','mail'])
+  assert.deepEqual(findIcons(subset,'example'),[])
+  assert.deepEqual(search(''),[])
+  assert.deepEqual(search('!!!'),[])
+})
+
+test('Agent lookup reads the same catalog as the build and needs no shell parsing',()=>{
+  const lookup=(...args)=>JSON.parse(execFileSync(process.execPath,['src/find-icon.mjs',...args],{encoding:'utf8'}))
+  assert.deepEqual(lookup('--list'),catalog)
+  assert.deepEqual(lookup('camera','lens').map(item=>item.href),['/design/icons/photography.svg'])
+  assert.deepEqual(lookup('!!!'),[])
+})
+
+test('Reject conflicting keys, terms and copies before writing assets',()=>{
+  const first=['Field note','<path d="M1 2L3 4"/>',['notebook']]
+  const second=['Journal','<path d="M5 6L7 8"/>']
+  const attempt=other=>indexIcons({Writing:{note:first},Ideas:other})
+  assert.throws(()=>attempt({note:second}),/Duplicate icon note/)
+  assert.throws(()=>attempt({'bad/key':second}),/Invalid icon key/)
+  assert.throws(()=>attempt({'field-note':second}),/already belongs to note/)
+  assert.throws(()=>attempt({journal:[...second,['NoteBOOK']]}),/already belongs to note/)
+  assert.throws(()=>attempt({journal:[...second,[' ']]}),/Empty icon term/)
+  assert.throws(()=>attempt({journal:['Journal','<path  d="M1 2L3 4"/>']}),/Duplicate artwork/)
+  assert.equal(attempt({journal:second}).catalog.length,2)
+})
+
+test('Review sheets use the source paths at actual editorial and control sizes',async()=>{
+  const {comparison}=await import('./plate.mjs')
+  const proof=comparison(['garba','running','photography'])
+  for(const size of [28,48,96]){
+    assert.equal(proof.split('width="'+size+'" height="'+size+'"').length-1,3)
+  }
+  const detail=icon('running').match(/<path .*(?=<\/svg>)/)[0]
+  assert.equal(proof.split(detail).length-1,3)
+  assert.ok(comparison(['copy','mail']).includes('width="16" height="16"'))
+  assert.ok(comparison(['linkedin']).includes('viewBox="0 0 16 16"'))
+  assert.throws(()=>comparison(['close','lens']),/same grid/)
+  assert.throws(()=>comparison(['missing/icon']),/existing icon keys/)
 })

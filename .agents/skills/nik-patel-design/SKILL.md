@@ -1,0 +1,40 @@
+---
+name: nik-patel-design
+description: Design, extend or review Nik-Patel.com and its personal design system. Use for original SVG icons, visual identity, tokens, typography, spacing, interface states, the kite, Blog, Lens, Pursuits, Contact, Markdown reading layouts and Polished / Raw diagrams. Scope this to Nik Patel’s personal site and its reusable assets. Skip unrelated company sites, infrastructure and prose-only edits.
+---
+
+# Nik Patel design
+
+Make the work easy to read and distinctly personal. Let a concrete decision, an original drawing or a small interaction reveal the person behind it. Give every element a job.
+
+## Start with the source
+
+Work from the website repository root. Read `AGENTS.md` and the relevant decisions in `design-system/README.md`. Check `design-system/tokens.json`, the related example in `design-system/content/design.md` and its implementation before editing. Use the current code for exact values and the guide for intent. Flag discrepancies rather than silently changing an approved choice.
+
+For a critique, show the tradeoff using the actual page or artwork. For a design decision, show a small visual comparison, recommend one option and ask one question at a time. For an implementation, use the approved direction and test the smallest complete change. Keep exploratory work in the guide unless the request includes integration.
+
+## Choose the right work
+
+| Task | How to proceed |
+| --- | --- |
+| Draw, select or maintain icons | Follow [the icon workflow](references/icons.md). Search by meaning first. Distinguish reusable symbols, one-off illustrations, controls and service marks. Use named originals from the catalog. |
+| Adjust type, color, spacing or component states | Use the semantic tokens, `design-system/public/style.css` and the shared component in `design-system/src/design/`. Keep guide-only layout in `public/guide.css` under the design system. Demonstrate behavior in the guide. |
+| Change the identity or motion | Check `design-system/src/identity.mjs` and `design-system/public/kite-motion.js`. Retain the original signature proportions and the connection from the pen stroke to the thread. Keep the skyline still. |
+| Design a reading pattern | Check `design-system/src/writing.mjs`, `design-system/src/design/study.mjs` and the guide’s Reading and Humanity sections. Read `PERSONAL-SITE.md` before working on production templates or content. |
+
+## Protect the character of the site
+
+- Keep the homepage to the kite illustration, selectable name, short introduction and Blog · Lens · Pursuits · Contact in words. Let the illustration reveal My roots on demand. Keep the signature at the illustration and the end of essays.
+- Use upright Newsreader for names and headings, DM Sans for body and navigation, ink on white and a comfortable reading measure. Preserve the balanced spacing. The resting homepage reserves red for the kite. Give focus, press and hover a clear accent.
+- Let the kite move subtly. Keep ordinary reading surfaces still. Respect reduced motion. Retain manual pause and keyboard access.
+- Let Blog lead with the first sentence. Give a Lens entry a perspective and the detail that shaped it. Let Pursuits show ongoing practice. Keep Contact’s email readable, its copy state clear and its social icons individually named for screen readers.
+- Show a finished diagram first. Offer Raw in one tap above it when a real draft adds insight. Provide Compare on suitable desktops, with keyboard access. Preserve the disclosure fallback. Use consecutive Markdown images titled `Polished` and `Raw` as shown in the guide. Never fabricate raw notes, handwriting or personal claims. Identify an illustrative study as such.
+- Keep the guide and production build separate. Preserve useful Markdown, canonical links and the existing discovery files. Keep private drafts, the signature master, credentials and private preview links out of the public repository.
+
+## Verify and hand off
+
+Use the repository's Node version. Install missing dependencies with `npm ci` in each affected package. Run `npm test --prefix design-system`. Serve the built guide with `python3 -m http.server 4174 --bind 127.0.0.1 --directory design-system/dist` and inspect `/design/` when changing visible work.
+
+Check phone and desktop widths, keyboard focus, reduced motion, the no-script path, copy feedback and meaningful failure states as applicable. Inspect the Markdown counterpart. For a guide-only change, check that production output stays unchanged. Follow the root repository checks for a PR.
+
+Report the design choice, where to see it, relevant checks and any open decision. Keep publication, merging and deployment separate from design review.

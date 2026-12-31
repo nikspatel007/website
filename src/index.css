@@ -1,6 +1,7 @@
 @import "tailwindcss";
-/* The standalone guide has its own stylesheet and build. */
+/* Keep guide examples and agent instructions out of the production CSS. */
 @source not "../design-system";
+@source not "../.agents";
 
 /* Design System - Custom Properties */
 @theme {

@@ -7,12 +7,14 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, red on interaction, balanced spacing | Approved for the homepage |
-| [Icons](#icons) | 24 original drawings, six controls and three service logos | Drawings in review |
+| [Icons](#icons) | Original editorial drawings, controls and service logos | Drawings in review |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 
 ## Run the guide
+
+For agent-assisted work, use [the Nik Patel design skill](../.agents/skills/nik-patel-design/SKILL.md). It covers visual decisions, drawing, diagrams and verification. For example, ask “Use $nik-patel-design to find the right mark for a camera article and show how it fits the page.”
 
 From the repository root with Node 20 or later and Python 3 available, run these commands.
 
@@ -122,21 +124,40 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 **Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. The dot from the handwritten i becomes a focal point. Use it where it says something, such as the pupil in Lens or the dancer’s head in Garba.
 
-![The 24 original section, subject, writing and personal drawings](drawings.svg)
+![Original section, subject, writing and personal drawings](drawings.svg)
 
 **Placement.** Leave the homepage links in words. On an inside page, place a single drawing beside the section title. A pursuit can have a smaller drawing when it helps a reader find the subject. Leave the text visible and keep artwork out of copied Markdown.
 
 | Family | Drawing rules | Example sizes |
 | --- | --- | --- |
-| 24 editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 48 px section, 28 px subject |
-| 6 controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 16 px breeze |
-| 3 service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
+| Editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 48 px section, 28 px subject |
+| Controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 16 px breeze |
+| Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
 
 **Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
 
-**Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid and file path. The same keys drive the SVG exports.
+**Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
 
-**Add a drawing.** Start with a specific subject and test it in its smallest placement. Add one named entry to [drawings.mjs](src/design/drawings.mjs), then run `node design-system/src/plate.mjs` from the repository root to refresh the sheet. Keep existing names stable.
+### Growing the library
+
+Review a gap when a new pursuit, essay, diagram or control needs a symbol. Start with the reader's task. A new post does not need a new icon.
+
+```sh
+node design-system/src/find-icon.mjs "camera lens"
+node design-system/src/find-icon.mjs --list
+```
+
+| Signal | What to do |
+| --- | --- |
+| The meaning already exists | Reuse its key. “Camera lens” finds Photography. “Perspective” finds Lens. Add a search alias if another phrase would help. |
+| The subject belongs to one story | Keep its illustration with that story. The blue loop can explain one sketch while Lumen represents the pursuit. |
+| The subject returns in a second distinct piece | Consider a shared drawing when the same mark helps readers recognize both uses. |
+| A lasting destination or essential action needs an identity | Propose a mark at first use. Show it at actual size alongside two existing marks. |
+| Multiple marks start to overlap | Choose the clearest one for new work. Migrate references and preserve old URLs before retiring a key. |
+
+Include the placement, closest alternative and reason for a new drawing in the review. Record a recurring gap there even when the best answer today is text. Keep review tied to the work, with no scheduled quota.
+
+For a new editorial mark, add one named entry to [drawings.mjs](src/design/drawings.mjs). Run `node design-system/src/plate.mjs` from the repository root and `npm test --prefix design-system`. The build updates the gallery, download, index and Markdown together. Follow the [drawing and review instructions](../.agents/skills/nik-patel-design/references/icons.md) for the visual checks.
 
 ## Humanity
 
