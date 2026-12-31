@@ -1,0 +1,22 @@
+.motion-study{max-width:32rem}
+.motion-study article>.icon{display:block;width:3rem;height:3rem;margin-bottom:1.15rem}
+.motion-study [data-detail]{color:var(--interaction)}
+.motion-study article h1{font-size:clamp(2rem,8.8vw,2.85rem);margin:0 0 .65rem}
+.motion-study article p{font-size:1rem;line-height:1.55;max-width:39ch;color:var(--text)}
+.motion-study nav{margin-top:2rem;border-bottom:1px solid var(--rule)}
+.motion-study nav a{display:grid;grid-template-columns:1.3rem 1fr auto;gap:clamp(.55rem,3vw,1rem);align-items:center;padding:1.15rem .25rem;border-top:1px solid var(--rule);text-decoration:none}
+.motion-study .letter,.motion-study .time{font:500 .9rem/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.motion-study .time,.motion-study small{color:var(--muted)}
+.motion-study .choice{font:480 1.45rem/1.15 var(--serif);letter-spacing:-.025em}
+.motion-study small{display:block;margin-top:.2rem;font:420 .92rem/1.35 var(--sans);letter-spacing:normal}
+.motion-study .still{display:none}
+@media(prefers-reduced-motion:reduce){
+  .motion-study .still{display:block}
+}
+@media(prefers-reduced-motion:no-preference){
+  #contact[open][data-motion="b"],#contact[open][data-motion="b"]::backdrop{animation:appear 140ms ease-out}
+  #contact[open][data-motion="c"]{animation:lift 180ms cubic-bezier(.2,.65,.35,1)}
+  #contact[open][data-motion="c"]::backdrop{animation:appear 180ms ease-out}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+  @keyframes lift{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}

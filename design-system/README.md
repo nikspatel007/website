@@ -118,7 +118,7 @@ Use the default spacing scale of 1. Values come from the home group in [tokens.j
 
 The landscape rule takes precedence when both conditions apply.
 
-### Motion · approved
+### Kite motion · approved
 
 Give the kite an irregular breeze every 20–40 seconds. Keep the signature, skyline, water and typography still. Let the string follow the kite.
 
@@ -130,6 +130,12 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 - Keep the picture and motion control independent. Replaying a breeze resets the timer so the animations never overlap.
 - With reduced motion enabled, show the still illustration and hide the motion control.
 - Cancel animation and timers in background tabs. When the page becomes visible, wait a fresh interval. Preserve a manual pause.
+
+### Contact motion · in review
+
+[Compare three ways to open Contact](http://127.0.0.1:4174/design/motion/). Each link opens the same native dialog, with the same content and close behavior. Use the keyboard to try a row, press Escape, then try the next. Compare the immediate response with the 140 ms fade and the 180 ms fade with a 4 px lift. All three open immediately with reduced motion. Without scripts, each opens the contact page.
+
+Keep the [example](src/design/motion.mjs), [styles](public/motion-study.css) and [selector](public/motion-study.js) in the guide until a treatment is approved. The website still opens Contact immediately.
 
 ## Mobile navigation
 

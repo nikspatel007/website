@@ -287,7 +287,7 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/navigation/index.html','design/reading/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reading/index.html'])
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path
@@ -642,4 +642,18 @@ test('All icons can inherit a color. Only the navigation drawings have a second 
   for(const value of [tokens.colors.ink,tokens.colors.lake,tokens.colors.interaction,'custom','detail','inherit']){
     assert.ok(guide.includes('value="'+value+'"'))
   }
+})
+
+test('Opening treatments are confined to Contact in the motion study',()=>{
+  const page=read('design/motion/index.html')
+  assert.deepEqual([...page.matchAll(/href="\/contact\/" data-motion="([a-c])"/g)].map(m=>m[1]),['a','b','c'])
+  assert.equal(page.split('<dialog id="contact"').length-1,1)
+  assert.ok(page.includes('src="/contact.js"')&&page.includes('src="/motion-study.js"'))
+  assert.ok(read('design/index.md').includes('](/design/motion/)'))
+  const css=read('motion-study.css')
+  assert.ok(css.indexOf('animation:')>css.indexOf('@media(prefers-reduced-motion:no-preference)'))
+  assert.ok(css.includes('appear 140ms')&&css.includes('lift 180ms')&&css.includes('translateY(4px)'))
+  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'))
+  assert.doesNotMatch(css,/data-motion="a"|infinite/)
+  for(const path of paths)if(path!=='design/motion/index.html')assert.doesNotMatch(read(path),/motion-study\.(?:js|css)/)
 })

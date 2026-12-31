@@ -14,6 +14,8 @@ In the signed edition, the handwritten name forms part of the kite string. The m
 
 Keep the name and introduction close. Leave a larger gap below the illustration. The breeze repeats at irregular intervals of 20 to 40 seconds.
 
+[Try three ways to open Contact](/design/motion/). The only difference is how the panel appears.
+
 ## Icons
 
 The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail. The dot from the eye seals the letter.

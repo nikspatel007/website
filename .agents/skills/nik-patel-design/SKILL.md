@@ -39,7 +39,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - The production entry is `scripts/build-personal-site.mjs`. It reads the opening of `content/profile.md` and renders the signed homepage. Use `public/nik-signature.webp` for the web. Keep the master private. Leave `src/pages/personal/home.html` to the generator.
 - For Blog use `content/posts/` and the publication checks in `PERSONAL-SITE.md`. For Lens and Pursuits edit one Markdown file per entry in `content/lens/` or `content/pursuits/`. Keep file names stable for links and copy actions. Use `scripts/collections.mjs` for editorial icon assignments.
 - Keep the guide unsigned. Check that the built homepage, reading pages and contact panel use the same approved components as the guide. Preview content and comparison controls stay out of the public build. Do not infer permission to publish drafts from a design approval.
-- Keep the existing 4.6 second kite breeze. Make new motion options opt-in examples until selected. Check the still state with reduced motion, the keyboard path, and the layout without scripts.
+- Keep the existing 4.6 second kite breeze. Keep new motion options in the guide until selected. For Contact, compare the three opening treatments at `/design/motion/` using the shared dialog. Keep keyboard focus return immediate. Check the still state with reduced motion, the keyboard path, and the layout without scripts.
 
 ## Record a decision
 
