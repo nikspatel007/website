@@ -323,7 +323,7 @@ test('Unsigned artwork renders independently of the private signature',()=>{
   assert.ok(!existsSync('dist/nik-ink.png'))
   const signed=artwork('<p>Example</p>',{signed:true})
   assert.match(signed,/aria-label="My roots"/)
-  assert.match(signed,/href="\/nik-ink.png"/)
+  assert.match(signed,/href="\/nik-signature\.webp"/)
   assert.match(signoff,/aria-label="Signed, Nik"/)
   for(const key of ['play','pause'])assert.ok(signed.includes(icon(key)))
 })

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -61,6 +61,9 @@ test('one Markdown file generates HTML, Markdown, feeds, sitemap, catalog and ag
   const outDir = join(tmp, 'out')
   try {
     cpSync(join(root, 'content'), contentDir, { recursive: true })
+    // Keep the fixture independent of real posts, including the first one.
+    rmSync(join(contentDir, 'posts'), { recursive: true })
+    mkdirSync(join(contentDir, 'posts'))
     writeFileSync(join(contentDir, 'posts/reliable-agents.md'), fixture)
     writeFileSync(join(contentDir, 'posts/draft.md'), draft)
     const result = buildPersonal({ contentDir, outDir })
@@ -70,9 +73,9 @@ test('one Markdown file generates HTML, Markdown, feeds, sitemap, catalog and ag
     assert.match(html, /<h1>Reliable agents: what I learned<\/h1>/)
     assert.match(html, /"@type":"BlogPosting"/)
     assert.match(html, /"datePublished":"2026-12-30"/)
-    assert.match(html, /data-np-copy="markdown"/)
-    const copy = JSON.parse(html.match(/<script type="application\/json" id="np-copy-source">([^]*?)<\/script>/)[1])
-    assert.equal(copy.markdown, md)
+    assert.ok(html.includes('<a class="copy" href="/writing/reliable-agents/index.md"'))
+    assert.ok(html.includes('src="/copy.js"'))
+    assert.equal(md,result.posts[0].markdown)
     const indexHtml = readFileSync(join(outDir, 'index.html'), 'utf8')
     assert.match(indexHtml, /<h1 id="nik-patel">Nik Patel<\/h1>/)
     assert.match(indexHtml, /"@type":"ProfilePage"/)
@@ -102,4 +105,53 @@ test('legacy fallback preserves the original Vite dependency entry without loadi
     assert.match(result.homePage, /await import\("\/assets\/index-test.js"\)/)
     assert.match(result.homePage, /"\/assets\/index-test.css"/)
   } finally { rmSync(tmp, { recursive: true, force: true }) }
+})
+
+test('signed homepage, four destinations, entry links and discovery ship without guide controls', () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'nik-pages-'))
+  const read = path => readFileSync(join(outDir, path), 'utf8')
+  try {
+    const {catalog} = buildPersonal({outDir})
+    const home = read('index.html')
+    assert.match(home,/data-breeze/)
+    assert.match(home,/class="roots"/)
+    assert.ok(home.includes('/nik-signature.webp'))
+    assert.doesNotMatch(home, /nik-ink|nav-choices|noindex|mark-study|\/design\//)
+    assert.doesNotMatch(read('index.md'), /My roots|Ahmedabad|<svg/)
+    const links = [...home.matchAll(/<a href="(.*?)"><svg[^>]+>.*?<\/svg><span>([^<]+)<\/span><\/a>/g)]
+    assert.deepEqual(links.slice(0,4).map(m=>m.slice(1)), [['/writing/','Blog'],['/lens/','Lens'],['/pursuits/','Pursuits'],['/contact/','Contact']])
+    assert.equal(catalog.sections.length,5)
+    for (const section of catalog.sections) {
+      const route = new URL(section.url).pathname
+      assert.ok(read(route+'index.html').includes('rel="canonical" href="'+section.url+'"'))
+      assert.ok(read('sitemap.xml').includes(section.url))
+      assert.ok(read('llms.txt').includes(section.markdown))
+      assert.ok(read(route+'index.md').startsWith('# '))
+    }
+    assert.ok(read('writing/index.html').includes('data-essays'))
+    for (const folder of ['lens','pursuits']) {
+      const page = read(folder+'/index.html')
+      const ids = [...page.split('<dialog')[0].matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)]
+      assert.ok(ids.length)
+      for (const [,slug,title] of ids) {
+        assert.ok(page.includes('href="/'+folder+'/#'+slug+'"'))
+        assert.ok(page.includes('href="/'+folder+'/'+slug+'.md"'))
+        assert.ok(read(folder+'/'+slug+'.md').startsWith('# '+title+'\n'))
+      }
+    }
+    for(const post of catalog.articles){
+      assert.ok(read('writing/index.html').includes('href="/writing/'+post.slug+'/index.md"'))
+      assert.ok(read('feed.xml').includes(post.url))
+      assert.ok(read('llms-full.txt').includes(post.url))
+    }
+    assert.ok(home.includes(read('contact/index.html').match(/<div class="contact-details">.*?<\/div>/s)[0]))
+    assert.ok(!existsSync(join(outDir,'design')))
+  } finally {rmSync(outDir,{recursive:true,force:true})}
+})
+
+test('a local Polished and Raw image pair gets one keyboard-friendly comparison', () => {
+  const markup = renderMarkdown('![Drawing](/drawing.svg "Polished")\n![Notes](/notes.svg "Raw")')
+  assert.ok(markup.includes('<details class="draft">'))
+  assert.equal(markup.split('type="range"').length - 1,1)
+  assert.throws(() => renderMarkdown('![Bad](//host/img.svg "Polished")\n![Notes](/notes.svg "Raw")'),/Unsafe/)
 })

@@ -1,6 +1,6 @@
 # Nik Patel
 
-Founder and President of [CodeTicks](https://www.codeticks.com/), engineer and AI practitioner. I explore how people and autonomous agents can do meaningful work together.
+I build AI agents at CodeTicks and teach Garba in Chicago.
 
 ## Now
 

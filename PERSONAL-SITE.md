@@ -2,9 +2,11 @@
 
 ## Edit the website
 
-- Profile, work, now, and hobbies: edit `content/profile.md`. The writing list is inserted automatically at `{{writing}}`.
+- The title and first paragraph of `content/profile.md` appear on the homepage. Its Connect links supply the Contact panel. Keep `{{writing}}` in the extended Markdown profile.
+- Edit `content/roots.md` for the story under the kite and `content/work.md` for the longer Work page.
+- Use one file in `content/lens/` or `content/pursuits/` for each entry. Give it a single H1, a blank line and a body. Use a lowercase, hyphenated filename. Start a Lens filename with the date in YYYY-MM-DD format. Keep names stable for sharing and Markdown links. Treat every committed entry as public. See `scripts/collections.mjs` for order and icon choices.
 - Historical article references: `content/writing/archive.json`. Mark a link verified only after checking the original URL. Unverified archive links are never promoted as locally published articles.
-- Visual style: `src/pages/personal/personal.css`. `src/pages/personal/home.html` is generated; never edit it manually.
+- Use the shared components in `design-system/src/` and styles in `design-system/public/`. Run `npm run content:build` after changes. The generator owns `src/pages/personal/home.html`. The public build includes the small web signature. Keep its master, sample copy, experiments and private preview links out of the release.
 
 ## Publish an article
 
@@ -36,7 +38,9 @@ Every local article is present as **server-delivered static HTML** at `/writing/
 | `/writing/` | All writing and clearly marked archive references |
 | `/writing/index.md` | Markdown writing index |
 | `/llms.txt` | Agent-friendly entry points and published article URLs |
-| `/llms-full.txt` | Markdown profile and all locally published articles |
+| `/lens/`, `/pursuits/` | Collections with per-entry anchors and `<slug>.md` files |
+| `/work/`, `/contact/` | Standalone pages with matching `index.md` |
+| `/llms-full.txt` | Markdown profile, public sections and all locally published articles |
 | `/content.json` | Structured article title, summary, dates, tags, author, canonical and Markdown URLs, and recommended citation |
 | `/feed.xml` | RSS feed of locally published articles |
 | `/sitemap.xml` | Canonical personal pages and articles |
@@ -47,6 +51,8 @@ ProfilePage/Person and BlogPosting JSON-LD plus canonical URLs and social metada
 Agents can read `content.json`, select relevant local articles, retrieve their Markdown, and cite/share the canonical URL. Check link status and source quotes. Do not treat unverified archive references as new articles or imply endorsement. Share only when genuinely useful; do not fabricate results, keyword-stuff or spam.
 
 ## Maintenance and deployment
+
+Run `npm ci` at the repository root and `npm ci --prefix design-system` for the guide. Run `npm run test:content`, `npm test --prefix design-system`, `npm run build` and `npm run preview`. Serve the root `dist/` directory. The guide has its own separate output. After an authorized release, verify the homepage and all four destinations on Nik-Patel.com, then check a Markdown response, the JSON catalog, RSS, sitemap and existing legal pages. A merge confirms only GitHub state.
 
 - Preserve public legal/deletion URLs, existing legacy SPA routes, domain email/DNS and the separate corporate CodeTicks website. The Vite application remains the fallback for legacy routes; production static files should take priority over fallback on the host.
 - Check availability, canonical URLs, sitemap, feed, new published writing, and broken links weekly. Submit draft PRs for approved public updates; do not merge or deploy without approval.

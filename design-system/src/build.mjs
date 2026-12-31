@@ -1,28 +1,16 @@
+import {contactMarkdown} from './design/profile.mjs'
 import {destinationLinks,navigationRoute} from './design/navigation.mjs'
 import {renderSkyline} from './identity.mjs'
 import {readingList,reviewRoute} from './design/entry.mjs'
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {marked} from 'marked'
 import {contactComponent} from './design/contact.mjs'
 import {guide, writeAssets} from './design/guide.mjs'
 
 // Never write into the site's production output, even when invoked from its root.
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const read=path=>readFileSync(path,'utf8').trim()
-const connections=new Map()
-marked.walkTokens(marked.lexer(read('../content/profile.md')), token=>{
-  if(token.type==='link') connections.set(token.text,token.href)
-})
-function contactLink(name) {
-  const url=connections.get(name)
-  if(!url)throw Error('Missing '+name+' in content/profile.md')
-  const address=new URL(url)
-  if(address.protocol!==(name==='Email'?'mailto:':'https:'))throw Error('Check the link for '+name)
-  return '['+(name==='Email'?address.pathname:name)+']('+url+')'
-}
-const contactMD='# Contact\n\n'+contactLink('Email')+'\n\n'+
-  ['LinkedIn','X','GitHub'].map(name=>'- '+contactLink(name)).join('\n')
+const contactMD=contactMarkdown(read('../content/profile.md'))
 const {details,dialog}=contactComponent(contactMD)
 const links=[['Blog','#blog'],['Lens','#lens'],['Pursuits','#pursuits'],['Contact','/contact/']]
 const nav=destinationLinks(links)

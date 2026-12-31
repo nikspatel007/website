@@ -23,3 +23,7 @@
 @media print{
   .study .views:not([hidden]),.study .divider,.study .draft,.study input{display:none}
 }
+#sketches{max-width:24rem;margin:1.8rem auto;scroll-margin-top:1rem}
+.strawberry{overflow:hidden;aspect-ratio:600/674}
+.reading article .layers .strawberry img{width:200%;max-width:none;height:auto;position:static}
+.strawberry.last img{transform:translateX(-50%)}
