@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The standalone guide has its own stylesheet and build. */
+@source not "../design-system";
 
 /* Design System - Custom Properties */
 @theme {

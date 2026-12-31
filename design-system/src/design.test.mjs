@@ -1,0 +1,318 @@
+import {test} from 'node:test'
+import {runInNewContext} from 'node:vm'
+import {tokens} from './design/tokens.mjs'
+import {contactComponent} from './design/contact.mjs'
+import {icon,names} from './design/icons.mjs'
+import assert from 'node:assert/strict'
+import {readFileSync,existsSync,readdirSync} from 'node:fs'
+import {animateKite,breeze,breezeMs,thread,enableStory} from '../public/kite-motion.js'
+
+import {firstLine,htmlText,markdownText} from './writing.mjs'
+
+import {artwork, renderSkyline, signoff} from './identity.mjs'
+const read=path=>readFileSync('dist/'+path,'utf8')
+const paths=readdirSync('dist',{recursive:true}).filter(path=>path.endsWith('/index.html'))
+
+test('The native story can be closed with Back and Escape independently of motion',()=>{
+  const listeners={}, roots={open:true,ownerDocument:{addEventListener:(key,fn)=>listeners[key]=fn}}
+  let focused=0
+  const back={hidden:true,addEventListener:(key,fn)=>listeners[key]=fn}
+  roots.querySelector=selector=>selector==='summary'?{focus:()=>focused++}:back
+  enableStory(roots)
+  assert.equal(back.hidden,false)
+  listeners.keydown({key:'Enter'})
+  assert.equal(roots.open,true)
+  listeners.click()
+  assert.equal(roots.open,false)
+  listeners.keydown({key:'Escape'})
+  assert.equal(focused,1)
+  roots.open=true
+  listeners.keydown({key:'Escape'})
+  assert.equal(roots.open,false)
+  assert.equal(focused,2)
+})
+
+test('Openings skip media, code blocks and links while keeping readable text',()=>{
+  const md='# Title\n\n![Cover.](photo.jpg)\n\n    ignored code\n\nRead **[the field notes](https://example.com)**  \nfrom *Chicago*. Next line.'
+  assert.equal(firstLine(md),'Read the field notes from Chicago.')
+  assert.equal(firstLine('# Title\n\nWhat took 2.5 hours? A follow-up.'),'What took 2.5 hours?')
+  assert.equal(firstLine('# Title\n\n![Just an image](photo.jpg)'), '')
+  assert.equal(firstLine('# Title\n\nA standalone thought'),'A standalone thought')
+  assert.equal(firstLine('I <em>remember</em> this. Second.'),'I remember this.')
+  assert.equal(htmlText('A &amp; B < C & D'),'A &amp; B &lt; C &amp; D')
+  assert.equal(markdownText('[literal](link)'), '\\[literal\\](link)')
+})
+test('The red accent is reserved for interaction states and remains legible on white',()=>{
+  const styles=read('design/tokens.css')+read('style.css')
+  const token=name=>styles.match(new RegExp('--'+name+':#([a-f0-9]+)'))[1]
+  function luminance(hex){
+    if(hex.length===3)hex=[...hex].map(c=>c+c).join('')
+    const [r,g,b]=hex.match(/../g).map(c=>parseInt(c,16)/255)
+      .map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+    return .2126*r+.7152*g+.0722*b
+  }
+  const contrast=(luminance(token('paper'))+.05)/(luminance(token('interaction'))+.05)
+  assert.ok(contrast>=4.5)
+  for(const sheet of [styles,read('guide.css')]){
+    for(const [,selectors,rule] of sheet.matchAll(/([^{}]+)\{([^{}]+)\}/g)){
+      if(!rule.includes('var(--interaction)'))continue
+      for(const selector of selectors.split(','))assert.match(selector,/:(?:hover|focus-visible|active)\b/)
+    }
+  }
+  assert.match(styles,/@media \(hover:hover\) and \(pointer:fine\)\{\s*a:hover/)
+  assert.match(styles,/\[aria-selected=true\]\{color:var\(--ink\)/)
+})
+
+test('The bridle follows a short arc. Its tether meets the pen stroke at every frame',()=>{
+  assert.deepEqual(breeze(0),breeze(1))
+  const radius=Math.hypot(273.5,-115)
+  let amplitude=0
+  for(let i=0;i<=460;i++){
+    const state=breeze(i/460)
+    const {x,y,roll}=state
+    assert.ok(Math.abs(Math.hypot(273.5+x,-115+y)-radius)<1e-9)
+    assert.ok(Math.abs(roll)<5)
+    amplitude=Math.max(amplitude,Math.hypot(x,y))
+    assert.ok(thread(state).startsWith('M724.5 552 C'))
+    assert.ok(thread(state).endsWith(' '+(998+x)+' '+(437+y)))
+  }
+  assert.ok(amplitude>10&&amplitude<24)
+})
+function fixture(reduce=false,values=[],readyState='complete'){
+  let frame=null, timer=null
+  const events={}, button={}, kite={}, string={}
+  for(const target of [button,kite,string]){
+    target.setAttribute=(k,v)=>target[k]=v
+    target.removeAttribute=k=>delete target[k]
+  }
+  const listen=(event,handler)=>events[event]=handler
+  button.addEventListener=listen
+  const media={matches:reduce,addEventListener:listen}
+  const doc={readyState,hidden:false,addEventListener:listen}
+  const win={
+    matchMedia:()=>media,addEventListener:listen,
+    requestAnimationFrame:f=>{assert.equal(frame,null);frame=f;return 1},
+    cancelAnimationFrame:()=>frame=null,
+    setTimeout:(f,ms)=>{assert.equal(timer,null);timer={f,ms};return 2},
+    clearTimeout:()=>timer=null
+  }
+  animateKite({querySelector:s=>({'[data-kite]':kite,'[data-thread]':string,'.breeze-control':button})[s],ownerDocument:doc},win,()=>values.shift()??.5)
+  return {button,kite,string,events,media,doc,running:()=>!!frame,
+    tick:time=>{const f=frame;frame=null;f(time)},
+    waitMs:()=>timer?.ms??null,
+    fire:()=>{const {f}=timer;timer=null;f()}
+  }
+}
+test('Automatic breezes start 20–40 seconds apart with variations in strength',()=>{
+  const f=fixture(false,[0,0,.25,.75,1,1,.6,.5])
+  let now=0
+  const shapes=new Set()
+  for(const interval of [20000,25000,40000,32000]){
+    f.tick(now)
+    f.tick(now+1030)
+    shapes.add(f.kite.transform)
+    f.tick(now+breezeMs)
+    assert.equal(f.kite.transform,undefined)
+    assert.equal(f.string.d,thread(breeze(0)))
+    assert.ok(!f.running())
+    assert.equal(f.waitMs()+breezeMs,interval)
+    now+=interval
+    f.fire()
+    assert.ok(f.running())
+    assert.equal(f.waitMs(),null)
+  }
+  assert.ok(shapes.size>1)
+})
+test('Manual replay replaces the timer. Pause lasts until explicitly resumed',()=>{
+  const f=fixture()
+  assert.equal(f.button['aria-label'],'Pause kite breezes')
+  f.tick(50)
+  f.tick(1300)
+  assert.match(f.kite.transform,/rotate/)
+  assert.notEqual(f.string.d,thread(breeze(0)))
+  f.tick(50+breezeMs)
+  assert.equal(f.kite.transform,undefined)
+  assert.equal(f.string.d,thread(breeze(0)))
+  assert.ok(!f.running())
+  assert.equal(f.button['aria-label'],'Replay kite breeze')
+  f.events.click()
+  assert.ok(f.running())
+  assert.equal(f.waitMs(),null)
+  f.events.click()
+  assert.ok(!f.running())
+  assert.equal(f.button['aria-label'],'Resume kite breezes')
+  f.events.pagehide()
+  f.events.pageshow()
+  assert.equal(f.waitMs(),null)
+  assert.ok(!f.running())
+  f.events.click()
+  assert.ok(f.running())
+  f.doc.hidden=true
+  f.events.visibilitychange()
+  assert.ok(!f.running())
+  assert.equal(f.waitMs(),null)
+})
+test('Background and cached pages cancel timers and resume without catching up',()=>{
+  const f=fixture(false,[],'interactive')
+  assert.ok(!f.running())
+  f.events.load()
+  f.events.pageshow()
+  f.tick(0)
+  f.tick(breezeMs)
+  assert.ok(f.waitMs()>0)
+  f.doc.hidden=true
+  f.events.visibilitychange()
+  assert.equal(f.waitMs(),null)
+  f.doc.hidden=false
+  f.events.visibilitychange()
+  f.events.pageshow()
+  assert.equal(f.waitMs(),30000)
+  f.events.pagehide()
+  assert.equal(f.waitMs(),null)
+  f.events.pageshow()
+  assert.equal(f.waitMs(),30000)
+  assert.ok(!f.running())
+})
+test('Reduced motion prevents and cancels scheduled and active breezes',()=>{
+  const f=fixture(true)
+  assert.ok(f.button.hidden)
+  assert.ok(!f.running())
+  assert.equal(f.waitMs(),null)
+  f.media.matches=false
+  f.events.change()
+  assert.ok(!f.button.hidden)
+  assert.ok(f.waitMs()>0)
+  f.media.matches=true
+  f.events.change()
+  assert.equal(f.waitMs(),null)
+  f.media.matches=false
+  f.events.change()
+  f.events.click()
+  f.tick(0)
+  f.tick(1100)
+  f.media.matches=true
+  f.events.change()
+  assert.ok(f.button.hidden)
+  assert.ok(!f.running())
+  assert.equal(f.waitMs(),null)
+  assert.equal(f.kite.transform,undefined)
+})
+
+test('The guide uses shared tokens, icons and controls',()=>{
+  const html=read('design/index.html'),md=read('design/index.md')
+  const css=read('design/tokens.css')
+  assert.deepEqual(JSON.parse(read('design/tokens.json')),tokens)
+  assert.equal(tokens.controls.target,'44px')
+  assert.match(read('style.css'),/min-width:var\(--target\);min-height:var\(--target\)/)
+  for(const [name,group] of Object.entries(tokens)){
+    if(name==='home')continue
+    for(const [key,value] of Object.entries(group))assert.ok(css.includes('--'+key+':'+value+';'),key)
+  }
+  for(const path of paths)assert.ok(read(path).includes('href="/design/tokens.css"'))
+  for(const id of ['foundations','icons','components','patterns','standards']){
+    assert.ok(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'))
+  }
+  assert.doesNotMatch(md+html,/<!-- specimen/)
+  assert.doesNotMatch(md,/<svg|class=|<button/)
+  for(const name of Object.keys(names)){
+    const file='design/icons/'+name+'.svg'
+    assert.ok(html.includes('href="/'+file+'"')&&md.includes('](/'+file+')'))
+    assert.equal(read(file).trim(),icon(name,{file:true}))
+    assert.match(icon(name),/aria-hidden="true" focusable="false"/)
+    assert.ok(html.includes(icon(name)))
+  }
+  const nav=html.match(/<nav aria-label="Explore">(.*?)<\/nav>/)[1]
+  assert.deepEqual(Array.from(nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g),m=>m.slice(1)),[
+    ['#blog','Blog'],['#lens','Lens'],['#pursuits','Pursuits'],['/contact/','Contact']
+  ])
+  assert.equal(html.split('class="contact-details"').length-1,3)
+  assert.ok(html.includes('with-labels'))
+  assert.throws(()=>icon('unknown'))
+})
+
+test('Contact labels are readable by assistive technology and remain plain in Markdown',()=>{
+  const details=read('contact/index.html')
+  for(const name of ['linkedin','x','github']){
+    assert.ok(details.includes(icon(name)+'<span class="hint">'+names[name]+'</span></a>'))
+  }
+  assert.ok(details.includes('aria-label="Copy email address" hidden'))
+  assert.ok(details.includes('role="status"'))
+  const future=contactComponent('# Contact\n\n[Social](https://social.example/nik)')
+  assert.match(future.details,/<a href="https:\/\/social.example\/nik">Social<\/a>/)
+  assert.throws(()=>contactComponent('# Contact\n\n[Bad](javascript:bad)'))
+})
+
+test('Copy confirms the actual address, selects it on failure, and hides if unsupported',async()=>{
+  const listeners={},attrs={},hint={},email={textContent:'me@nik-patel.com'}
+  const button={hidden:true,querySelector:()=>hint,addEventListener:(key,f)=>listeners[key]=f,
+    setAttribute:key=>attrs[key]=true,removeAttribute:key=>delete attrs[key]}
+  const status={classList:new Set()};status.classList.remove=key=>status.classList.delete(key)
+  const details={querySelector:key=>({'.address span':email,'.copy-email':button,'.copy-status':status})[key],
+    closest:()=>({addEventListener:(key,f)=>listeners[key]=f})}
+  let selected=null,copied=null
+  const env={
+    navigator:{},
+    document:{querySelector:()=>null,querySelectorAll:()=>[details],createRange:()=>({selectNodeContents:el=>selected=el})},
+    window:{getSelection:()=>({removeAllRanges(){},addRange(){}})},clearTimeout(){},setTimeout(){}
+  }
+  runInNewContext(read('contact.js'),{...env})
+  assert.equal(button.hidden,true)
+  env.navigator.clipboard={writeText:async value=>{copied=value}}
+  runInNewContext(read('contact.js'),{...env})
+  assert.equal(button.hidden,false)
+  await listeners.click()
+  assert.equal(copied,'me@nik-patel.com')
+  assert.equal(hint.textContent,'Copied')
+  assert.ok(attrs['data-copied'])
+  assert.equal(status.textContent,'Email address copied')
+  listeners.close()
+  assert.equal(status.textContent,'')
+  env.navigator.clipboard.writeText=async()=>{throw new Error('disabled')}
+  await listeners.click()
+  assert.equal(selected,email)
+  assert.ok(status.classList.has('manual'))
+  assert.equal(attrs['data-copied'],undefined)
+  assert.match(status.textContent,/manual/)
+})
+
+test('Guide and standalone contact links and anchors resolve locally',()=>{
+  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html'])
+  for(const path of paths){
+    const html=read(path)
+    const base='https://localhost/'+path
+    assert.equal(html.split('<h1>').length,2)
+    const anchors=Array.from(html.matchAll(/\sid="([^"]+)"/g), m=>m[1])
+    assert.equal(new Set(anchors).size,anchors.length)
+    for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+      const url=new URL(ref,base)
+      if(url.origin!=='https://localhost')continue
+      const target=url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'')
+      assert.ok(existsSync('dist/'+target),ref)
+      if(url.hash)assert.ok(read(target).includes('id="'+url.hash.slice(1)+'"'),ref)
+    }
+  }
+})
+
+test('Contact has a plain Markdown fallback and uses the published profile',()=>{
+  const page=read('contact/index.html')
+  const fragment=page.match(/<div class="contact-details">.*?<\/div>/s)[0]
+  const md=read('contact/index.md')
+  const profile=readFileSync('../content/profile.md','utf8')
+  assert.ok(read('design/index.html').includes(fragment))
+  assert.doesNotMatch(page,/<dialog /)
+  assert.doesNotMatch(md,/<svg|<script|<button/)
+  const links=Array.from(md.matchAll(/\]\(([^)]+)\)/g),m=>m[1])
+  assert.equal(links.length,4)
+  for(const url of links)assert.ok(profile.includes(']('+url+')')&&fragment.includes('href="'+url+'"'))
+})
+
+test('Unsigned artwork renders independently of the private signature',()=>{
+  assert.match(renderSkyline(),/href="\/kite.webp"/)
+  assert.doesNotMatch(renderSkyline()+read('design/index.html'),/nik-ink\.png|aria-label="[^"]*handwritten name/)
+  assert.ok(!existsSync('dist/nik-ink.png'))
+  const signed=artwork('<p>Example</p>',{signed:true})
+  assert.match(signed,/aria-label="My roots"/)
+  assert.match(signed,/href="\/nik-ink.png"/)
+  assert.match(signoff,/aria-label="Signed, Nik"/)
+  for(const key of ['play','pause'])assert.ok(signed.includes(icon(key)))
+})

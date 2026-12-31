@@ -1,0 +1,14 @@
+{
+  "name": "nik-patel-design-system",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "npm run build && node --test src/design.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.2",
+    "@fontsource-variable/newsreader": "6.0.3",
+    "marked": "18.4.5"
+  }
+}
