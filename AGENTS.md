@@ -2,6 +2,10 @@
 
 See `PERSONAL-SITE.md` for the publishing contract.
 
+For Nik-Patel.com visual work, use [$nik-patel-design](.agents/skills/nik-patel-design/SKILL.md). If your agent does not discover skills, read that file directly. Start with the [design system](design-system/README.md). Search for existing symbols with `node design-system/src/find-icon.mjs "camera"`. Run `npm test --prefix design-system` for guide changes. The guide is built separately from production.
+
+Grow the library when the work calls for it. Reuse an existing key for synonyms. For a design choice approved by Nik, update [the skill’s approved decisions](.agents/skills/nik-patel-design/references/decisions.md), the applicable instructions, the guide, the working example and its checks in one change. That file supplies the HTML and Markdown guides. Keep proposals separate.
+
 - Source of truth: `content/profile.md`, `content/posts/*.md`, and `content/writing/archive.json`. Generated homepage HTML is not hand-edited.
 - To propose a new article, prepare one factual Markdown file using `content/post-template.md`. Use a stable descriptive slug, an accurate title/date/summary and relevant tags. Drafts are not private once committed to this public repository.
 - Never invent facts or attribute a draft to Nik without approval. No confidential client material, private strategy, personal health or family details. Do not publish unapproved writing.

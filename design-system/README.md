@@ -1,0 +1,262 @@
+# Nik Patel · Design system
+
+The design system for Nik-Patel.com. Start here to see which decisions are settled, try the working controls, or propose a change before building a new page.
+
+| Area | Decision | Status |
+| --- | --- | --- |
+| [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
+| [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
+| [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
+| [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
+| [Icons](#icons) | Original editorial drawings, controls and service logos | Growth policy approved. Drawings in review |
+| [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
+| [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
+| [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
+| [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
+
+## Run the guide
+
+For agent-assisted work, use [the Nik Patel design skill](../.agents/skills/nik-patel-design/SKILL.md). It covers visual decisions, drawing, diagrams and verification. For example, ask “Use $nik-patel-design to find the right mark for a camera article and show how it fits the page.”
+
+From the repository root with Node 20 or later and Python 3 available, run these commands.
+
+```sh
+npm ci --prefix design-system
+npm test --prefix design-system
+python3 -m http.server 4174 --bind 127.0.0.1 --directory design-system/dist
+```
+
+Open [the guide](http://127.0.0.1:4174/design/) and try [the icon library](http://127.0.0.1:4174/design/#icons) or [the diagram reveal](http://127.0.0.1:4174/design/#humanity). Try the email copy button, keyboard navigation and Escape. The first three navigation links jump to the relevant patterns in the guide. Contact opens a working dialog with a standalone fallback.
+
+The guide builds separately from the website. Running `npm run build --prefix design-system` updates only the ignored `design-system/dist/` folder. Serve that directory as its own root. The production site continues to use its [existing publishing workflow](../PERSONAL-SITE.md).
+
+| Change | Source |
+| --- | --- |
+| Approved choices | [Skill decision list](../.agents/skills/nik-patel-design/references/decisions.md). The guide reads this file directly. |
+| Rationale, examples and proposals | This README |
+| Reading actions | [Renderer](src/design/entry.mjs), [behavior](public/entry.js) and [styles](public/entry.css) |
+| Guide wording and working examples | [Guide text](content/design.md) and [renderer](src/design/guide.mjs) |
+| Values for CSS and automation | [JSON tokens](tokens.json) and [CSS generator](src/design/tokens.mjs) |
+| Mobile navigation | [Destinations](src/design/navigation.mjs), [styles](public/navigation.css) and [comparison links](public/navigation.js) |
+| Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
+| Diagram reveal | [Markup and Markdown](src/design/study.mjs), [behavior](public/study.js) and [styles](public/study.css) |
+| Contact | [Markup](src/design/contact.mjs), [behavior](public/contact.js) and [published links](../content/profile.md) |
+| Identity and motion | [Artwork placement](src/identity.mjs), [kite illustration](public/kite.webp) and [motion](public/kite-motion.js) |
+| Type, layout and feedback | [Shared styles](public/style.css) and [guide styles](public/guide.css) |
+| Checks | [Tests](src/design.test.mjs) |
+
+## Principles
+
+Keep the greeting short. Let a reader meet Nik through a choice he made, something he built or an activity he keeps returning to. Give each element a job.
+
+**Restraint.** Keep what helps a reader act. A visitor may want to read or copy the email address, so it stays visible. The three familiar social marks can stand alone. Keep all four destinations on one row. Give each icon a name that appears on focus, press or hover.
+
+Review one tradeoff at a time. Record what changed, why it helps and where the rule applies. Keep trial defaults separate from approved decisions. Check the working example with a keyboard, touch input, reduced motion and a narrow screen before applying a change.
+
+### Keeping decisions current
+
+Once Nik chooses a direction, update the relevant bullet in [approved decisions](../.agents/skills/nik-patel-design/references/decisions.md) and any related skill instructions in the same change as the example and tests. Keep the file’s heading and use short Markdown bullets. Capture where the rule applies and why. Replace outdated advice. The guide builds its Standards section and Markdown from this file. The checks verify both outputs.
+
+Keep unapproved options in the guide. An approved growth policy decides when to propose an icon. The design of a specific new mark still gets a visual review.
+
+## Identity
+
+The vermilion kite above Lake Michigan connects Ahmedabad and Chicago. The handwritten mark has a tall N, a dot above the i and a single rising stroke joining the i and k. Preserve its proportions.
+
+The public guide uses the unsigned kite illustration. The 1536 × 1024 signature master stays outside the repository. The identity module supports a signed rendering when the host supplies the approved image at `/nik-ink.png`. Never commit the original drawing or private review links.
+
+### Signature placement · approved
+
+**Homepage.** The long pen stroke becomes the kite string. Anchor the foot of the N at the waterline. The handwriting and Chicago skyline stay still while the kite moves. Keep the name beneath the illustration as selectable text.
+
+**Essays.** Sign once after the last paragraph or example, before the reading tools. Leave a little space above the signature. Keep it still and left aligned. The essay template adds it automatically, so the author only writes Markdown. The copied text stays clean.
+
+Use the same drawing in both places. Keep the Blog index, Lens, Pursuits, Work and Contact pages free of extra signatures.
+
+### My roots · inside the illustration
+
+Tap or click the picture on the homepage to reveal the story of Ahmedabad, Gujarat and Chicago in place of the introduction. Keep this story out of the navigation, the three collections and the homepage Markdown.
+
+Use the whole illustration as a native disclosure. Its accessible name is “My roots”. Enter or Space toggles it. Tapping the picture again, pressing Escape or choosing Back returns to the homepage. The picture still opens when reduced motion is enabled. With JavaScript off, the picture alone toggles the story.
+
+## Foundations
+
+### Typography
+
+Set “Nik Patel” in upright Newsreader as selectable text. Keep both words in the same style.
+
+- Homepage name uses weight 455, optical size 66 and letter spacing of −0.048 em.
+- Reading page header uses weight 505 and letter spacing of −0.045 em.
+- Body text and navigation use DM Sans. Keep the reading column within 38rem.
+
+### Color · approved
+
+The resting homepage uses red for the kite and for four small details in the phone navigation. Artwork inside posts retains its original colors. Keep text, links, selected tabs and underlines neutral. Give links, icons and tabs a red accent on pointer hover or press. For keyboard navigation, use a visible red outline. Keep ordinary links underlined so readers can recognize them before interacting.
+
+Edit [tokens.json](tokens.json) to change the shared values. The darker red keeps small text legible on white while the illustrated kite retains its watercolor tones.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--paper` | `#FFFFFF` | Page background |
+| `--ink` | `#212224` | Name, navigation, selected tab and its underline |
+| `--muted` | `#616365` | Secondary labels, inactive tabs and footer links |
+| `--interaction` | `#B93223` | Hover, press, keyboard focus and mobile navigation details |
+
+On touchscreens use the press state. Limit hover color to devices with a fine pointer that supports hover. When focus leaves or the press ends, restore the resting colors. Preserve a selected tab’s underline until the selection changes.
+
+### Homepage spacing · approved
+
+Use balanced spacing. Keep the name and introduction close together. Leave the largest gap below the illustration and a smaller break above the links. Each navigation link has a minimum height of 44 px.
+
+Use the default spacing scale of 1. Values come from the home group in [tokens.json](tokens.json).
+
+| Gap | CSS token | Desktop | Up to 640 px wide | Landscape up to 490 px tall |
+| --- | --- | --- | --- | --- |
+| Illustration to name | `--art-gap` | `clamp(30px, 4.6svh, 55px)` | 2.4rem | 15px |
+| Name to introduction | `--bio-gap` | 0.65rem | 0.3rem | 0px |
+| Introduction to navigation | `--nav-gap` | 1.45rem | 1.1rem | 10px |
+
+The landscape rule takes precedence when both conditions apply.
+
+### Motion · approved
+
+Give the kite an irregular breeze every 20–40 seconds. Keep the signature, skyline, water and typography still. Let the string follow the kite.
+
+#### Preview behavior
+
+The homepage pattern starts with a gentle lift once the illustration loads. Each breeze lasts 4.6 seconds and settles back to the exact resting position. Measure the interval from the start of one breeze to the next. Vary the strength between 80% and 100% of the original movement.
+
+- Use the separate motion control at the top right of the picture to pause, replay or resume a breeze. Reveal it on pointer hover or keyboard focus, or open My roots to find it on touchscreens.
+- Keep the picture and motion control independent. Replaying a breeze resets the timer so the animations never overlap.
+- With reduced motion enabled, show the still illustration and hide the motion control.
+- Cancel animation and timers in background tabs. When the page becomes visible, wait a fresh interval. Preserve a manual pause.
+
+## Mobile navigation
+
+[Compare the phone layouts](http://127.0.0.1:4174/design/navigation/). The homepage uses A with Red detail for navigation up to 40rem wide. A single set of links keeps the same order and names at every width.
+
+- **A · Icons (approved).** The nib, eye, trail and sealed letter lead to Blog, Lens, Pursuits and Contact. Each link has a text name. Keyboard focus, pointer hover and a press reveal that name. One tap opens the destination. Keep the link names in the HTML and Markdown.
+- **B · Labeled.** Keep the same four drawings with a 14 px label beneath each. Consider this when a visitor could mistake the mountains for a travel section.
+- **C · Words.** Use underlined links. Compare readability at 320 and 390 px, keeping the same destinations.
+
+The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. A container wider than 40 rem shows words. The study stays at phone width for review on a desktop. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
+
+**Contact and Email.** The editorial envelope has a rising fold and a dot at the seal. It stands for the whole Contact panel. Keep the simpler 24-unit `mail` control inside the panel beside the email address. The square and upward arrow open Share.
+
+## Icons
+
+**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. The dot from the handwritten i becomes a focal point. Use it where it says something, such as the pupil in Lens or the dancer’s head in Garba.
+
+![Original section, subject, writing and personal drawings](drawings.svg)
+
+**Placement.** Use the four drawings for mobile navigation. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
+
+| Family | Drawing rules | Example sizes |
+| --- | --- | --- |
+| Editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 28 and 48 px in the gallery, then at the size of the actual title |
+| Controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 18 px reading actions, 16 px breeze |
+| Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
+
+**Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
+
+**Color.** The gallery can copy or save the selected SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
+
+For the four section drawings, “Red detail” applies a second color only to the pen stroke, pupil, trail or seal. The gallery reads the same `data-detail` group used by the navigation. The phone layout uses these details by default. Keep the desktop links in ink. The color controls belong to the guide.
+
+**Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
+
+**Search.** The gallery and command line share [one lookup](src/design/catalog.mjs). Search by name, alternate wording or the start of a word. Exact meanings take priority. Try “camera lens” and “perspective”. Clear the field with Escape or its clear button. Without scripts or a working index, every SVG remains a direct link.
+
+The proposed Search control first appears here. The Lens drawing already means a point of view. Use a simple magnifying glass for a search task. Compare the control with Email and Copy at 16, 20 and 40 px.
+
+### Growing the library
+
+Review a gap when a new pursuit, essay, diagram or control needs a symbol. Start with the reader's task. A new post does not need a new icon.
+
+```sh
+node design-system/src/find-icon.mjs "camera lens"
+node design-system/src/find-icon.mjs --list
+```
+
+| Signal | What to do |
+| --- | --- |
+| The meaning already exists | Reuse its key. “Camera lens” finds Photography. “Perspective” finds Lens. Add a search alias if another phrase would help. |
+| The subject belongs to one story | Keep its illustration with that story. The blue loop can explain one sketch while Lumen represents the pursuit. |
+| The subject returns in a second distinct piece | Consider a shared drawing when the same mark helps readers recognize both uses. |
+| A lasting destination or essential action needs an identity | Propose a mark at first use. Show it at actual size alongside two existing marks. |
+| Multiple marks start to overlap | Choose the clearest one for new work. Migrate references and preserve old URLs before retiring a key. |
+
+Include the placement, closest alternative and reason for a new drawing in the review. Record a recurring gap there even when the best answer today is text. Keep review tied to the work, with no scheduled quota.
+
+For a new editorial mark, add one named entry to [drawings.mjs](src/design/drawings.mjs). Run `node design-system/src/plate.mjs` from the repository root and `npm test --prefix design-system`. The build updates the gallery, download, index and Markdown together. Follow the [drawing and review instructions](../.agents/skills/nik-patel-design/references/icons.md) for the visual checks.
+
+## Humanity
+
+**Finished first.** When a draft explains a decision, let the reader uncover it in one tap. The reader can return to Polished in the same place. In the Lens example, the crossed-out eye explains why the horizon rises. The [draft](public/studies/lens-draft.svg) was drawn specifically for this guide.
+
+Write two standard Markdown images in a single paragraph. Give each local image a description and the exact title below. Include the important handwritten words in the second description.
+
+```md
+![A curved horizon crosses the iris.](/studies/lens.svg "Polished")
+![A flat eye is crossed out beside a note to lift one corner.](/studies/lens-draft.svg "Raw")
+```
+
+- Use matching proportions and align the subject in both images. Show original work with permission. Label any reconstruction. A post with no draft needs just its normal image.
+- Above the image, Polished and Raw are keyboard-accessible buttons. Wide screens with a fine pointer also get Compare. Drag the divider or use the arrow keys, Home and End. No view changes automatically.
+- With reduced motion, switch immediately. Without JavaScript, use the Raw disclosure below the diagram. Copied Markdown keeps both files and their descriptions.
+- The guide processes pairs with [renderWriting](src/design/study.mjs). The public site still has its own publishing pipeline. Use this renderer, [styles](public/study.css) and [interaction](public/study.js) together wherever the pattern is adopted.
+
+## Contact
+
+Keep **Contact** last on the homepage and beside Copy Markdown on reading pages. The shared panel includes an envelope, the full email address, a copy control and three profile links. Keep the homepage free of a second row of links.
+
+| Action | Expected result |
+| --- | --- |
+| Open Contact | Focus enters the panel. Tab moves through its controls. |
+| Choose the address | The reader’s email app opens a draft. |
+| Copy the address | A check replaces the copy symbol briefly. Show “Copied” and announce “Email address copied”. |
+| Clipboard access fails | Select the address and offer manual copying. Hide the copy control when the browser has no clipboard support. |
+| Press Escape, use Close or click outside | Return focus to the control that opened the panel. |
+
+The [site profile](../content/profile.md) supplies each destination once. The panel, examples and standalone page read those same links. Links and the visible address work without JavaScript. An unfamiliar service keeps a text label until a mark is available.
+
+## Reading actions
+
+Use separate **Share** and **Copy Markdown** controls at the end of each entry title. Align both with the first line. Each 18 px symbol sits in its own 44 × 44 px target. Keep the title selectable and give each control an accessible name that includes the title. Reveal the action on hover or keyboard focus.
+
+- **Share** opens the platform share sheet with the original address. An essay has its own URL. A Lens entry or pursuit has a stable fragment on its collection page. If sharing is unavailable, offer Copy link and Email. Respect cancellation and let Escape return focus. The Link drawing represents a connection. The smaller Share control signals sending the entry.
+- **Copy Markdown** copies the full essay or the individual title and body directly. Show a check and announce success after the write. If copying fails, select the source for manual copying. If the source fails to load, offer the Markdown link. Without scripts, both controls are links. The footer still covers the whole page.
+
+### Entry drawings · approved
+
+[Compare the same writing three ways](http://127.0.0.1:4174/design/reading/). A uses type alone. B adds a section drawing. C is the chosen layout. Pair each entry with its subject drawing where one fits. Keep the section heading in words. The smaller Blog heading uses `--blog-title`, from 1.875rem to 2.25rem. Preserve the reading measure and align the tools with the first line of longer titles.
+
+In [the renderer](src/design/entry.mjs), pass a title and items to `readingList`. Each item needs a stable slug and title. Supply its Markdown body or, for a Blog list, pass `links: true` with an essay directory in `href` and an optional first sentence. Use `collection` for the original directory and `files` for any separate Markdown directory. Include `entry.css` and `entry.js`. Keep the `compare` switch in the guide.
+
+The default layout is `entries`. An entry can take a `mark` key from the editorial catalog. Use `plain` and `section` for comparison. An absent drawing takes no space. In the study, a section drawing is 0.8 em and an entry drawing is about 25 px. Leave 0.32 em between the drawing and the title. At 50 rem and above the drawing moves into the margin. Keep artwork out of [the source Markdown](content/reading/).
+
+## Reading
+
+Keep **Blog · Lens · Pursuits · Contact** in that order. Blog holds stories and essays. Lens offers a perspective under “Through my lens”. Pursuits describes ongoing work and interests. Contact is an action.
+
+Render each Lens entry and pursuit in full. Set entry headings in Newsreader at 1.5rem and body text in DM Sans at 1.0625rem. Leave 1.85rem between entries. Preserve each entry’s anchor when editing. Link a pursuit to a longer story where it adds context.
+
+### Blog · approved layout
+
+Use the first sentence as a preview. Each title links to its essay. The first sentence sits underneath, giving the reader a taste of Nik’s voice before they click.
+
+**Publishing.** Write the essay once in Markdown. The [opening sentence helper](src/writing.mjs) takes the opening sentence from the first paragraph of prose, skipping headings, cover images and code blocks. It keeps the words inside links and emphasis. If there is no prose, show the title alone. Copy Markdown includes the same title links and opening sentences.
+
+**Layout.** Set each opening sentence in DM Sans at 1rem with a line height of 1.55 and a maximum width of 48ch. Allow the sentence to wrap. Leave 0.45rem between the title and its opening line, and 1.65rem between entries.
+
+### Work page · approved direction
+
+Open Work with a decision Nik made. Show why it mattered, what he weighed and what happened. When the outcome is still open, name the next question or the measure he wants to track. Keep the short professional background below the story. Put profile links in the shared Contact panel. Leave the essay list on the Blog page.
+
+**Quotation.** Use a Markdown blockquote for Nik’s exact words when they reveal his reasoning. The preview sets the quote in upright Newsreader with a 2 px neutral rule, 1.12rem of inset and 1.6rem of space above and below. It stays still and uses the same text in Copy Markdown.
+
+## Publishing and maintenance
+
+Keep writing in Markdown and omit presentation markup from the copyable version. Use the first person for personal writing. Explain a choice through the details that shaped it. Use examples only after editorial review. Follow [AGENTS.md](../AGENTS.md) for website changes.
+
+When updating these files, test the example and its fallback, run the design checks and review the generated Markdown. This repository is public. Keep unpublished essays, private files and operational details out of pull requests.

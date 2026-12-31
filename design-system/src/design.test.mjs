@@ -1,0 +1,645 @@
+import {test} from 'node:test'
+import {execFileSync} from 'node:child_process'
+import {findIcons,indexIcons} from './design/catalog.mjs'
+import {runInNewContext} from 'node:vm'
+import {tokens} from './design/tokens.mjs'
+import {contactComponent} from './design/contact.mjs'
+import {renderWriting} from './design/study.mjs'
+import {catalog,icon,names} from './design/icons.mjs'
+import assert from 'node:assert/strict'
+import {readFileSync,existsSync,readdirSync} from 'node:fs'
+import {animateKite,breeze,breezeMs,thread,enableStory} from '../public/kite-motion.js'
+
+import {firstLine,htmlText,markdownText} from './writing.mjs'
+
+import {artwork, renderSkyline, signoff} from './identity.mjs'
+const read=path=>readFileSync('dist/'+path,'utf8')
+const paths=readdirSync('dist',{recursive:true}).filter(path=>path.endsWith('/index.html'))
+
+test('The native story can be closed with Back and Escape independently of motion',()=>{
+  const listeners={}, roots={open:true,ownerDocument:{addEventListener:(key,fn)=>listeners[key]=fn}}
+  let focused=0
+  const back={hidden:true,addEventListener:(key,fn)=>listeners[key]=fn}
+  roots.querySelector=selector=>selector==='summary'?{focus:()=>focused++}:back
+  enableStory(roots)
+  assert.equal(back.hidden,false)
+  listeners.keydown({key:'Enter'})
+  assert.equal(roots.open,true)
+  listeners.click()
+  assert.equal(roots.open,false)
+  listeners.keydown({key:'Escape'})
+  assert.equal(focused,1)
+  roots.open=true
+  listeners.keydown({key:'Escape'})
+  assert.equal(roots.open,false)
+  assert.equal(focused,2)
+})
+
+test('Openings skip media, code blocks and links while keeping readable text',()=>{
+  const md='# Title\n\n![Cover.](photo.jpg)\n\n    ignored code\n\nRead **[the field notes](https://example.com)**  \nfrom *Chicago*. Next line.'
+  assert.equal(firstLine(md),'Read the field notes from Chicago.')
+  assert.equal(firstLine('# Title\n\nWhat took 2.5 hours? A follow-up.'),'What took 2.5 hours?')
+  assert.equal(firstLine('# Title\n\n![Just an image](photo.jpg)'), '')
+  assert.equal(firstLine('# Title\n\nA standalone thought'),'A standalone thought')
+  assert.equal(firstLine('I <em>remember</em> this. Second.'),'I remember this.')
+  assert.equal(htmlText('A &amp; B < C & D'),'A &amp; B &lt; C &amp; D')
+  assert.equal(markdownText('[literal](link)'), '\\[literal\\](link)')
+})
+test('Red details stay scoped to mobile navigation and feedback stays legible on white',()=>{
+  const styles=read('design/tokens.css')+read('style.css')
+  const token=name=>styles.match(new RegExp('--'+name+':#([a-f0-9]+)'))[1]
+  function luminance(hex){
+    if(hex.length===3)hex=[...hex].map(c=>c+c).join('')
+    const [r,g,b]=hex.match(/../g).map(c=>parseInt(c,16)/255)
+      .map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+    return .2126*r+.7152*g+.0722*b
+  }
+  const contrast=(luminance(token('paper'))+.05)/(luminance(token('interaction'))+.05)
+  assert.ok(contrast>=4.5)
+  for(const sheet of [styles,read('guide.css'),read('study.css'),read('entry.css'),read('navigation.css')]){
+    for(const [,selectors,rule] of sheet.matchAll(/([^{}]+)\{([^{}]+)\}/g)){
+      if(!rule.includes('var(--interaction)'))continue
+      if(selectors.trim()==='.destinations nav'&&rule.startsWith('--nav-detail:var(--interaction);'))continue
+      for(const selector of selectors.split(','))assert.match(selector,/:(?:hover|focus-visible|active)\b/)
+    }
+  }
+  assert.match(styles,/@media \(hover:hover\) and \(pointer:fine\)\{\s*a:hover/)
+  assert.match(styles,/\[aria-selected=true\]\{color:var\(--ink\)/)
+})
+
+test('The bridle follows a short arc. Its tether meets the pen stroke at every frame',()=>{
+  assert.deepEqual(breeze(0),breeze(1))
+  const radius=Math.hypot(273.5,-115)
+  let amplitude=0
+  for(let i=0;i<=460;i++){
+    const state=breeze(i/460)
+    const {x,y,roll}=state
+    assert.ok(Math.abs(Math.hypot(273.5+x,-115+y)-radius)<1e-9)
+    assert.ok(Math.abs(roll)<5)
+    amplitude=Math.max(amplitude,Math.hypot(x,y))
+    assert.ok(thread(state).startsWith('M724.5 552 C'))
+    assert.ok(thread(state).endsWith(' '+(998+x)+' '+(437+y)))
+  }
+  assert.ok(amplitude>10&&amplitude<24)
+})
+function fixture(reduce=false,values=[],readyState='complete'){
+  let frame=null, timer=null
+  const events={}, button={}, kite={}, string={}
+  for(const target of [button,kite,string]){
+    target.setAttribute=(k,v)=>target[k]=v
+    target.removeAttribute=k=>delete target[k]
+  }
+  const listen=(event,handler)=>events[event]=handler
+  button.addEventListener=listen
+  const media={matches:reduce,addEventListener:listen}
+  const doc={readyState,hidden:false,addEventListener:listen}
+  const win={
+    matchMedia:()=>media,addEventListener:listen,
+    requestAnimationFrame:f=>{assert.equal(frame,null);frame=f;return 1},
+    cancelAnimationFrame:()=>frame=null,
+    setTimeout:(f,ms)=>{assert.equal(timer,null);timer={f,ms};return 2},
+    clearTimeout:()=>timer=null
+  }
+  animateKite({querySelector:s=>({'[data-kite]':kite,'[data-thread]':string,'.breeze-control':button})[s],ownerDocument:doc},win,()=>values.shift()??.5)
+  return {button,kite,string,events,media,doc,running:()=>!!frame,
+    tick:time=>{const f=frame;frame=null;f(time)},
+    waitMs:()=>timer?.ms??null,
+    fire:()=>{const {f}=timer;timer=null;f()}
+  }
+}
+test('Automatic breezes start 20–40 seconds apart with variations in strength',()=>{
+  const f=fixture(false,[0,0,.25,.75,1,1,.6,.5])
+  let now=0
+  const shapes=new Set()
+  for(const interval of [20000,25000,40000,32000]){
+    f.tick(now)
+    f.tick(now+1030)
+    shapes.add(f.kite.transform)
+    f.tick(now+breezeMs)
+    assert.equal(f.kite.transform,undefined)
+    assert.equal(f.string.d,thread(breeze(0)))
+    assert.ok(!f.running())
+    assert.equal(f.waitMs()+breezeMs,interval)
+    now+=interval
+    f.fire()
+    assert.ok(f.running())
+    assert.equal(f.waitMs(),null)
+  }
+  assert.ok(shapes.size>1)
+})
+test('Manual replay replaces the timer. Pause lasts until explicitly resumed',()=>{
+  const f=fixture()
+  assert.equal(f.button['aria-label'],'Pause kite breezes')
+  f.tick(50)
+  f.tick(1300)
+  assert.match(f.kite.transform,/rotate/)
+  assert.notEqual(f.string.d,thread(breeze(0)))
+  f.tick(50+breezeMs)
+  assert.equal(f.kite.transform,undefined)
+  assert.equal(f.string.d,thread(breeze(0)))
+  assert.ok(!f.running())
+  assert.equal(f.button['aria-label'],'Replay kite breeze')
+  f.events.click()
+  assert.ok(f.running())
+  assert.equal(f.waitMs(),null)
+  f.events.click()
+  assert.ok(!f.running())
+  assert.equal(f.button['aria-label'],'Resume kite breezes')
+  f.events.pagehide()
+  f.events.pageshow()
+  assert.equal(f.waitMs(),null)
+  assert.ok(!f.running())
+  f.events.click()
+  assert.ok(f.running())
+  f.doc.hidden=true
+  f.events.visibilitychange()
+  assert.ok(!f.running())
+  assert.equal(f.waitMs(),null)
+})
+test('Background and cached pages cancel timers and resume without catching up',()=>{
+  const f=fixture(false,[],'interactive')
+  assert.ok(!f.running())
+  f.events.load()
+  f.events.pageshow()
+  f.tick(0)
+  f.tick(breezeMs)
+  assert.ok(f.waitMs()>0)
+  f.doc.hidden=true
+  f.events.visibilitychange()
+  assert.equal(f.waitMs(),null)
+  f.doc.hidden=false
+  f.events.visibilitychange()
+  f.events.pageshow()
+  assert.equal(f.waitMs(),30000)
+  f.events.pagehide()
+  assert.equal(f.waitMs(),null)
+  f.events.pageshow()
+  assert.equal(f.waitMs(),30000)
+  assert.ok(!f.running())
+})
+test('Reduced motion prevents and cancels scheduled and active breezes',()=>{
+  const f=fixture(true)
+  assert.ok(f.button.hidden)
+  assert.ok(!f.running())
+  assert.equal(f.waitMs(),null)
+  f.media.matches=false
+  f.events.change()
+  assert.ok(!f.button.hidden)
+  assert.ok(f.waitMs()>0)
+  f.media.matches=true
+  f.events.change()
+  assert.equal(f.waitMs(),null)
+  f.media.matches=false
+  f.events.change()
+  f.events.click()
+  f.tick(0)
+  f.tick(1100)
+  f.media.matches=true
+  f.events.change()
+  assert.ok(f.button.hidden)
+  assert.ok(!f.running())
+  assert.equal(f.waitMs(),null)
+  assert.equal(f.kite.transform,undefined)
+})
+
+test('The guide uses shared tokens, icons and controls',()=>{
+  const html=read('design/index.html'),md=read('design/index.md')
+  const css=read('design/tokens.css')
+  assert.deepEqual(JSON.parse(read('design/tokens.json')),tokens)
+  assert.equal(tokens.controls.target,'44px')
+  assert.match(read('style.css'),/min-width:var\(--target\);min-height:var\(--target\)/)
+  for(const [name,group] of Object.entries(tokens)){
+    if(name==='home')continue
+    for(const [key,value] of Object.entries(group))assert.ok(css.includes('--'+key+':'+value+';'),key)
+  }
+  for(const path of paths)assert.ok(read(path).includes('href="/design/tokens.css"'))
+  for(const id of ['foundations','icons','components','patterns','standards']){
+    assert.ok(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'))
+  }
+  assert.doesNotMatch(md+html,/<!-- specimen/)
+  assert.doesNotMatch(md,/<svg|class=|<button/)
+  for(const name of Object.keys(names)){
+    const file='design/icons/'+name+'.svg'
+    assert.ok(html.includes('href="/'+file+'"')&&md.includes('](/'+file+')'))
+    assert.equal(read(file).trim(),icon(name,{file:true}))
+    assert.match(icon(name),/aria-hidden="true" focusable="false"/)
+    assert.ok(html.includes(icon(name)))
+  }
+  const nav=html.match(/<nav aria-label="Explore">(.*?)<\/nav>/)[1]
+  const destinations=[['#blog','Blog'],['#lens','Lens'],['#pursuits','Pursuits'],['/contact/','Contact']]
+  assert.equal(nav,destinations.map(([href,label])=>'<a href="'+href+'">'+icon(label.toLowerCase())+'<span>'+label+'</span></a>').join(''))
+  assert.ok(html.includes('href="/navigation.css"'))
+  assert.doesNotMatch(html,/nav-choices|src="\/navigation.js"/)
+  // One live example and the dialog share the same icon-only links.
+  const details=read('contact/index.html').match(/<div class="contact-details">.*?<\/div>/s)[0]
+  assert.equal(html.split(details).length-1,2)
+  assert.doesNotMatch(html+md+read('guide.css'),/with-labels|Icons and names|treatments/)
+  const styles=read('style.css')
+  assert.match(styles,/[.]hint\{[^}]*opacity:0/)
+  assert.match(styles,/[.]profile:hover [.]hint,[^{]+\{opacity:1/)
+  assert.match(styles,/[.]profile:focus-visible [.]hint,[^{]+\{opacity:1/)
+  assert.throws(()=>icon('unknown'))
+})
+
+test('Contact labels are readable by assistive technology and remain plain in Markdown',()=>{
+  const details=read('contact/index.html')
+  for(const name of ['linkedin','x','github']){
+    assert.ok(details.includes(icon(name)+'<span class="hint">'+names[name]+'</span></a>'))
+  }
+  assert.ok(details.includes('aria-label="Copy email address" hidden'))
+  assert.ok(details.includes('role="status"'))
+  const future=contactComponent('# Contact\n\n[Social](https://social.example/nik)')
+  assert.match(future.details,/<a href="https:\/\/social.example\/nik">Social<\/a>/)
+  assert.throws(()=>contactComponent('# Contact\n\n[Bad](javascript:bad)'))
+})
+
+test('Copy confirms the actual address, selects it on failure, and hides if unsupported',async()=>{
+  const listeners={},attrs={},hint={},email={textContent:'me@nik-patel.com'}
+  const button={hidden:true,querySelector:()=>hint,addEventListener:(key,f)=>listeners[key]=f,
+    setAttribute:key=>attrs[key]=true,removeAttribute:key=>delete attrs[key]}
+  const status={classList:new Set()};status.classList.remove=key=>status.classList.delete(key)
+  const details={querySelector:key=>({'.address span':email,'.copy-email':button,'.copy-status':status})[key],
+    closest:()=>({addEventListener:(key,f)=>listeners[key]=f})}
+  let selected=null,copied=null
+  const env={
+    navigator:{},
+    document:{querySelector:()=>null,querySelectorAll:()=>[details],createRange:()=>({selectNodeContents:el=>selected=el})},
+    window:{getSelection:()=>({removeAllRanges(){},addRange(){}})},clearTimeout(){},setTimeout(){}
+  }
+  runInNewContext(read('contact.js'),{...env})
+  assert.equal(button.hidden,true)
+  env.navigator.clipboard={writeText:async value=>{copied=value}}
+  runInNewContext(read('contact.js'),{...env})
+  assert.equal(button.hidden,false)
+  await listeners.click()
+  assert.equal(copied,'me@nik-patel.com')
+  assert.equal(hint.textContent,'Copied')
+  assert.ok(attrs['data-copied'])
+  assert.equal(status.textContent,'Email address copied')
+  listeners.close()
+  assert.equal(status.textContent,'')
+  env.navigator.clipboard.writeText=async()=>{throw new Error('disabled')}
+  await listeners.click()
+  assert.equal(selected,email)
+  assert.ok(status.classList.has('manual'))
+  assert.equal(attrs['data-copied'],undefined)
+  assert.match(status.textContent,/manual/)
+})
+
+test('Guide and standalone contact links and anchors resolve locally',()=>{
+  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/navigation/index.html','design/reading/index.html'])
+  for(const path of paths){
+    const html=read(path)
+    const base='https://localhost/'+path
+    assert.equal(html.split('<h1>').length,2)
+    const anchors=Array.from(html.matchAll(/\sid="([^"]+)"/g), m=>m[1])
+    assert.equal(new Set(anchors).size,anchors.length)
+    for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+      const url=new URL(ref,base)
+      if(url.origin!=='https://localhost')continue
+      const target=url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'')
+      assert.ok(existsSync('dist/'+target),ref)
+      if(url.hash)assert.ok(read(target).includes('id="'+url.hash.slice(1)+'"'),ref)
+    }
+  }
+})
+
+test('Contact has a plain Markdown fallback and uses the published profile',()=>{
+  const page=read('contact/index.html')
+  const fragment=page.match(/<div class="contact-details">.*?<\/div>/s)[0]
+  const md=read('contact/index.md')
+  const profile=readFileSync('../content/profile.md','utf8')
+  assert.ok(read('design/index.html').includes(fragment))
+  assert.doesNotMatch(page,/<dialog /)
+  assert.doesNotMatch(md,/<svg|<script|<button/)
+  const links=Array.from(md.matchAll(/\]\(([^)]+)\)/g),m=>m[1])
+  assert.equal(links.length,4)
+  for(const url of links)assert.ok(profile.includes(']('+url+')')&&fragment.includes('href="'+url+'"'))
+})
+
+test('Unsigned artwork renders independently of the private signature',()=>{
+  assert.match(renderSkyline(),/href="\/kite.webp"/)
+  assert.doesNotMatch(renderSkyline()+read('design/index.html'),/nik-ink\.png|aria-label="[^"]*handwritten name/)
+  assert.ok(!existsSync('dist/nik-ink.png'))
+  const signed=artwork('<p>Example</p>',{signed:true})
+  assert.match(signed,/aria-label="My roots"/)
+  assert.match(signed,/href="\/nik-ink.png"/)
+  assert.match(signoff,/aria-label="Signed, Nik"/)
+  for(const key of ['play','pause'])assert.ok(signed.includes(icon(key)))
+})
+
+test('The icon catalog exposes every drawing, control and social logo once',()=>{
+  const list=JSON.parse(read('design/icons/index.json'))
+  assert.deepEqual(list,catalog)
+  assert.equal(new Set(list.map(x=>x.name)).size,list.length)
+  assert.equal(new Set(list.map(x=>x.href)).size,list.length)
+  const html=read('design/index.html')
+  assert.equal((html.match(/data-drawing=/g)||[]).length,list.length)
+  for(const {name,label,group,grid,href} of list){
+    const svg=read(href.slice(1))
+    assert.match(name,/^[a-z-]+$/)
+    assert.ok(svg.includes('role="img" aria-label="'+label+'"'))
+    assert.ok(svg.includes('viewBox="0 0 '+grid+' '+grid+'"'))
+    assert.doesNotMatch(svg,/<script|<image|<foreignObject|href=|\son\w+=/)
+    assert.equal(grid,group==='Controls'?24:group==='Services'?16:48)
+  }
+  assert.deepEqual(list.filter(x=>x.group==='Sections').map(x=>x.name),['blog','lens','pursuits','contact'])
+  assert.ok(list.filter(x=>x.grid===48).length>=25)
+  assert.deepEqual(list.filter(x=>x.grid===16).map(x=>x.name),['linkedin','x','github'])
+  assert.ok(read('studies/lens.svg').includes(icon('lens').match(/<path .*(?=<\/svg>)/)[0]))
+  assert.ok(html.includes('src="/gallery.js"'))
+  assert.ok(html.includes('href="#humanity"'))
+})
+
+test('An isolated Polished and Raw image pair is a progressive enhancement to Markdown',()=>{
+  const final='![A & B](/studies/lens.svg "Polished")'
+  const draft='![Initial line](/studies/lens-draft.svg "Raw")'
+  const pair=final+'\n'+draft
+  const html=renderWriting(pair)
+  assert.match(html,/^<figure class="study">/)
+  assert.match(html,/class="views"[^>]* hidden>/)
+  assert.match(html,/data-view="polished" aria-pressed="true">Polished/)
+  assert.match(html,/<details class="draft"><summary>Raw<\/summary>/)
+  assert.match(html,/alt="A &amp; B"/)
+  assert.match(html,/<input type="range"[^>]* hidden>/)
+  for(const source of [final,draft,final+'\n\n'+draft,'Text '+pair,draft+'\n'+final,
+    pair.replace('Initial line',''),pair.replace('/studies/','https://other.test/')]){
+    assert.doesNotMatch(renderWriting(source),/<figure/)
+  }
+  const md=read('design/index.md')
+  assert.match(md,/lens.svg "Polished"\)\n!\[.+lens-draft.svg "Raw"\)/)
+  assert.doesNotMatch(md,/<(?:input|script|figure|dialog|svg)/)
+  assert.match(read('design/index.html'),/class="study"/)
+  assert.match(read('study.css'),/\.study\[data-mode=split\] \.divider::after/)
+})
+
+test('Raw is one action on touch and the optional range stays in sync on desktop',()=>{
+  const control=()=>{
+    const el={listeners:{},setAttribute(key,value){this[key]=value},
+      addEventListener(key,handler){this.listeners[key]=handler}}
+    return el
+  }
+  const buttons=['polished','raw','split'].map(view=>({...control(),dataset:{view},textContent:view}))
+  const views={querySelectorAll:()=>buttons}
+  const rawImage={...control(),complete:true,naturalWidth:360}
+  const raw={...control(),querySelector:()=>rawImage}
+  const media={...control(),matches:false}
+  const range={...control(),get valueAsNumber(){return Number(this.value)},focus(){this.focused=true}}
+  const art=control()
+  const figure={dataset:{},style:{setProperty(key,val){this[key]=val}},
+    querySelector:selector=>({'.views':views,'.finish':art,'.draft':raw,'input':range})[selector]}
+  runInNewContext(read('study.js'),{document:{querySelectorAll:()=>[figure]},matchMedia:()=>media})
+  assert.equal(figure.dataset.mode,'polished')
+  assert.equal(views.hidden,false)
+  assert.equal(buttons[2].hidden,true)
+  assert.equal(range.hidden,true)
+  assert.equal(raw['aria-hidden'],'true')
+  buttons[1].listeners.click()
+  assert.equal(figure.style['--reveal'],'100%')
+  assert.equal(art['aria-hidden'],'true')
+  assert.equal(buttons[1]['aria-pressed'],'true')
+  assert.equal(raw['aria-hidden'],'false')
+  media.matches=true
+  media.listeners.change()
+  assert.equal(buttons[2].hidden,false)
+  buttons[2].listeners.click()
+  assert.equal(range.focused,true)
+  assert.equal(range.hidden,false)
+  assert.equal(figure.style['--reveal'],'50%')
+  range.value=73
+  range.listeners.input()
+  assert.equal(figure.style['--reveal'],'73%')
+  assert.equal(range['aria-valuetext'],'73% raw, 27% polished')
+  media.matches=false
+  media.listeners.change()
+  assert.equal(figure.dataset.mode,'raw')
+  assert.equal(range.hidden,true)
+  rawImage.listeners.error()
+  assert.equal(figure.dataset.mode,'polished')
+  assert.equal(views.hidden,true)
+})
+
+test('The GitHub proof stays in sync with the original drawings',async()=>{
+  const {plate}=await import('./plate.mjs')
+  assert.equal(readFileSync('drawings.svg','utf8'),plate(),'Run node design-system/src/plate.mjs from the repository root')
+})
+
+test('Aliases resolve to existing SVGs and partial matches start at a word boundary',()=>{
+  const rows=JSON.parse(read('design/icons/index.json'))
+  const search=text=>findIcons(rows,text).map(row=>row.name)
+  for(const {name,label,aliases} of rows){
+    for(const query of [name,label,...aliases])assert.deepEqual(search(query),[name],query)
+  }
+  assert.deepEqual(search('Camera LENS'),['photography'])
+  assert.deepEqual(search('perspective'),['lens'])
+  assert.deepEqual(search('FIELD-notes'),['note'])
+  const subset=rows.filter(item=>['x','mail','copy'].includes(item.name))
+  assert.deepEqual(findIcons(subset,'copy the email address').map(item=>item.name).sort(),['copy','mail'])
+  assert.deepEqual(findIcons(subset,'example'),[])
+  assert.deepEqual(search(''),[])
+  assert.deepEqual(search('!!!'),[])
+})
+
+test('Agent lookup reads the same catalog as the build and needs no shell parsing',()=>{
+  const lookup=(...args)=>JSON.parse(execFileSync(process.execPath,['src/find-icon.mjs',...args],{encoding:'utf8'}))
+  assert.deepEqual(lookup('--list'),catalog)
+  assert.deepEqual(lookup('camera','lens').map(item=>item.href),['/design/icons/photography.svg'])
+  assert.deepEqual(lookup('!!!'),[])
+})
+
+test('Reject conflicting keys, terms and copies before writing assets',()=>{
+  const first=['Field note','<path d="M1 2L3 4"/>',['notebook']]
+  const second=['Journal','<path d="M5 6L7 8"/>']
+  const attempt=other=>indexIcons({Writing:{note:first},Ideas:other})
+  assert.throws(()=>attempt({note:second}),/Duplicate icon note/)
+  assert.throws(()=>attempt({'bad/key':second}),/Invalid icon key/)
+  assert.throws(()=>attempt({'field-note':second}),/already belongs to note/)
+  assert.throws(()=>attempt({journal:[...second,['NoteBOOK']]}),/already belongs to note/)
+  assert.throws(()=>attempt({journal:[...second,[' ']]}),/Empty icon term/)
+  assert.throws(()=>attempt({journal:['Journal','<path  d="M1 2L3 4"/>']}),/Duplicate artwork/)
+  assert.equal(attempt({journal:second}).catalog.length,2)
+})
+
+test('Review sheets use the source paths at actual editorial and control sizes',async()=>{
+  const {comparison}=await import('./plate.mjs')
+  const proof=comparison(['garba','running','photography'])
+  for(const size of [28,48,96]){
+    assert.equal(proof.split('width="'+size+'" height="'+size+'"').length-1,3)
+  }
+  const detail=icon('running').match(/<path .*(?=<\/svg>)/)[0]
+  assert.equal(proof.split(detail).length-1,3)
+  assert.ok(comparison(['copy','mail']).includes('width="16" height="16"'))
+  assert.ok(comparison(['linkedin']).includes('viewBox="0 0 16 16"'))
+  assert.throws(()=>comparison(['close','lens']),/same grid/)
+  assert.throws(()=>comparison(['missing/icon']),/existing icon keys/)
+})
+
+test('Guide and agent use the same approved decision list',()=>{
+  const rules=readFileSync('../.agents/skills/nik-patel-design/references/decisions.md','utf8').trim()
+  const skill=readFileSync('../.agents/skills/nik-patel-design/SKILL.md','utf8')
+  assert.ok(skill.includes('](references/decisions.md)'))
+  assert.ok(read('design/index.md').includes('##'+rules))
+  const html=read('design/index.html')
+  assert.ok(html.includes('<summary>Approved decisions</summary>'))
+  for(const [,name] of rules.matchAll(/^- \*\*(.*?)\*\*/gm)){
+    assert.ok(html.includes('<strong>'+name+'</strong>'))
+  }
+})
+
+test('Icon search shares the command-line lookup and preserves the unfiltered fallback',()=>{
+  const html=read('design/index.html')
+  assert.ok(html.includes('role="search" aria-label="Icon library" hidden'))
+  assert.match(html,/aria-controls="icon-results"/)
+  assert.doesNotMatch(read('guide.css'),/\.icon-search\b/)
+  assert.equal(read('design/icons/lookup.js'),readFileSync('src/design/catalog.mjs','utf8'))
+  assert.ok(read('gallery.js').includes('[28,48,96]'))
+  const search=term=>findIcons(catalog,term).map(item=>item.name)
+  assert.deepEqual(search('taking pictures'),['photography'])
+  assert.deepEqual(search('camera lens'),['photography'])
+  assert.deepEqual(search('find'),['search'])
+  assert.ok(search('danc').includes('garba'))
+  assert.ok(search('photogra').includes('photography'))
+  assert.deepEqual(search('zzzzzzzz'),[])
+  assert.ok(!read('contact/index.html').includes('gallery.js'))
+})
+
+test('Heading drawings are optional, keep the title and never stand in for tools',async()=>{
+  const {entry,heading,readingList}=await import('./design/entry.mjs')
+  assert.match(heading('Through my lens'),/section-title"><h1>Through my lens<\/h1>/)
+  assert.ok(heading('Through my lens',{mark:'lens'}).includes(icon('lens')+'<h1>Through my lens</h1>'))
+  assert.throws(()=>heading('Title',{mark:'share'}),/editorial/)
+  assert.throws(()=>heading('   ',{mark:'lens'}),/words/)
+  const item={title:'A & B',slug:'something',body:'A [link](/) and `</textarea>`.',mark:'care'}
+  for(const slug of ['','../a','a#b'])assert.throws(()=>entry({...item,slug}),/slug/)
+  assert.throws(()=>entry({...item,href:'//another.test/'}),/directory/)
+  assert.throws(()=>readingList({title:'Lens',items:[],files:'/../'}),/directory/)
+  const {html,markdown}=entry(item,{collection:'/lens/'})
+  assert.ok(html.includes(icon('care')+'<h2 id="something">A &amp; B</h2>'))
+  assert.match(html,/aria-label="Actions for A &amp; B"/)
+  assert.doesNotMatch(html,/<\/textarea>/)
+  assert.equal(markdown,'# A & B\n\n'+item.body+'\n')
+  const post={title:'Post',slug:'post',mark:'garba',href:'/writing/post/',first:'First line.'}
+  const blog={title:'Blog',mark:'blog',items:[post],links:true}
+  for(const layout of ['plain','section','entries']){
+    const {html}=readingList({...blog,layout})
+    assert.equal(html.includes(icon('blog')),layout==='section')
+    assert.equal(html.includes(icon('garba')),layout==='entries')
+    assert.match(html,/<h2 id="post"><a href="\/writing\/post\/">Post<\/a><\/h2>/)
+    assert.ok(html.includes('data-action="share" href="/writing/post/"'))
+    assert.ok(html.includes('data-action="copy" href="/writing/post/index.md"'))
+    assert.doesNotMatch(html,/fieldset|mark-study/)
+  }
+  assert.throws(()=>readingList({...blog,items:[post,post]}),/Duplicate/)
+})
+
+test('One study changes only the drawings. The two links stand on their own without scripts',async()=>{
+  const {reviewRoute}=await import('./design/entry.mjs')
+  const html=read('design/reading/index.html'), md=read('design/reading/index.md')
+  assert.match(html,/name="marks" value="entries" checked/)
+  for(const pick of ['section','plain'])assert.ok(html.includes('name="marks" value="'+pick+'"'))
+  assert.doesNotMatch(html,/entry-trigger|entry-actions|name="layout"/)
+  assert.doesNotMatch(md,/Copy link|Copy Markdown|<button|<svg|placement|A · |B · |C · /)
+  const files=readdirSync('content/reading')
+  assert.equal(html.split('class="entry-tools"').length-1,files.length)
+  assert.equal(html.split('class="entry-sheet"').length,2)
+  for(const name of ['share','copy'])assert.equal(html.split(icon(name)).length-1,files.length)
+  for(const file of files){
+    const slug=file.slice(0,-3)
+    const source=readFileSync('content/reading/'+file,'utf8').trim()
+    assert.equal(read('design/reading/'+file).trim(),source)
+    assert.ok(html.includes('data-action="share" href="'+reviewRoute+'#'+slug+'"'))
+    assert.ok(html.includes('data-action="copy" href="'+reviewRoute+file+'"'))
+    assert.ok(md.includes('#'+source))
+  }
+  assert.deepEqual(findIcons(catalog,'send').map(i=>i.name),['share'])
+  assert.ok(read('entry.css').includes('min-width:var(--target);min-height:var(--target)'))
+})
+
+test('Sharing targets the original entry and respects native cancellation',async()=>{
+  const {shareEntry}=await import('../public/entry.js')
+  const payload={title:'Entry',url:'https://example.test/lens/#entry'}
+  const sent=[]
+  const share=async value=>sent.push(value)
+  assert.equal(await shareEntry(payload,{share}),'shared')
+  assert.equal(await shareEntry(payload,{}),'fallback')
+  assert.equal(await shareEntry(payload,{share,canShare:()=>false}),'fallback')
+  for(const [name,result] of [['AbortError','cancelled'],['NotAllowedError','fallback']]){
+    assert.equal(await shareEntry(payload,{share(){throw new DOMException('Unavailable',name)}}),result)
+  }
+  assert.deepEqual(sent,[payload])
+})
+
+test('Copy writes only source Markdown, starts in the tap and keeps a manual fallback',async()=>{
+  const {copyEntry}=await import('../public/entry.js')
+  const md='# Title\n\nA [link](/design/) and *emphasis*.\n'
+  const url='/lens/item.md', response={ok:true,text:async()=>md}
+  const load=async()=>response
+  const writes=[]
+  const clipboard={writeText:async value=>writes.push(value)}
+  assert.deepEqual(await copyEntry(url,{load,clipboard}),{state:'copied'})
+  let deliver,started=false
+  const pending=new Promise(resolve=>{deliver=resolve})
+  class Item{constructor(data){this.data=data}}
+  const copying=copyEntry(url,{load:()=>pending,Item,clipboard:{async write([item]){
+    started=true
+    const file=await item.data['text/plain']
+    writes.push(await file.text())
+  }}})
+  assert.ok(started)
+  deliver(response)
+  assert.deepEqual(await copying,{state:'copied'})
+  for(const disabled of [null,{writeText(){throw Error('Denied')}},{write(){throw Error('Denied')}}]){
+    assert.deepEqual(await copyEntry(url,{load,clipboard:disabled,Item}),{state:'manual',text:md})
+  }
+  for(const fail of [async()=>({ok:false}),async()=>({ok:true,text:async()=>'<html>Sign in</html>'}),async()=>{throw Error('Offline')}]){
+    assert.deepEqual(await copyEntry(url,{load:fail,clipboard}),{state:'unavailable'})
+    assert.deepEqual(await copyEntry(url,{load:fail,Item,clipboard:{write(){throw Error('Denied')}}}),{state:'unavailable'})
+  }
+  assert.deepEqual(writes,[md,md])
+})
+
+test('Navigation uses four named links in the same order with optional visible labels',async()=>{
+  const {destinationLinks}=await import('./design/navigation.mjs')
+  const study=read('design/navigation/index.html')
+  const md=read('design/navigation/index.md')
+  const nav=study.match(/<nav aria-label="Explore">(.+?)<\/nav>/)[1]
+  const links=Array.from(md.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g),match=>match.slice(1))
+  assert.deepEqual(links.map(([label])=>label),['Blog','Lens','Pursuits','Contact'])
+  assert.equal(nav.split('<a ').length-1,4)
+  for(const [label,href] of links){
+    const drawing=icon(label.toLowerCase())
+    assert.ok(nav.includes('<a href="'+href+'">'+drawing+'<span>'+label+'</span></a>'))
+    assert.ok(drawing.includes('aria-hidden="true"'))
+  }
+  assert.match(study,/name="layout" value="icons" checked/)
+  assert.match(study,/name="tone" value="detail" checked/)
+  assert.doesNotMatch(md,/<svg|input|nav-choices|data-detail/)
+  assert.equal(destinationLinks(links),'<div class="destinations"><nav aria-label="Explore">'+nav+'</nav></div>')
+  assert.throws(()=>destinationLinks([['Blog','#lens']]),/navigation/)
+  assert.doesNotMatch(read('design/index.html'),/class="nav-choices"/)
+  assert.throws(()=>destinationLinks([['Contact','//example.test']]),/navigation/)
+  assert.ok(read('design/index.html').includes('href="/design/navigation/"'))
+  const style=read('navigation.css')
+  assert.match(style,/@container destinations \(max-width:40rem\)\{\s*\.destinations nav\{--nav-detail:var\(--interaction\);/)
+  assert.ok(style.includes('.destinations nav .icon{display:none}'))
+  assert.ok(style.includes('a:active span')&&style.includes('a:hover span{opacity:1}'))
+  assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
+  assert.ok(style.includes('a:focus-visible span{opacity:1}'))
+})
+test('All icons can inherit a color. Only the navigation drawings have a second color channel',()=>{
+  const drawings=[]
+  for(const {name,href} of catalog){
+    const svg=read(href.slice(1))
+    assert.match(svg,/currentColor/)
+    assert.doesNotMatch(svg,/(?:stroke|fill|color)="#/i)
+    if(svg.includes('data-detail'))drawings.push(name)
+  }
+  assert.deepEqual(drawings,['blog','lens','pursuits','contact'])
+  assert.notEqual(icon('contact'),icon('mail'))
+  assert.doesNotMatch(icon('share'),/<circle/)
+  assert.match(icon('share'),/M12 15.25V2/)
+  const guide=read('design/index.html')
+  for(const value of [tokens.colors.ink,tokens.colors.lake,tokens.colors.interaction,'custom','detail','inherit']){
+    assert.ok(guide.includes('value="'+value+'"'))
+  }
+})
