@@ -45,7 +45,7 @@ test('Openings skip media, code blocks and links while keeping readable text',()
   assert.equal(htmlText('A &amp; B < C & D'),'A &amp; B &lt; C &amp; D')
   assert.equal(markdownText('[literal](link)'), '\\[literal\\](link)')
 })
-test('The red accent is reserved for interaction states and remains legible on white',()=>{
+test('Red details stay scoped to mobile navigation and feedback stays legible on white',()=>{
   const styles=read('design/tokens.css')+read('style.css')
   const token=name=>styles.match(new RegExp('--'+name+':#([a-f0-9]+)'))[1]
   function luminance(hex){
@@ -56,9 +56,10 @@ test('The red accent is reserved for interaction states and remains legible on w
   }
   const contrast=(luminance(token('paper'))+.05)/(luminance(token('interaction'))+.05)
   assert.ok(contrast>=4.5)
-  for(const sheet of [styles,read('guide.css'),read('study.css'),read('entry.css')]){
+  for(const sheet of [styles,read('guide.css'),read('study.css'),read('entry.css'),read('navigation.css')]){
     for(const [,selectors,rule] of sheet.matchAll(/([^{}]+)\{([^{}]+)\}/g)){
       if(!rule.includes('var(--interaction)'))continue
+      if(selectors.trim()==='.destinations nav'&&rule.startsWith('--nav-detail:var(--interaction);'))continue
       for(const selector of selectors.split(','))assert.match(selector,/:(?:hover|focus-visible|active)\b/)
     }
   }
@@ -225,9 +226,10 @@ test('The guide uses shared tokens, icons and controls',()=>{
     assert.ok(html.includes(icon(name)))
   }
   const nav=html.match(/<nav aria-label="Explore">(.*?)<\/nav>/)[1]
-  assert.deepEqual(Array.from(nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g),m=>m.slice(1)),[
-    ['#blog','Blog'],['#lens','Lens'],['#pursuits','Pursuits'],['/contact/','Contact']
-  ])
+  const destinations=[['#blog','Blog'],['#lens','Lens'],['#pursuits','Pursuits'],['/contact/','Contact']]
+  assert.equal(nav,destinations.map(([href,label])=>'<a href="'+href+'">'+icon(label.toLowerCase())+'<span>'+label+'</span></a>').join(''))
+  assert.ok(html.includes('href="/navigation.css"'))
+  assert.doesNotMatch(html,/nav-choices|src="\/navigation.js"/)
   // One live example and the dialog share the same icon-only links.
   const details=read('contact/index.html').match(/<div class="contact-details">.*?<\/div>/s)[0]
   assert.equal(html.split(details).length-1,2)
@@ -610,13 +612,17 @@ test('Navigation uses four named links in the same order with optional visible l
     assert.ok(drawing.includes('aria-hidden="true"'))
   }
   assert.match(study,/name="layout" value="icons" checked/)
-  assert.match(study,/name="tone" value="ink" checked/)
+  assert.match(study,/name="tone" value="detail" checked/)
   assert.doesNotMatch(md,/<svg|input|nav-choices|data-detail/)
-  assert.doesNotMatch(destinationLinks(links),/fieldset|input/)
+  assert.equal(destinationLinks(links),'<div class="destinations"><nav aria-label="Explore">'+nav+'</nav></div>')
+  assert.throws(()=>destinationLinks([['Blog','#lens']]),/navigation/)
+  assert.doesNotMatch(read('design/index.html'),/class="nav-choices"/)
   assert.throws(()=>destinationLinks([['Contact','//example.test']]),/navigation/)
   assert.ok(read('design/index.html').includes('href="/design/navigation/"'))
   const style=read('navigation.css')
-  assert.ok(style.includes('@container destinations (max-width:40rem)'))
+  assert.match(style,/@container destinations \(max-width:40rem\)\{\s*\.destinations nav\{--nav-detail:var\(--interaction\);/)
+  assert.ok(style.includes('.destinations nav .icon{display:none}'))
+  assert.ok(style.includes('a:active span')&&style.includes('a:hover span{opacity:1}'))
   assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
   assert.ok(style.includes('a:focus-visible span{opacity:1}'))
 })

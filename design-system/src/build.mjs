@@ -25,7 +25,7 @@ const contactMD='# Contact\n\n'+contactLink('Email')+'\n\n'+
   ['LinkedIn','X','GitHub'].map(name=>'- '+contactLink(name)).join('\n')
 const {details,dialog}=contactComponent(contactMD)
 const links=[['Blog','#blog'],['Lens','#lens'],['Pursuits','#pursuits'],['Contact','/contact/']]
-const nav='<nav aria-label="Explore">'+links.map(([name,url])=>'<a href="'+url+'">'+name+'</a>').join('')+'</nav>'
+const nav=destinationLinks(links)
 const navMarkdown=links.map(([name,url])=>'['+name+']('+url+')').join(' · ')
 const decisions=read('../.agents/skills/nik-patel-design/references/decisions.md')
 const system=guide(read('content/design.md'),{details,nav,navMarkdown,decisions})
@@ -58,7 +58,7 @@ function render(folder,title,body,md) {
     '<link rel="stylesheet" href="/design/tokens.css">',
     '<link rel="stylesheet" href="/style.css">',
     isStudy?'<link rel="stylesheet" href="/entry.css"><script type="module" src="/entry.js"></script>':'',
-    isGuide?'<link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/study.css">':'',
+    isGuide?'<link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/study.css"><link rel="stylesheet" href="/navigation.css">':'',
     '</head><body class="interior'+(isGuide?' guide':isStudy?' reading-study':'')+'"><main class="reading">',
     '<header><a class="return" href="/design/">Nik Patel</a>'+
     (isStudy?'<a href="/design/#patterns">Design system</a>':'<a href="index.md">View Markdown</a>')+'</header>',

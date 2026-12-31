@@ -6,8 +6,8 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | --- | --- | --- |
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
-| [Foundations](#foundations) | Newsreader, DM Sans, ink, white, red on interaction, balanced spacing | Approved for the homepage |
-| [Mobile navigation](#mobile-navigation) | Compare icons, labeled drawings and text links at phone width | In review |
+| [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
+| [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
 | [Icons](#icons) | Original editorial drawings, controls and service logos | Growth policy approved. Drawings in review |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
@@ -49,7 +49,7 @@ The guide builds separately from the website. Running `npm run build --prefix de
 
 Keep the greeting short. Let a reader meet Nik through a choice he made, something he built or an activity he keeps returning to. Give each element a job.
 
-**Restraint.** Keep what helps a reader act. A visitor may want to read or copy the email address, so it stays visible. The three familiar social marks can stand alone. Keep navigation in words so a visitor can distinguish Blog, Lens and Pursuits.
+**Restraint.** Keep what helps a reader act. A visitor may want to read or copy the email address, so it stays visible. The three familiar social marks can stand alone. Keep all four destinations on one row. Give each icon a name that appears on focus, press or hover.
 
 Review one tradeoff at a time. Record what changed, why it helps and where the rule applies. Keep trial defaults separate from approved decisions. Check the working example with a keyboard, touch input, reduced motion and a narrow screen before applying a change.
 
@@ -91,7 +91,7 @@ Set “Nik Patel” in upright Newsreader as selectable text. Keep both words in
 
 ### Color · approved
 
-The kite is the only red element on the resting homepage. Artwork inside posts retains its original colors. Keep text, links, selected tabs and underlines neutral. Give links, icons and tabs a red accent on pointer hover or press. For keyboard navigation, use a visible red outline. Keep ordinary links underlined so readers can recognize them before interacting.
+The resting homepage uses red for the kite and for four small details in the phone navigation. Artwork inside posts retains its original colors. Keep text, links, selected tabs and underlines neutral. Give links, icons and tabs a red accent on pointer hover or press. For keyboard navigation, use a visible red outline. Keep ordinary links underlined so readers can recognize them before interacting.
 
 Edit [tokens.json](tokens.json) to change the shared values. The darker red keeps small text legible on white while the illustrated kite retains its watercolor tones.
 
@@ -100,7 +100,7 @@ Edit [tokens.json](tokens.json) to change the shared values. The darker red keep
 | `--paper` | `#FFFFFF` | Page background |
 | `--ink` | `#212224` | Name, navigation, selected tab and its underline |
 | `--muted` | `#616365` | Secondary labels, inactive tabs and footer links |
-| `--interaction` | `#B93223` | Hover, press and keyboard focus |
+| `--interaction` | `#B93223` | Hover, press, keyboard focus and mobile navigation details |
 
 On touchscreens use the press state. Limit hover color to devices with a fine pointer that supports hover. When focus leaves or the press ends, restore the resting colors. Preserve a selected tab’s underline until the selection changes.
 
@@ -133,13 +133,13 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 ## Mobile navigation
 
-[Compare the phone layouts](http://127.0.0.1:4174/design/navigation/). The homepage keeps its word links while the mobile placement is in review. Check whether a first-time visitor can find Pursuits and predict what happens when they tap the envelope.
+[Compare the phone layouts](http://127.0.0.1:4174/design/navigation/). The homepage uses A with Red detail for navigation up to 40rem wide. A single set of links keeps the same order and names at every width.
 
-- **A · Icons.** The nib, eye, trail and sealed letter lead to Blog, Lens, Pursuits and Contact. Each link has a text name. Keyboard focus, pointer hover and a press reveal that name. A tap always follows the link.
+- **A · Icons (approved).** The nib, eye, trail and sealed letter lead to Blog, Lens, Pursuits and Contact. Each link has a text name. Keyboard focus, pointer hover and a press reveal that name. One tap opens the destination. Keep the link names in the HTML and Markdown.
 - **B · Labeled.** Keep the same four drawings with a 14 px label beneath each. Consider this when a visitor could mistake the mountains for a travel section.
 - **C · Words.** Use underlined links. Compare readability at 320 and 390 px, keeping the same destinations.
 
-The proposed [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. A container wider than 40 rem shows words. The study stays at phone width for review on a desktop. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
+The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. A container wider than 40 rem shows words. The study stays at phone width for review on a desktop. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
 
 **Contact and Email.** The editorial envelope has a rising fold and a dot at the seal. It stands for the whole Contact panel. Keep the simpler 24-unit `mail` control inside the panel beside the email address. The square and upward arrow open Share.
 
@@ -149,7 +149,7 @@ The proposed [component](src/design/navigation.mjs) uses 32 px drawings in targe
 
 ![Original section, subject, writing and personal drawings](drawings.svg)
 
-**Placement.** Leave the homepage links in words. Start with a title in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
+**Placement.** Use the four drawings for mobile navigation. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
 
 | Family | Drawing rules | Example sizes |
 | --- | --- | --- |
@@ -161,7 +161,7 @@ The proposed [component](src/design/navigation.mjs) uses 32 px drawings in targe
 
 **Color.** The gallery can copy or save the selected SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
 
-For the four section drawings, “Red detail” applies a second color only to the pen stroke, pupil, trail or seal. The gallery reads the same `data-detail` group used by the navigation. The resting homepage keeps the kite as its single red accent. The color controls belong to the guide.
+For the four section drawings, “Red detail” applies a second color only to the pen stroke, pupil, trail or seal. The gallery reads the same `data-detail` group used by the navigation. The phone layout uses these details by default. Keep the desktop links in ink. The color controls belong to the guide.
 
 **Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
 

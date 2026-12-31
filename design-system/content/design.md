@@ -39,9 +39,9 @@ Show the finished diagram first. Offer Raw when the draft reveals a decision. Ke
 
 <!-- specimen navigation -->
 
-[Try the mobile navigation](/design/navigation/)
+[Compare navigation layouts](/design/navigation/)
 
-Start with the four drawings. Can you find Pursuits before seeing a label? Switch to Labeled or Words to compare. The desktop homepage keeps its words.
+The homepage shows four drawings on phones and words on wider screens. A red line trails the pen, a red dot sits in the eye, a red path crosses the mountains and a red seal closes the envelope. Press or focus an icon to see its name. One tap opens its destination.
 
 Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. The [full contact page](/contact/) works without JavaScript.
 

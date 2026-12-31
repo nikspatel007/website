@@ -43,7 +43,7 @@ For reading titles, pass an optional `mark` key such as `photography` to the hea
 
 ## Navigation and color
 
-Use `blog`, `lens`, `pursuits` and `contact` for the four destinations in the mobile study. Keep each link’s name in the HTML and Markdown. Test whether a reader can identify Pursuits without a hint. The sealed letter opens Contact. Keep `mail` for the email address and `share` for sharing the entry.
+Use `blog`, `lens`, `pursuits` and `contact` in that order for homepage navigation. In a container up to 40rem wide, use the ink drawings with red on the pen stroke, pupil, trail and seal. Set each drawing to 32 px with a target of at least 44 px square. Show each name on focus, press and hover. Above 40rem, show the words. Keep each link’s name in the HTML and Markdown. Test whether a reader can identify Pursuits without a hint. The sealed letter opens Contact. Keep `mail` for the email address and `share` for sharing the entry.
 
 Use the original paths and `currentColor` for outlines and fills. Keep the default file free of a fixed palette. Where a second ink helps a section drawing, use the existing `detail()` group sparingly. Check the default, a single color and a colored detail in the gallery and the exported SVG. Protect service artwork and licenses.
 

@@ -38,7 +38,7 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     'Share and Copy use '+tokens.controls['action-size']+' symbols in separate '+tokens.controls.target+' targets. Align both with the first line of the title.',
     'Leave '+tokens.space['mark-gap']+' between a drawing and its entry title. Put the drawing in the margin on wide screens.',
     'The Blog heading ranges from 1.875rem to 2.25rem. Give each mobile drawing a '+tokens.controls.target+' or larger touch target.',
-    'Reserve red for the kite, hover, press and keyboard focus.',
+    'Use words on wide screens. At 40rem and below, use four drawings with a small red detail. Keep each link’s name available to assistive technology.',
     'Each breeze lasts '+breezeMs/1000+' seconds. Keep the skyline, signature and text still.'
   ].map(line=>'- '+line).join('\n')
   const specimens={
