@@ -1,10 +1,11 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { PageLayout } from '@/components/layout/PageLayout'
 import { GoogleAnalytics } from '@/components/integrations/GoogleAnalytics'
 
 // Pages
 import { Home } from '@/pages/Home'
+import { PersonalHome } from '@/pages/personal/PersonalHome'
 import { About } from '@/pages/About'
 import { Contact } from '@/pages/Contact'
 import { Testimonials } from '@/pages/Testimonials'
@@ -41,15 +42,17 @@ function NotFound() {
   )
 }
 
-function App() {
+function SiteRoutes() {
+  const { pathname } = useLocation()
+  if (pathname === '/') return <PersonalHome />
+
   return (
-    <HelmetProvider>
-      <BrowserRouter>
+    <>
         <GoogleAnalytics />
         <PageLayout>
           <Routes>
             {/* Main Pages */}
-            <Route path="/" element={<Home />} />
+            <Route path="/legacy" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/testimonials" element={<Testimonials />} />
@@ -74,9 +77,19 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </PageLayout>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <HelmetProvider>
+      <BrowserRouter>
+        <SiteRoutes />
       </BrowserRouter>
     </HelmetProvider>
   )
 }
 
 export default App
+
