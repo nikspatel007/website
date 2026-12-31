@@ -644,16 +644,59 @@ test('All icons can inherit a color. Only the navigation drawings have a second 
   }
 })
 
-test('Opening treatments are confined to Contact in the motion study',()=>{
+test('Contact alternatives share a timeline with no modal, backdrop or autoplay',async()=>{
   const page=read('design/motion/index.html')
-  assert.deepEqual([...page.matchAll(/href="\/contact\/" data-motion="([a-c])"/g)].map(m=>m[1]),['a','b','c'])
-  assert.equal(page.split('<dialog id="contact"').length-1,1)
-  assert.ok(page.includes('src="/contact.js"')&&page.includes('src="/motion-study.js"'))
+  const {frameAt,endTime,fadeTime,previewTime}=await import('../public/motion-study.js')
+  assert.deepEqual(Array.from(page.matchAll(/data-case="([a-c])"/g),m=>m[1]),['a','b','c'])
+  assert.equal((page.match(/class="sheet-picture"/g)||[]).length,3)
+  assert.match(page,/type="range" aria-label="Time into opening"/)
+  assert.ok(page.includes('href="/contact/"')&&page.includes('src="/motion-study.js"'))
+  assert.doesNotMatch(page,/<dialog|\/contact\.js|autofocus|data-motion=/)
   assert.ok(read('design/index.md').includes('](/design/motion/)'))
   const css=read('motion-study.css')
-  assert.ok(css.indexOf('animation:')>css.indexOf('@media(prefers-reduced-motion:no-preference)'))
-  assert.ok(css.includes('appear 140ms')&&css.includes('lift 180ms')&&css.includes('translateY(4px)'))
-  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'))
-  assert.doesNotMatch(css,/data-motion="a"|infinite/)
+  assert.doesNotMatch(css,/::backdrop|animation:|position:fixed|infinite/)
+  assert.deepEqual(frameAt(0),{fade:0,slide:120})
+  assert.ok(frameAt(previewTime).fade>0&&frameAt(previewTime).fade<1)
+  assert.ok(frameAt(previewTime).slide>30)
+  assert.equal(frameAt(fadeTime).fade,1)
+  assert.ok(frameAt(fadeTime).slide>0)
+  assert.deepEqual(frameAt(endTime),{fade:1,slide:0})
   for(const path of paths)if(path!=='design/motion/index.html')assert.doesNotMatch(read(path),/motion-study\.(?:js|css)/)
+})
+
+test('Playback is opt-in and stops on scrub, Escape or a reduced motion change',async()=>{
+  const {preview,previewTime,endTime}=await import('../public/motion-study.js')
+  const element=()=>({addEventListener(name,fn){this[name]=fn}})
+  const doc=element(),media={...element(),matches:false},bar={...element(),setAttribute(){}}
+  const slow={...element(),dataset:{rate:8}},fast={...element(),dataset:{rate:1}}
+  const nodes={'.player':{querySelector:()=>bar},'section':{style:{setProperty(){}}},
+    '.clock':{},'.explanation':{},'.speeds':{querySelectorAll:()=>[slow,fast]}}
+  let tick=null
+  const win={matchMedia:()=>media,requestAnimationFrame(next){tick=next;return 0},cancelAnimationFrame(){tick=null}}
+  const step=time=>{const next=tick;tick=null;next(time)}
+  preview({querySelector:key=>nodes[key],ownerDocument:doc},win)
+  assert.equal(tick,null)
+  assert.equal(bar.value,previewTime)
+  slow.click()
+  step(0);step(260);step(440+8*60)
+  assert.equal(bar.value,60)
+  bar.value=25;bar.input()
+  assert.equal(tick,null)
+  assert.equal(bar.value,25)
+  fast.click();doc.keydown({key:'Escape'})
+  assert.equal(tick,null)
+  fast.click();step(0);step(440+endTime)
+  assert.equal(bar.value,endTime)
+  assert.equal(tick,null)
+  slow.click();media.matches=true;media.change()
+  assert.equal(nodes['.speeds'].hidden,true)
+  assert.equal(bar.value,previewTime)
+  assert.equal(tick,null)
+  fast.click()
+  assert.equal(tick,null)
+  bar.value=72;bar.input()
+  assert.equal(bar.value,72)
+  media.matches=false;media.change();slow.click()
+  doc.hidden=true;doc.visibilitychange()
+  assert.equal(tick,null)
 })

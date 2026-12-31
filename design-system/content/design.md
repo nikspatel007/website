@@ -14,7 +14,7 @@ In the signed edition, the handwritten name forms part of the kite string. The m
 
 Keep the name and introduction close. Leave a larger gap below the illustration. The breeze repeats at irregular intervals of 20 to 40 seconds.
 
-[Try three ways to open Contact](/design/motion/). The only difference is how the panel appears.
+[Compare Contact transitions](/design/motion/). Watch all three together at normal speed or in slow motion. The first panel shows the live behavior.
 
 ## Icons
 

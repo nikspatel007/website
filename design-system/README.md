@@ -133,9 +133,11 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 ### Contact motion · in review
 
-[Compare three ways to open Contact](http://127.0.0.1:4174/design/motion/). Each link opens the same native dialog, with the same content and close behavior. Use the keyboard to try a row, press Escape, then try the next. Compare the immediate response with the 140 ms fade and the 180 ms fade with a 4 px lift. All three open immediately with reduced motion. Without scripts, each opens the contact page.
+[Compare Contact openings](http://127.0.0.1:4174/design/motion/) in one view. A is the live instant opening and stays visible for reference. B fades into place in 140 ms. C slides in from below in 220 ms. The initial view freezes all three at 40 ms so the differences remain visible without scripts. Replay at one eighth speed or real time, or use the timeline to inspect a single frame.
 
-Keep the [example](src/design/motion.mjs), [styles](public/motion-study.css) and [selector](public/motion-study.js) in the guide until a treatment is approved. The website still opens Contact immediately.
+The motion study uses inert illustrations. No native modal, page dimming, focus changes or autoplay belong in the comparison. The original fade and 4 px lift were difficult to distinguish on a phone. Keep the reference still, change one behavior at a time and use the actual live component for the final interaction check. With reduced motion enabled, offer the still view and manual timeline only.
+
+Keep the [example](src/design/motion.mjs), [styles](public/motion-study.css) and [playback controls](public/motion-study.js) in the guide until a treatment is approved. The website opens Contact immediately.
 
 ## Mobile navigation
 
