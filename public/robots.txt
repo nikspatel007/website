@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://codeticks.com/sitemap.xml
+Sitemap: https://nik-patel.com/sitemap.xml

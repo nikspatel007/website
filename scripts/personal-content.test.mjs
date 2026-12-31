@@ -1,0 +1,105 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { buildPersonal, parsePost, renderMarkdown, ORIGIN } from './build-personal-site.mjs'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const fixture = `---
+title: "Reliable agents: what I learned"
+description: "A practical experiment with a review step."
+date: "2026-12-30"
+updated: "2027-01-01"
+tags: [ai, agents]
+draft: false
+---
+
+## Results
+
+Here is **the evidence** and [the repository](https://github.com/nikspatel007).
+
+| Step | Result |
+| --- | --- |
+| Review | Passed |
+
+\`\`\`js
+console.log("<safe code>")
+\`\`\`
+
+- Item one
+- Item two
+`
+const draft = fixture.replace('draft: false', 'draft: true').replace('Reliable agents: what I learned', 'DRAFT_SECRET_DO_NOT_PUBLISH')
+test('publish is explicit; validates dates, slugs, tags, and headings', () => {
+  assert.equal(parsePost('draft.md', draft), null)
+  assert.throws(() => parsePost('bad.md', fixture.replace('draft: false', 'draft: no')))
+  assert.throws(() => parsePost('bad.md', fixture.replace('2026-12-30', '2026-02-30')))
+  assert.throws(() => parsePost('../oops.md', fixture))
+  assert.throws(() => parsePost('bad.md', fixture.replace('tags: [ai, agents]', 'tags: ai')))
+  assert.throws(() => parsePost('bad.md', fixture.replace('## Results', '# Results')))
+  const post = parsePost('reliable-agents.md', fixture)
+  assert.equal(post.canonical, ORIGIN + '/writing/reliable-agents/')
+  assert.equal(post.markdownUrl, post.canonical + 'index.md')
+  assert.match(post.html, /<strong>the evidence<\/strong>/)
+  assert.match(post.html, /<table>/)
+  assert.match(post.html, /<pre><code/)
+  assert.match(post.markdown, /^# Reliable agents/)
+})
+test('rejects raw HTML and unsafe links; unique heading ids', () => {
+  for (const input of ['<script>alert(1)</script>', '[bad](javascript:alert%281%29)', '![bad](data:text/html,x)', '[bad](//evil.example)']) {
+    assert.throws(() => renderMarkdown(input), /Raw HTML|Unsafe/)
+  }
+  const html = renderMarkdown('## A\n\n## A\n\n## A-2\n\n## A')
+  assert.equal(new Set([...html.matchAll(/id="([^"]+)"/g)].map(x => x[1])).size, 4)
+  assert.match(renderMarkdown('[ok](https://example.com/a)\n\n[internal](/writing/)'), /href="https:\/\/example.com\/a"/)
+})
+test('one Markdown file generates HTML, Markdown, feeds, sitemap, catalog and agent index; drafts never enter any output', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'nik-content-'))
+  const contentDir = join(tmp, 'content')
+  const outDir = join(tmp, 'out')
+  try {
+    cpSync(join(root, 'content'), contentDir, { recursive: true })
+    writeFileSync(join(contentDir, 'posts/reliable-agents.md'), fixture)
+    writeFileSync(join(contentDir, 'posts/draft.md'), draft)
+    const result = buildPersonal({ contentDir, outDir })
+    assert.equal(result.posts.length, 1)
+    const html = readFileSync(join(outDir, 'writing/reliable-agents/index.html'), 'utf8')
+    const md = readFileSync(join(outDir, 'writing/reliable-agents/index.md'), 'utf8')
+    assert.match(html, /<h1>Reliable agents: what I learned<\/h1>/)
+    assert.match(html, /"@type":"BlogPosting"/)
+    assert.match(html, /"datePublished":"2026-12-30"/)
+    assert.match(html, /data-np-copy="markdown"/)
+    const copy = JSON.parse(html.match(/<script type="application\/json" id="np-copy-source">([^]*?)<\/script>/)[1])
+    assert.equal(copy.markdown, md)
+    const indexHtml = readFileSync(join(outDir, 'index.html'), 'utf8')
+    assert.match(indexHtml, /<h1 id="nik-patel">Nik Patel<\/h1>/)
+    assert.match(indexHtml, /"@type":"ProfilePage"/)
+    const catalog = JSON.parse(readFileSync(join(outDir, 'content.json'), 'utf8'))
+    assert.equal(catalog.articles.length, 1)
+    assert.equal(catalog.articles[0].markdown, ORIGIN + '/writing/reliable-agents/index.md')
+    assert.equal(catalog.archiveReferences[0].linkStatus, 'unverified')
+    for (const file of ['index.html','index.md','writing/index.html','writing/index.md','llms.txt','llms-full.txt','content.json','sitemap.xml','feed.xml','robots.txt']) {
+      const text = readFileSync(join(outDir, file), 'utf8')
+      assert.ok(!text.includes('DRAFT_SECRET_DO_NOT_PUBLISH'), file)
+    }
+    for (const file of ['llms.txt','content.json','sitemap.xml','feed.xml']) {
+      assert.match(readFileSync(join(outDir, file), 'utf8'), /writing\/reliable-agents\//)
+    }
+    assert.ok(!existsSync(join(outDir, 'writing/draft/index.html')))
+    writeFileSync(join(contentDir, 'posts/reliable-agents.md'), fixture.replace('draft: false', 'draft: true'))
+    buildPersonal({ contentDir, outDir })
+    assert.ok(!existsSync(join(outDir, 'writing/reliable-agents/index.html')), 'unpublishing clears stale output')
+    assert.equal(JSON.parse(readFileSync(join(outDir, 'content.json'), 'utf8')).articles.length, 0)
+  } finally { rmSync(tmp, { recursive: true, force: true }) }
+})
+test('legacy fallback preserves the original Vite dependency entry without loading it on homepage', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'nik-legacy-'))
+  try {
+    const result = buildPersonal({ outDir: tmp, legacyShell: '<script type="module" crossorigin src="/assets/index-test.js"></script><link rel="stylesheet" crossorigin href="/assets/index-test.css">' })
+    assert.match(result.homePage, /if\(!\["\/","\/index.html"\].includes\(location.pathname\)\)/)
+    assert.match(result.homePage, /await import\("\/assets\/index-test.js"\)/)
+    assert.match(result.homePage, /"\/assets\/index-test.css"/)
+  } finally { rmSync(tmp, { recursive: true, force: true }) }
+})
