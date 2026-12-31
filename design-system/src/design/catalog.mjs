@@ -30,16 +30,17 @@ export function indexIcons(groups){
 }
 
 // Prefer a direct meaning over an incidental match, e.g. "camera lens" over
-// the Lens section. Only whole words count, especially for the service X.
+// the Lens section. Also support typing the start of a word. Single-letter service names
+// still win exactly, and substrings inside a word never match.
 export function findIcons(catalog,query){
   const key=normalize(query)
   if(!key)return []
   const exact=[],related=[]
-  const words=new Set(key.split(' '))
+  const words=key.split(' ').filter(word=>word.length>1||key.length===1)
   for(const item of catalog){
     const terms=[item.name,item.label,...item.aliases].map(normalize)
     if(terms.includes(key))exact.push(item)
-    else if(terms.some(term=>term.split(' ').some(word=>word.length>1&&words.has(word)))
+    else if(terms.some(term=>term.split(' ').some(word=>words.some(prefix=>word.startsWith(prefix))))
       ||normalize(item.group)===key)related.push(item)
   }
   return exact.length?exact:related

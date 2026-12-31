@@ -1,3 +1,4 @@
+import {readingStudy,reviewRoute} from './design/entry.mjs'
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {marked} from 'marked'
@@ -24,11 +25,12 @@ const {details,dialog}=contactComponent(contactMD)
 const links=[['Blog','#blog'],['Lens','#lens'],['Pursuits','#pursuits'],['Contact','/contact/']]
 const nav='<nav aria-label="Explore">'+links.map(([name,url])=>'<a href="'+url+'">'+name+'</a>').join('')+'</nav>'
 const navMarkdown=links.map(([name,url])=>'['+name+']('+url+')').join(' · ')
-const system=guide(read('content/design.md'),{details,nav,navMarkdown})
+const decisions=read('../.agents/skills/nik-patel-design/references/decisions.md')
+const system=guide(read('content/design.md'),{details,nav,navMarkdown,decisions})
 
 rmSync('dist',{recursive:true,force:true})
 writeAssets()
-for (const asset of ['style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['entry.js','entry.css','style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
 const licenses=[read('public/credits.txt')]
@@ -41,6 +43,7 @@ writeFileSync('dist/credits.txt',licenses.join('\n\n')+'\n')
 
 function render(folder,title,body,md) {
   const isGuide=folder==='design'
+  const isStudy='/'+folder+'/'===reviewRoute
   const dir='dist/'+folder+'/'
   mkdirSync(dir,{recursive:true})
   writeFileSync(dir+'index.md',md.trim()+'\n')
@@ -52,12 +55,14 @@ function render(folder,title,body,md) {
     '<link rel="alternate" type="text/markdown" href="index.md">',
     '<link rel="stylesheet" href="/design/tokens.css">',
     '<link rel="stylesheet" href="/style.css">',
+    isStudy?'<link rel="stylesheet" href="/entry.css"><script type="module" src="/entry.js"></script>':'',
     isGuide?'<link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/study.css">':'',
-    '</head><body class="interior'+(isGuide?' guide':'')+'"><main class="reading">',
-    '<header><a class="return" href="/design/">Nik Patel</a><a href="index.md">View Markdown</a></header>',
+    '</head><body class="interior'+(isGuide?' guide':isStudy?' reading-study':'')+'"><main class="reading">',
+    '<header><a class="return" href="/design/">Nik Patel</a>'+
+    (isStudy?'<a href="/design/#patterns">Design system</a>':'<a href="index.md">View Markdown</a>')+'</header>',
     '<article>'+body+'</article>',
     '<footer><a class="copy" aria-live="polite" href="index.md">Markdown</a>',
-    isGuide?'<a href="/contact/">Contact</a>':'<a href="/design/">Design system</a>',
+    isGuide||isStudy?'<a href="/contact/">Contact</a>':'<a href="/design/">Design system</a>',
     '</footer></main>', isGuide?dialog:'',
     '<script src="/copy.js" defer></script><script src="/contact.js" type="module"></script>',
     isGuide?'<script type="module" src="/gallery.js"></script><script type="module" src="/study.js"></script>':'',
@@ -65,5 +70,11 @@ function render(folder,title,body,md) {
   ].join('\n'))
 }
 render('design','Design system',system.html,system.md)
+const examples=['breeze','horizon','garba'].map(slug=>{
+  const [heading,...body]=read('content/reading/'+slug+'.md').split('\n')
+  return {slug,title:heading.slice(2),body:body.join('\n').trim()}
+})
+const review=readingStudy('Design notes','note',examples)
+render(reviewRoute.slice(1,-1),'Design notes',review.html,review.md)
 render('contact','Contact','<h1>Contact</h1>'+details,contactMD)
 writeFileSync('dist/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Nik Patel</title><meta http-equiv="refresh" content="0;url=/design/"><a href="/design/">Design system</a></html>\n')

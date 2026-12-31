@@ -18,7 +18,7 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail.
 
-Open a drawing to compare sizes, copy the SVG or save the file.
+Try “camera”, “dance” or “perspective”. Open a mark to compare sizes, copy its SVG or save the file.
 
 <!-- specimen icons -->
 
@@ -51,6 +51,8 @@ A successful copy shows a check and announces “Email address copied”. If the
 
 ## Patterns
 
+[Compare two ways to copy one entry](/design/reading/)
+
 ### Blog
 
 Open with a linked title and the first sentence of an essay. Give the reader one reason to keep reading. End the essay with the signature, then the reading tools.
@@ -77,6 +79,4 @@ Test with a keyboard and at phone width. Keep focus visible, give every icon con
 
 Start with a real task. Try a component here, test success and failure, then review it with Nik before applying it across pages. Record the choice and change the shared source once.
 
-### Approved decisions
-
-The signature, type, color, spacing, breeze and navigation are settled. Contact uses icons only for social profiles. Keep the main navigation in words.
+<!-- specimen decisions -->

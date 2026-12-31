@@ -3,7 +3,12 @@ import {tokens} from './tokens.mjs'
 
 export function gallery(){
   const groups=[...new Set(catalog.map(item=>item.group))]
-  let html='',md=''
+  let html='<div class="catalog-filter" role="search" aria-label="Icon library" hidden>'+
+    icon('search')+'<input type="search" aria-label="Find an icon" placeholder="Find an icon" autocomplete="off" spellcheck="false" aria-controls="icon-results">'+
+    '<span role="status" aria-atomic="true"></span>'+
+    '<button type="button" aria-label="Clear search" hidden>'+icon('close')+'</button></div>'+
+    '<div id="icon-results"><p hidden>No matches. Try another word or clear the search.</p>'
+  let md=''
   for(const group of groups){
     const entries=catalog.filter(item=>item.group===group)
     const section=group==='Sections'
@@ -14,6 +19,7 @@ export function gallery(){
       '<ul aria-label="'+group+'">'+tiles.join('')+'</ul></div>'
     md+='### '+group+'\n\n'+entries.map(({href,label})=>'['+label+']('+href+')').join(' · ')+'\n\n'
   }
+  html+='</div>'
   const files='[Icon index](/design/icons/index.json) · [Credits](/credits.txt)'
   html+='<div class="icon-files"><a href="/design/icons/index.json">Icon index</a><a href="/credits.txt">Credits</a></div>'
   html+='<dialog class="inspector" aria-labelledby="icon-label">'+

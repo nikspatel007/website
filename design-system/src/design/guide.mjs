@@ -1,4 +1,4 @@
-import {mkdirSync, writeFileSync} from 'node:fs'
+import {copyFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {marked} from 'marked'
 import {tokens,tokenCSS} from './tokens.mjs'
 import {catalog,icon} from './icons.mjs'
@@ -19,6 +19,7 @@ const states = '<ul class="states">'+[['copy','Copy'],['check','Copied'],['mail'
 
 export function writeAssets(){
   mkdirSync('dist/design/icons',{recursive:true})
+  copyFileSync(new URL('./catalog.mjs',import.meta.url),'dist/design/icons/lookup.js')
   writeFileSync('dist/design/tokens.json',JSON.stringify(tokens,null,2)+'\n')
   writeFileSync('dist/design/tokens.css',tokenCSS)
   writeFileSync('dist/design/icons/index.json',JSON.stringify(catalog,null,2)+'\n')
@@ -28,7 +29,9 @@ export function writeAssets(){
 }
 
 // Paired HTML and plain Markdown keep the guide usable without any artwork.
-export function guide(source,{nav,navMarkdown,details}){
+export function guide(source,{nav,navMarkdown,details,decisions}){
+  const [decisionTitle,...rules]=decisions.trim().split('\n')
+  if(decisionTitle!=='# Approved decisions'||!rules.some(line=>line.startsWith('- ')))throw Error('Check the approved decision list')
   const specs=[
     'Set entry titles at '+tokens.type['entry-title']+' and body text at '+tokens.type['entry-text']+'.',
     'Limit the reading column to '+tokens.space.measure+'. Allow '+tokens.space['entry-gap']+' between Lens entries and pursuits.',
@@ -36,6 +39,7 @@ export function guide(source,{nav,navMarkdown,details}){
     'Each breeze lasts '+breezeMs/1000+' seconds. Keep the skyline, signature and text still.'
   ].map(line=>'- '+line).join('\n')
   const specimens={
+    decisions:['<details id="decisions" class="assets specs"><summary>'+decisionTitle.slice(2)+'</summary>'+marked.parse(rules.join('\n'))+'</details>', '##'+decisions],
     type:[typeSample,'Newsreader for names and headings. DM Sans for navigation and body text.'],
     specs:['<details class="assets specs"><summary>Type, spacing and motion</summary>'+marked.parse(specs)+'</details>',specs],
     colors:[swatches,Object.entries(palette).map(([key,label])=>'- '+label+' · '+colorValue(key)).join('\n')],

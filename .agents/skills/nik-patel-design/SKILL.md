@@ -9,7 +9,7 @@ Make the work easy to read and distinctly personal. Let a concrete decision, an 
 
 ## Start with the source
 
-Work from the website repository root. Read `AGENTS.md` and the relevant decisions in `design-system/README.md`. Check `design-system/tokens.json`, the related example in `design-system/content/design.md` and its implementation before editing. Use the current code for exact values and the guide for intent. Flag discrepancies rather than silently changing an approved choice.
+Work from the website repository root. Read `AGENTS.md`, [approved decisions](references/decisions.md) and the relevant section of `design-system/README.md`. Check `design-system/tokens.json`, the related example in `design-system/content/design.md` and its implementation before editing. Use the current code for exact values and the guide for intent. Flag discrepancies rather than silently changing an approved choice.
 
 For a critique, show the tradeoff using the actual page or artwork. For a design decision, show a small visual comparison, recommend one option and ask one question at a time. For an implementation, use the approved direction and test the smallest complete change. Keep exploratory work in the guide unless the request includes integration.
 
@@ -30,6 +30,12 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - Let Blog lead with the first sentence. Give a Lens entry a perspective and the detail that shaped it. Let Pursuits show ongoing practice. Keep Contact’s email readable, its copy state clear and its social icons individually named for screen readers.
 - Show a finished diagram first. Offer Raw in one tap above it when a real draft adds insight. Provide Compare on suitable desktops, with keyboard access. Preserve the disclosure fallback. Use consecutive Markdown images titled `Polished` and `Raw` as shown in the guide. Never fabricate raw notes, handwriting or personal claims. Identify an illustrative study as such.
 - Keep the guide and production build separate. Preserve useful Markdown, canonical links and the existing discovery files. Keep private drafts, the signature master, credentials and private preview links out of the public repository.
+
+## Record a decision
+
+When Nik approves a choice, edit the relevant bullet in [approved decisions](references/decisions.md) in the same change as the implementation. State the rule, its scope and why it helps. The guide renders that file directly in HTML and Markdown. Keep it a short list of current defaults. Git records the history. Update the relevant skill instructions, guide rationale, working example and checks together. Retire superseded advice.
+
+Keep proposals in the guide and out of approved decisions. Approval of a process leaves individual candidates open for review. If a change introduces an icon, name the placement and closest alternative. Check both the gallery and the command line with the same search phrase.
 
 ## Verify and hand off
 

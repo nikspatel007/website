@@ -54,7 +54,6 @@
 /* The gallery uses the same open paper as the reading pages. */
 .guide article .plate{margin-block:1.8rem;min-width:0}
 .guide .plate h3{font-size:1rem;margin:0 0 1rem;font-weight:520;letter-spacing:-.015em}
-.plate+.plate{border-top:1px solid var(--rule);padding-top:1.2rem}
 .plate ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1rem}
 .plate ul:has(>li:nth-child(4)){grid-template-columns:repeat(6,minmax(0,1fr))}
 .guide .plate li{margin:0;max-width:none;color:var(--ink)}
@@ -93,3 +92,17 @@
 .guide .chapter:first-child{margin-top:0}
 .guide .chapter h3{margin:0;font:500 1.65rem/1.25 var(--serif);letter-spacing:-.035em}
 .guide .chapter .drawing{width:2rem;height:2rem}
+/* The catalog stays fully browsable before the search index loads. */
+.catalog-filter:not([hidden]){display:flex;align-items:center;gap:var(--control-gap);min-height:var(--target);margin-top:1.25rem;color:var(--muted);border-bottom:1px solid var(--underline)}
+.catalog-filter input{appearance:none;flex:1;min-width:0;min-height:var(--target);color:var(--ink);font:inherit;font-size:1rem;letter-spacing:inherit;padding:0;border:0;background:transparent}
+.catalog-filter input::-webkit-search-cancel-button{display:none}
+.catalog-filter input::placeholder{color:var(--muted);opacity:1}
+.catalog-filter:has(input:focus-visible){border-color:var(--interaction);box-shadow:0 1px var(--interaction)}
+@media(forced-colors:none){.catalog-filter:has(input:focus-visible) input{outline:none}}
+.catalog-filter [role=status]{font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.catalog-filter button:not([hidden]){display:grid;place-items:center;margin-right:-.6rem;background:none;border:0;padding:0;min-width:var(--target);min-height:var(--target);color:inherit;cursor:pointer}
+.catalog-filter button:active{color:var(--interaction)}
+@media(hover:hover) and (pointer:fine){.catalog-filter button:hover{color:var(--interaction)}}
+#icon-results>p{margin:1.5rem 0}
+#icon-results .plate:not([hidden])~.plate:not([hidden]){border-top:1px solid var(--rule);padding-top:1.2rem}
+@media(min-width:866px){.plate ul:has(>li:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}}

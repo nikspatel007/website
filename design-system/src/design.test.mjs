@@ -56,7 +56,7 @@ test('The red accent is reserved for interaction states and remains legible on w
   }
   const contrast=(luminance(token('paper'))+.05)/(luminance(token('interaction'))+.05)
   assert.ok(contrast>=4.5)
-  for(const sheet of [styles,read('guide.css'),read('study.css')]){
+  for(const sheet of [styles,read('guide.css'),read('study.css'),read('entry.css')]){
     for(const [,selectors,rule] of sheet.matchAll(/([^{}]+)\{([^{}]+)\}/g)){
       if(!rule.includes('var(--interaction)'))continue
       for(const selector of selectors.split(','))assert.match(selector,/:(?:hover|focus-visible|active)\b/)
@@ -285,7 +285,7 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/reading/index.html'])
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path
@@ -422,7 +422,7 @@ test('The GitHub proof stays in sync with the original drawings',async()=>{
   assert.equal(readFileSync('drawings.svg','utf8'),plate(),'Run node design-system/src/plate.mjs from the repository root')
 })
 
-test('Aliases resolve to existing SVGs and words never match by substring',()=>{
+test('Aliases resolve to existing SVGs and partial matches start at a word boundary',()=>{
   const rows=JSON.parse(read('design/icons/index.json'))
   const search=text=>findIcons(rows,text).map(row=>row.name)
   for(const {name,label,aliases} of rows){
@@ -470,4 +470,123 @@ test('Review sheets use the source paths at actual editorial and control sizes',
   assert.ok(comparison(['linkedin']).includes('viewBox="0 0 16 16"'))
   assert.throws(()=>comparison(['close','lens']),/same grid/)
   assert.throws(()=>comparison(['missing/icon']),/existing icon keys/)
+})
+
+test('Guide and agent use the same approved decision list',()=>{
+  const rules=readFileSync('../.agents/skills/nik-patel-design/references/decisions.md','utf8').trim()
+  const skill=readFileSync('../.agents/skills/nik-patel-design/SKILL.md','utf8')
+  assert.ok(skill.includes('](references/decisions.md)'))
+  assert.ok(read('design/index.md').includes('##'+rules))
+  const html=read('design/index.html')
+  assert.ok(html.includes('<summary>Approved decisions</summary>'))
+  for(const [,name] of rules.matchAll(/^- \*\*(.*?)\*\*/gm)){
+    assert.ok(html.includes('<strong>'+name+'</strong>'))
+  }
+})
+
+test('Icon search shares the command-line lookup and preserves the unfiltered fallback',()=>{
+  const html=read('design/index.html')
+  assert.ok(html.includes('role="search" aria-label="Icon library" hidden'))
+  assert.match(html,/aria-controls="icon-results"/)
+  assert.doesNotMatch(read('guide.css'),/\.icon-search\b/)
+  assert.equal(read('design/icons/lookup.js'),readFileSync('src/design/catalog.mjs','utf8'))
+  assert.ok(read('gallery.js').includes('[28,48,96]'))
+  const search=term=>findIcons(catalog,term).map(item=>item.name)
+  assert.deepEqual(search('taking pictures'),['photography'])
+  assert.deepEqual(search('camera lens'),['photography'])
+  assert.deepEqual(search('find'),['search'])
+  assert.ok(search('danc').includes('garba'))
+  assert.ok(search('photogra').includes('photography'))
+  assert.deepEqual(search('zzzzzzzz'),[])
+  assert.ok(!read('contact/index.html').includes('gallery.js'))
+})
+
+test('Single-entry actions preserve source and use stable fragment links without scripts',async()=>{
+  const {entry,reviewRoute}=await import('./design/entry.mjs')
+  const html=read('design/reading/index.html')
+  const all=read('design/reading/index.md')
+  assert.match(html,/name="layout" value="menu" checked/)
+  assert.ok(html.includes('name="layout" value="inline"'))
+  assert.doesNotMatch(all,/Copy link|Copy Markdown|<button|<svg|placement|A · |B · /)
+  for(const file of readdirSync('content/reading')){
+    const slug=file.slice(0,-3)
+    const source=readFileSync('content/reading/'+file,'utf8').trim()
+    assert.equal(read('design/reading/'+file).trim(),source)
+    assert.ok(html.includes('href="'+reviewRoute+'#'+slug+'"'))
+    assert.ok(html.includes('href="'+reviewRoute+file+'"'))
+    assert.ok(all.includes('#'+source))
+  }
+  assert.throws(()=>entry({slug:'../private'}),/slug/)
+  const item=entry({slug:'example',title:'An & example',body:'A [link](/design/) with &amp; and `</textarea>`.'},{collection:'/lens/'})
+  assert.ok(item.html.includes('href="/lens/#example"'))
+  assert.equal(item.html.match(/<\/textarea>/g).length,1)
+  assert.ok(item.markdown.includes('[link](/design/)'))
+})
+
+test('One icon and inline actions copy the same values and recover from denial',async()=>{
+  const {enableEntryTools}=await import('../public/entry.js')
+  const element=(props={})=>({
+    hidden:true,dataset:{},handlers:{},attrs:{},
+    addEventListener(name,fn){this.handlers[name]=fn},
+    setAttribute(name,val){this.attrs[name]=val},
+    removeAttribute(name){if(name==='data-result')delete this.dataset.result},
+    focus(){doc.activeElement=this},...props
+  })
+  const doc=element()
+  const copyLink=element({dataset:{copy:'link'}}),copyText=element({dataset:{copy:'markdown'}})
+  const url='https://localhost/lens/#example'
+  const fallback=element({querySelector:()=>({href:url})})
+  const trigger=element(),status=element()
+  const manual=element({defaultValue:'# A title\n\nA [link](/) in Markdown.\n',select(){this.selected=true}})
+  const actions=element({querySelectorAll:()=>[copyLink,copyText],querySelector:()=>copyLink})
+  const root=element({contains:t=>[trigger,manual,copyLink,copyText].includes(t),querySelector:q=>({
+    '.entry-fallback':fallback,'.entry-trigger':trigger,'.entry-actions':actions,
+    '[role=status]':status,textarea:manual
+  })[q]})
+  const container=element({querySelectorAll:()=>[root],ownerDocument:doc})
+  const radio={value:'menu'}
+  const picker=element({querySelector:()=>radio})
+  const writes=[]
+  let denied=false,pending
+  enableEntryTools(container,picker,text=>{
+    if(denied)throw Error('Copy denied')
+    if(pending)return new Promise(resolve=>{pending=resolve})
+    writes.push(text)
+  })
+  assert.ok(fallback.hidden&&actions.hidden&&!trigger.hidden&&!picker.hidden)
+  trigger.handlers.click()
+  assert.equal(trigger.attrs['aria-expanded'],'true')
+  copyLink.focus()
+  await copyLink.handlers.click()
+  assert.equal(doc.activeElement,trigger)
+  assert.equal(status.textContent,'Link copied')
+  assert.ok(actions.hidden)
+  trigger.handlers.click()
+  doc.handlers.click({target:doc})
+  assert.ok(actions.hidden)
+  trigger.handlers.click()
+  root.handlers.keydown({key:'Escape',preventDefault(){}})
+  assert.ok(actions.hidden&&doc.activeElement===trigger)
+  radio.value='inline'
+  picker.handlers.change()
+  assert.ok(!actions.hidden&&trigger.hidden)
+  await copyText.handlers.click()
+  assert.deepEqual(writes,[url,manual.defaultValue])
+  assert.equal(status.textContent,'Markdown copied')
+  denied=true
+  await copyLink.handlers.click()
+  assert.ok(manual.selected&&!manual.hidden)
+  assert.equal(manual.value,url)
+  await copyText.handlers.click()
+  assert.equal(manual.value,manual.defaultValue)
+  assert.match(status.textContent,/selected text/)
+  denied=false
+  pending=true
+  const finish=copyText.handlers.click()
+  radio.value='menu'
+  picker.handlers.change()
+  pending()
+  await finish
+  assert.ok(manual.hidden&&actions.hidden)
+  assert.equal(status.textContent,'')
 })

@@ -7,9 +7,10 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, red on interaction, balanced spacing | Approved for the homepage |
-| [Icons](#icons) | Original editorial drawings, controls and service logos | Drawings in review |
+| [Icons](#icons) | Original editorial drawings, controls and service logos | Growth policy approved. Drawings in review |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
+| [Copy one entry](#copy-one-entry) | Compare a single control beside the title with two actions beneath the text | In review |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 
 ## Run the guide
@@ -30,7 +31,9 @@ The guide builds separately from the website. Running `npm run build --prefix de
 
 | Change | Source |
 | --- | --- |
-| Decision and rationale | This README |
+| Approved choices | [Skill decision list](../.agents/skills/nik-patel-design/references/decisions.md). The guide reads this file directly. |
+| Rationale, examples and proposals | This README |
+| Copy one entry | [Renderer](src/design/entry.mjs), [behavior](public/entry.js) and [styles](public/entry.css) |
 | Guide wording and working examples | [Guide text](content/design.md) and [renderer](src/design/guide.mjs) |
 | Values for CSS and automation | [JSON tokens](tokens.json) and [CSS generator](src/design/tokens.mjs) |
 | Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
@@ -47,6 +50,12 @@ Keep the greeting short. Let a reader meet Nik through a choice he made, somethi
 **Restraint.** Keep what helps a reader act. A visitor may want to read or copy the email address, so it stays visible. The three familiar social marks can stand alone. Keep navigation in words so a visitor can distinguish Blog, Lens and Pursuits.
 
 Review one tradeoff at a time. Record what changed, why it helps and where the rule applies. Keep trial defaults separate from approved decisions. Check the working example with a keyboard, touch input, reduced motion and a narrow screen before applying a change.
+
+### Keeping decisions current
+
+Once Nik chooses a direction, update the relevant bullet in [approved decisions](../.agents/skills/nik-patel-design/references/decisions.md) and any related skill instructions in the same change as the example and tests. Keep the file’s heading and use short Markdown bullets. Capture where the rule applies and why. Replace outdated advice. The guide builds its Standards section and Markdown from this file. The checks verify both outputs.
+
+Keep unapproved options in the guide. An approved growth policy decides when to propose an icon. The design of a specific new mark still gets a visual review.
 
 ## Identity
 
@@ -138,6 +147,10 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 **Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
 
+**Search.** The gallery and command line share [one lookup](src/design/catalog.mjs). Search by name, alternate wording or the start of a word. Exact meanings take priority. Try “camera lens” and “perspective”. Clear the field with Escape or its clear button. Without scripts or a working index, every SVG remains a direct link.
+
+The proposed Search control first appears here. The Lens drawing already means a point of view. Use a simple magnifying glass for a search task. Compare the control with Email and Copy at 16, 20 and 40 px.
+
 ### Growing the library
 
 Review a gap when a new pursuit, essay, diagram or control needs a symbol. Start with the reader's task. A new post does not need a new icon.
@@ -188,6 +201,15 @@ Keep **Contact** last on the homepage and beside Copy Markdown on reading pages.
 | Press Escape, use Close or click outside | Return focus to the control that opened the panel. |
 
 The [site profile](../content/profile.md) supplies each destination once. The panel, examples and standalone page read those same links. Links and the visible address work without JavaScript. An unfamiliar service keeps a text label until a mark is available.
+
+## Copy one entry
+
+**In review.** [Try the two placements](http://127.0.0.1:4174/design/reading/) with the same short pieces of writing. A uses one copy icon beside each heading and opens two actions. B puts Copy link and Copy Markdown beneath the text. A leaves the reading column quieter. B saves one tap. Keep the comparison in the guide until the placement is chosen.
+
+- Each link resolves to the original heading, including when the comparison lives on another page. Preserve its slug across edits.
+- Each Markdown copy contains the title and body from one source. The footer still offers the complete page. Use [the existing examples](content/reading/) for the public guide.
+- With keyboard input, open the menu with Enter or Space, Tab to an action and use Escape to close it. Keep targets at least 44 px. Announce success only after copying succeeds. If copying fails, select the text for manual copying. Without JavaScript, direct links to the heading and its Markdown still work.
+- To reuse the pattern, render [entry](src/design/entry.mjs) within a collection marked `data-entry-layout="menu"` or `data-entry-layout="inline"`. Supply the canonical collection path and directory for each entry’s Markdown. Include `entry.css` and `entry.js`. The comparison switch belongs only in the guide.
 
 ## Reading
 

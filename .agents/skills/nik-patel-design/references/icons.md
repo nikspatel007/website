@@ -12,7 +12,7 @@ node design-system/src/find-icon.mjs "photography"
 node design-system/src/find-icon.mjs --list
 ```
 
-Search for the concept, a synonym and a possible visual metaphor. Check the returned family and the actual drawing in `design-system/drawings.svg`. An empty result means only that the words didn't match. Review nearby silhouettes before drawing.
+Search for the concept, a synonym and a possible visual metaphor. Try the same terms in the guide’s Icons section. Verify an empty search, a miss and clearing the field. Check the returned family and the actual drawing in `design-system/drawings.svg`. An empty result means only that the words didn't match. Review nearby silhouettes before drawing.
 
 | Situation | Preferred action |
 | --- | --- |
@@ -23,7 +23,7 @@ Search for the concept, a synonym and a possible visual metaphor. Check the retu
 | An idea returns in a second distinct piece | Compare both uses. Promote a shared, recognizable idea if the same drawing clarifies both. Two mentions alone do not justify a new icon. |
 | New logo | Keep a text link until approved artwork and attribution are available. Keep service marks separate from original drawings. |
 
-Treat the second use as a review prompt. Follow a direct design request even when there is only one placement. Record open gaps in the change summary with the closest existing key and the concrete use. When preparing the next related change, check that history. Keep private drafts out of public examples.
+Treat the second use as a review prompt. Grow with the work and avoid quotas. Follow a direct design request even when there is only one placement. Record open gaps in the change summary with the closest existing key and the concrete use. When preparing the next related change, check that history. Keep private drafts out of public examples.
 
 ## Compose the mark
 
