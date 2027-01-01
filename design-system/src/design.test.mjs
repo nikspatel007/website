@@ -46,7 +46,7 @@ test('Openings skip media, code blocks and links while keeping readable text',()
   assert.equal(htmlText('A &amp; B < C & D'),'A &amp; B &lt; C &amp; D')
   assert.equal(markdownText('[literal](link)'), '\\[literal\\](link)')
 })
-test('Red details stay scoped to mobile navigation and feedback stays legible on white',()=>{
+test('Kite red stays legible on white, with a brighter detail for the dark viewer',()=>{
   const styles=read('design/tokens.css')+read('style.css')
   const token=name=>styles.match(new RegExp('--'+name+':#([a-f0-9]+)'))[1]
   function luminance(hex){
@@ -57,6 +57,8 @@ test('Red details stay scoped to mobile navigation and feedback stays legible on
   }
   const contrast=(luminance(token('paper'))+.05)/(luminance(token('interaction'))+.05)
   assert.ok(contrast>=4.5)
+  assert.ok((luminance(token('red-on-dark'))+.05)/(luminance('0b0b0c')+.05)>=4.5)
+  assert.ok(read('photography.css').includes('.photo-viewer .icon [data-detail]{color:var(--red-on-dark)}'))
   for(const sheet of [styles,read('guide.css'),read('study.css'),read('entry.css'),read('navigation.css')]){
     for(const [,selectors,rule] of sheet.matchAll(/([^{}]+)\{([^{}]+)\}/g)){
       if(!rule.includes('var(--interaction)'))continue
@@ -667,21 +669,37 @@ test('Navigation uses four named links in the same order with optional visible l
   assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
   assert.ok(style.includes('a:focus-visible span{opacity:1}'))
 })
-test('All icons can inherit a color. Only the navigation drawings have a second color channel',()=>{
-  const drawings=[]
+test('Every drawing, control and service link has a red detail in the page, the sheet and the file',()=>{
+  const plate=readFileSync('drawings.svg','utf8')
   for(const {name,href} of catalog){
     const svg=read(href.slice(1))
-    assert.match(svg,/currentColor/)
-    assert.doesNotMatch(svg,/(?:stroke|fill|color)="#/i)
-    if(svg.includes('data-detail'))drawings.push(name)
+    assert.ok(svg.includes('color="'+tokens.colors.ink+'"'),name)
+    for(const version of [svg,icon(name)]){
+      assert.doesNotMatch(version,/(?:stroke|fill)="#/i)
+      assert.equal(version.split('data-detail=').length,2,name)
+      const detail=version.match(/<g data-detail="accent" color="(#[a-f0-9]+)"[^>]*>(.*?)<\/g>/)
+      assert.equal(detail?.[1],tokens.colors.interaction,name)
+      assert.match(detail[2],/<(?:path|circle|rect) /,name)
+      assert.match(version.replace(detail[0],''),/<(?:path|circle|rect) /,name)
+    }
+    assert.ok(plate.includes(svg.slice(svg.indexOf('>')+1,svg.indexOf('</svg>'))),name)
   }
-  assert.deepEqual(drawings,['blog','lens','pursuits','contact'])
+  assert.equal(plate.split('data-detail=').length-1,catalog.length)
+  assert.ok(read('design/index.html').includes('value="detail" selected'))
+  assert.ok(read('style.css').includes('forced-colors:active'))
   assert.notEqual(icon('contact'),icon('mail'))
   assert.doesNotMatch(icon('share'),/<circle/)
   assert.match(icon('share'),/M12 15.25V2/)
   const guide=read('design/index.html')
   for(const value of [tokens.colors.ink,tokens.colors.lake,tokens.colors.interaction,'custom','detail','inherit']){
     assert.ok(guide.includes('value="'+value+'"'))
+  }
+})
+
+test('The outbound arrow stays separate from each original service logo',()=>{
+  for(const [name,file] of [['linkedin','linkedin'],['x','twitter-x'],['github','github']]){
+    const logo=readFileSync('src/design/brands/'+file+'.svg','utf8').match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1].trim()
+    assert.ok(icon(name).includes(logo+'</g><g data-detail='))
   }
 })
 

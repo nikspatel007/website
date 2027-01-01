@@ -26,7 +26,9 @@ Contact opens and closes instantly. Keep the address one tap away.
 
 The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail. The dot from the eye seals the letter.
 
-Try “camera”, “dance” or “perspective”. Open a drawing to choose a color. Copy or save the SVG with that color, or choose “Follow text” so it inherits the surrounding ink.
+Give every icon one red detail. Follow the red line around a Garba turn, the arrow leaving the Share box or the fold of an envelope. The separate red arrow beside a social logo leads to another site.
+
+Try “camera”, “dance” or “perspective”. Open an icon to copy or save it with Red detail. Choose Follow text for a single color that inherits the surrounding ink.
 
 <!-- specimen icons -->
 

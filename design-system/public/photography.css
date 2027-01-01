@@ -5,7 +5,7 @@
 .photo-title .icon.drawing{flex:none;width:max(28px,var(--topic-mark));height:max(28px,var(--topic-mark));margin-bottom:.14em}
 .photo-note summary{display:flex;align-items:center;gap:.55rem;width:fit-content;min-height:var(--target);padding-inline:.125rem;margin-left:auto;list-style:none;cursor:pointer;color:var(--muted);font:480 .9rem/1.25 var(--sans)}
 .photo-note summary::-webkit-details-marker{display:none}
-.photo-note summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1rem) rotate(45deg)}
+.photo-note summary::after{content:"";width:.4rem;height:.4rem;border:solid var(--interaction);border-width:0 1.5px 1.5px 0;transform:translateY(-.1rem) rotate(45deg)}
 .photo-note[open] summary::after{transform:translateY(.1rem) rotate(225deg)}
 .photo-note summary:is(:hover,:focus-visible){color:var(--interaction)}
 .photo-gallery .photo-note>p{clear:both;max-width:52ch;margin:0;padding:.35rem 0 .8rem;font:400 1rem/1.55 var(--sans);color:var(--text)}
@@ -21,6 +21,7 @@ html:has(.photo-viewer[open]){overflow:hidden}
 .photo-viewer::backdrop{background:#0b0b0c}
 .photo-viewer button{display:flex;align-items:center;justify-content:center;gap:.45rem;min-width:var(--target);min-height:var(--target)}
 .photo-viewer button:focus-visible{outline-color:white;outline-offset:0}
+.photo-viewer .icon [data-detail]{color:var(--red-on-dark)}
 .photo-close,.photo-next{justify-self:end}
 .photo-previous{justify-self:start}
 .photo-stage{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}

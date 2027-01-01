@@ -8,7 +8,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
-| [Icons](#icons) | Original editorial drawings, controls and service logos | Approved navigation and entry placement. Review new drawings individually |
+| [Icons](#icons) | One red detail on every editorial drawing, control and service link | Approved color treatment. Review new drawings individually |
 | [Photography](#photography) | Single frames, pairs, collections and optional field notes | Proposal in the guide |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
@@ -93,7 +93,7 @@ Set “Nik Patel” in upright Newsreader as selectable text. Keep both words in
 
 ### Color · approved
 
-The resting homepage uses red for the kite and for four small details in the phone navigation. Artwork inside posts retains its original colors. Keep text, links, selected tabs and underlines neutral. Give links, icons and tabs a red accent on pointer hover or press. For keyboard navigation, use a visible red outline. Keep ordinary links underlined so readers can recognize them before interacting.
+The resting homepage uses red for the kite and one detail in every icon. Artwork inside posts retains its original colors. Keep text, links, selected tabs and underlines neutral. Give links, icons and tabs a red accent on pointer hover or press. For keyboard navigation, use a visible red outline. Keep ordinary links underlined so readers can recognize them before interacting.
 
 Edit [tokens.json](tokens.json) to change the shared values. The darker red keeps small text legible on white while the illustrated kite retains its watercolor tones.
 
@@ -102,7 +102,8 @@ Edit [tokens.json](tokens.json) to change the shared values. The darker red keep
 | `--paper` | `#FFFFFF` | Page background |
 | `--ink` | `#212224` | Name, navigation, selected tab and its underline |
 | `--muted` | `#616365` | Secondary labels, inactive tabs and footer links |
-| `--interaction` | `#B93223` | Hover, press, keyboard focus and mobile navigation details |
+| `--interaction` | `#B93223` | Hover, press, keyboard focus and icon details |
+| `--red-on-dark` | `#FF796B` | Icon details in the dark photo viewer |
 
 On touchscreens use the press state. Limit hover color to devices with a fine pointer that supports hover. When focus leaves or the press ends, restore the resting colors. Preserve a selected tab’s underline until the selection changes.
 
@@ -188,7 +189,7 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 
 **Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. The dot from the handwritten i becomes a focal point. Use it where it says something, such as the pupil in Lens or the dancer’s head in Garba.
 
-![Original section, subject, writing and personal drawings](drawings.svg)
+![Editorial drawings, controls and service links with red details](drawings.svg)
 
 **Placement.** Use the four drawings for mobile navigation. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
 
@@ -196,13 +197,13 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 | --- | --- | --- |
 | Editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 28 and 48 px in the gallery, then at the size of the actual title |
 | Controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 18 px reading actions, 16 px breeze |
-| Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
+| Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. Add the red outward arrow beside the logo. | 28 px including the arrow |
 
 **Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
 
-**Color.** The gallery can copy or save the selected SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
+**Color · approved.** Every inline icon and standalone file starts with one red detail. Keep the rest in the surrounding ink on the page and use Ink in standalone files. The gallery can also copy or save a single-color SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
 
-For the four section drawings, “Red detail” applies a second color only to the pen stroke, pupil, trail or seal. The gallery reads the same `data-detail` group used by the navigation. The phone layout uses these details by default. Keep the desktop links in ink. The color controls belong to the guide.
+Use `detail()` to pick out the part that carries the meaning. On a photograph it can be the light inside a tent. On Share it is the outgoing arrow. On Copy it is the second sheet. The shape must still read in one color. The gallery and downloads share the same SVG paths. Keep the color controls in the guide.
 
 **Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
 

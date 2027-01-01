@@ -1,6 +1,7 @@
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {marked} from 'marked'
 import {icon} from './icons.mjs'
+import {tokens} from './tokens.mjs'
 import {filmNotes} from './film-guide.mjs'
 import {placementExample} from './film-preview.mjs'
 import {frameAt,shots,duration,clock} from '../../public/motion-study.js'
@@ -48,7 +49,7 @@ function film(){
       <path ${layer('eye')} d="${outline}" pathLength="1" stroke-dasharray="1" stroke-linecap="round"/>
       <circle ${layer('ring')} cx="24" cy="23.25" r="10" pathLength="1" stroke-dasharray="1"/>
     </g>
-    <circle ${layer('dot')} cx="180" cy="181.92" fill="currentColor"/>
+    <circle ${layer('dot')} cx="180" cy="181.92" fill="${tokens.colors.interaction}"/>
     <image ${layer('plate')} href="/studies/lens.svg" y="74" width="360" height="236"/>
     <g clip-path="url(#sketch)">
       <rect width="360" height="400" fill="#fcfbf8"/>
