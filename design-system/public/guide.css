@@ -12,6 +12,22 @@
 .guide .reading h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 .3rem}
 .guide .reading h3:first-child{margin-top:0}
 .guide .photo-gallery{margin-block:1.4rem 1.8rem}
+.architecture{max-width:28rem;margin:1.6rem auto 2rem;container-type:inline-size;scroll-margin-top:2rem}
+.architecture figcaption{font:455 1.75rem/1.15 var(--serif);letter-spacing:-.035em}
+.architecture>svg{display:block;width:100%;height:auto;margin:1.2rem 0 .85rem}
+.architecture dl{display:grid;gap:1.2rem;border-top:1px solid var(--rule);margin:0;padding-block:1.45rem}
+.architecture dl>div,.architecture dt,.architecture dd{display:flex;align-items:center;gap:clamp(.6rem,3cqi,1rem)}
+.architecture dt{font-size:.9375rem;color:var(--muted);white-space:nowrap}
+.architecture dt svg{display:block;flex:none;width:clamp(4rem,20cqi,5rem);height:auto}
+.architecture dd{margin:0;font:445 clamp(1.15rem,5cqi,1.4rem)/1.2 var(--serif);letter-spacing:-.025em;text-wrap:pretty}
+.architecture dd svg{flex:none;width:7cqi}
+.guide .architecture p{margin:0;font:455 1.4rem/1.3 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.architecture p span{display:inline-block;position:relative}
+.architecture p svg{position:absolute;left:0;bottom:-.26em;width:108%}
+.architecture>a{display:inline-flex;align-items:center;min-height:var(--target);margin-top:.65rem;font-size:.94rem}
+@container (max-width:24rem){
+  .architecture dt{flex-direction:column-reverse;gap:.35rem;font-size:.85rem}
+}
 .guide section p,.guide section li{color:var(--text);max-width:57ch}
 .guide section li:last-child{margin-bottom:0}
 .guide section p:has(>a[href^="/design/"]){margin-top:1rem}

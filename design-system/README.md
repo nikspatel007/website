@@ -12,6 +12,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Diagrams and illustrations](#diagrams-and-illustrations) | Trace a process with a diagram. Show a consequence with an illustration. | Approved · C |
+| [Technical architecture](#technical-architecture) | Show the system map, then follow a real example through it. | Approved |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
@@ -288,6 +289,14 @@ Write two standard Markdown images in a single paragraph. Give each local image 
 Use the [source drawings](src/design/decision.mjs) and [frame clock](public/decision.js) together. One tap starts a single pass. Changing examples pauses the first. Escape or leaving the page pauses playback. With reduced motion or scripts off, the finished drawings and the two exact quotes remain. Include a Raw view only with a real source draft that explains a choice.
 
 For a silent phone proof, build the guide, install the film dependencies and run `npm run render:decisions --prefix design-system/films` from the repository root. The export uses the same paths and clock. The first 156 frames follow both routes, then 132 frames hold on the decision to leave the line blank. Check the cut at frame 156 and the nib at its lowest point. The guide and film demonstrate the pattern. Publish an example on the site only when it serves a particular story.
+
+### Technical architecture
+
+**Map first, then example.** Give the reader a way to place the details. Show the parts of the system, what they exchange and any boundary that matters. Follow the map immediately with a real input and its result. Keep the names and reading order consistent, including on phones and in Markdown.
+
+In [Lumen’s blind review](src/design/architecture.mjs), the map shows what reached the second AI. It received the sketch. The intended subject stayed hidden. The example pairs the first and sixth sketches with the descriptions printed in [The blue loop](../content/posts/2026-12-06-the-blue-loop.md). Once the reader understands what the reviewer knew, the missing blue loop means something.
+
+Keep the example in the reading flow. Test with scripts off and make sure someone reading the text alone can still follow the handoff and the outcome.
 
 ### Numbers and data
 

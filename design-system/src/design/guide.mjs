@@ -5,6 +5,7 @@ import {catalog,icon} from './icons.mjs'
 import {gallery,lensStudy} from './gallery.mjs'
 import {photoGallery} from './photography.mjs'
 import {counts} from './counts.mjs'
+import {architectureStudy,lumenMap} from './architecture.mjs'
 import {renderWriting} from './study.mjs'
 import {renderSkyline} from '../identity.mjs'
 import {breezeMs} from '../../public/kite-motion.js'
@@ -27,6 +28,7 @@ export function writeAssets(){
   writeFileSync('dist/design/icons/index.json',JSON.stringify(catalog,null,2)+'\n')
   for (const {name,href} of catalog)writeFileSync('dist'+href,icon(name,{file:true})+'\n')
   mkdirSync('dist/studies',{recursive:true})
+  writeFileSync('dist'+lumenMap.href,lumenMap.svg+'\n')
   for (const {href,svg} of counts)writeFileSync('dist'+href,svg+'\n')
   writeFileSync('dist/studies/lens.svg',lensStudy())
   // The public example shows the construction of an existing illustration.
@@ -59,7 +61,9 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     note:'From the city, the kite looks like a red diamond. Up close, you can see the bow that holds the paper taut.',
     technique:'Both views come from one illustration. The second frames a 375 × 250 area around the curved spar.'
   }],{level:3})
+  const architecture=architectureStudy()
   const specimens={
+    architecture:[architecture.html,architecture.md],
     ...Object.fromEntries(counts.map(({key,href,alt})=>[key,[
       '<img src="'+href+'" alt="'+alt+'" width="464" height="133">',
       '!['+alt+']('+href+')'

@@ -57,6 +57,12 @@ Show the finished diagram first. Offer Raw when the draft reveals a decision. Ke
 
 Use both when they answer different questions. Both start still. Play once on request. The words come from [Work](https://nik-patel.com/work/).
 
+### Technical architecture
+
+Show the system map first. Then follow a real input through to its result.
+
+<!-- specimen architecture -->
+
 ### Numbers and data
 
 In [What counts](https://nik-patel.com/lens/#2026-12-23-what-counts), imagine keeping two of ten outputs. The numbers stay put. Only the reason for looking changes.

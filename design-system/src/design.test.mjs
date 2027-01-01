@@ -307,6 +307,39 @@ test('Guide and standalone contact links and anchors resolve locally',()=>{
   }
 })
 
+test('The technical map precedes the worked example in both HTML and Markdown',()=>{
+  const html=read('design/index.html'),md=read('design/index.md')
+  const svg=read('studies/lumen-map.svg').trim()
+  const alt=svg.match(/aria-label="([^"]+)"/)[1]
+  assert.match(alt,/Lumen sends each sketch to a second AI.*intended subject stays hidden/i)
+  assert.ok(svg.includes('Intent withheld'))
+  assert.ok(md.includes('**Technical architecture.**'))
+  for(const [page,map] of [[html,svg],[md,'!['+alt+'](/studies/lumen-map.svg)']]){
+    const example=page.split('Lumen’s blind review')[1].split('Numbers and data')[0]
+    let previous=-1
+    for(const part of [map,'Sketch 1','A red pixel heart','Sketch 6',
+      'A red strawberry with green leaves, slightly shifting.','It never mentioned the',
+      'https://nik-patel.com/writing/2026-12-06-the-blue-loop/']){
+      const index=example.indexOf(part,previous+1)
+      assert.ok(index>previous,'Missing or out of order: '+part.slice(0,48))
+      previous=index
+    }
+  }
+})
+
+test('Both Lumen sketches use the original grids from The blue loop',()=>{
+  const post=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(post.includes('I let a second AI describe each sketch without telling it what Lumen meant to draw.'))
+  assert.ok(post.includes('It never mentioned the blue loop.'))
+  const plate=readFileSync('dist/lumen-strawberry.png')
+  assert.deepEqual(plate,readFileSync('../public/lumen-strawberry.png'))
+  assert.deepEqual([plate.readUInt32BE(16),plate.readUInt32BE(20)],[1200,674])
+  const figure=read('design/index.html').split('id="technical-architecture"')[1].split('</figure>')[0]
+  assert.deepEqual([...figure.matchAll(/viewBox="(\d+) 25 480 480"/g)].map(m=>m[1]),['35','655'])
+  assert.equal(figure.match(/<image href="\/lumen-strawberry.png"/g).length,2)
+  assert.match(read('design/index.md'),/!\[Sketch 1 .*Sketch 6 .*blue loop.*\]\(\/lumen-strawberry\.png\)/)
+})
+
 test('What counts changes only the mark and preserves the ten outputs in both formats',()=>{
   const source=readFileSync('../content/lens/2026-12-23-what-counts.md','utf8')
   assert.match(source,/ten things and I throw eight away, I got two results/)
