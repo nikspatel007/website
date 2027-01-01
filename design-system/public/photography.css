@@ -1,3 +1,5 @@
+.reading.photography{max-width:80rem;padding-block:clamp(1rem,4vh,3rem)}
+.reading.photography article{margin-block:clamp(1.5rem,4vh,3rem) 3.4rem}
 .photo-gallery{container-type:inline-size;--photo-gap:clamp(.625rem,1.25vw,1rem)}
 .photo-study{display:flow-root}
 .photo-study+.photo-study{margin-top:clamp(2.5rem,6vw,5rem)}

@@ -357,7 +357,8 @@ test('The icon catalog exposes every drawing, control and social logo once',()=>
 test('The photo guide demonstrates story before technique using public artwork',()=>{
   const html=read('design/index.html').split('id="photography">Photography</h2>')[1].split('</section>')[0]
   const md=read('design/index.md').split('## Photography\n')[1].split('## Standards')[0]
-  assert.match(html,/Proposed pattern/)
+  assert.match(html,/Pairing frames/)
+  assert.ok(html.includes('href="https://nik-patel.com/photography/"'))
   assert.ok(html.includes(icon('distance')))
   assert.match(html,/<details class="photo-note"><summary[^>]*>Field note<\/summary>/)
   assert.match(html,/<p>From the city[^<]*<\/p><details class="photo-technique"><summary aria-label="Technique for Distance">Technique<\/summary>/)

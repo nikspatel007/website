@@ -85,9 +85,9 @@ Show what Nik keeps working on and link to longer stories. Give each pursuit a s
 
 **Field notes · approved.** Tell the story first. Choose one detail a reader can see or something the photographer remembers. Offer Technique underneath when a verified choice helps explain the picture.
 
-**Proposed pattern.** Start with one frame. Add a second when you can name what it changes. A wide photograph of a Garba circle shows the formation. A closer view of the feet can show how a dancer enters it.
+**Pairing frames.** Start with one frame. Add a second when you can name what it changes. A wide photograph of a Garba circle shows the formation. A closer view of the feet can show how a dancer enters it.
 
-Try the pattern with two views of the kite illustration. Open Field note to see what changes, then Technique to see how.
+See the [photographs](https://nik-patel.com/photography/) or try the pattern here with two views of the kite illustration. Open Field note to see what changes, then Technique to see how.
 
 <!-- specimen photography -->
 

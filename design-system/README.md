@@ -9,7 +9,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
 | [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
-| [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Frame layouts under review |
+| [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
@@ -234,7 +234,7 @@ For a new editorial mark, add one named entry to [drawings.mjs](src/design/drawi
 
 ## Photography
 
-[Try the proposal](http://127.0.0.1:4174/design/#photography) with two views of the public kite illustration. Start with the strongest frame. Before adding another, finish the sentence “The second picture lets me see …” Keep just one if the answer repeats the first.
+[Photography](https://nik-patel.com/photography/) opens from Pursuits. [Try the pattern](http://127.0.0.1:4174/design/#photography) with two views of the public kite illustration. Start with the strongest frame. Before adding another, finish the sentence “The second picture lets me see …” Keep just one if the answer repeats the first.
 
 | Use | Example | Choose it when |
 | --- | --- | --- |
