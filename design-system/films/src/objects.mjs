@@ -78,17 +78,29 @@ export function reel(scene, m, t) {
     for (let j = 0; j <= 80; j++) {
       const f = j / 80,
         phi = i * 1.68 + f * 7.7,
-        s = 0.682 + (i % 4) * 0.0031
+        // Bury both ends of every accent thread under the wound silk.
+        taper = T.MathUtils.smootherstep(Math.min(f, 1 - f), 0, 0.1),
+        s = T.MathUtils.lerp(0.667, 0.682 + (i % 4) * 0.0031, taper)
       const h = 0.938 * Math.sin(61 * i) + (i % 2 === 0 ? -0.19 : 0.19) * Math.sin(f * 3.2)
       path.push(vec(s * Math.sin(phi), T.MathUtils.clamp(h, -1.034, 1.034), s * Math.cos(phi)))
     }
     cord(drum, path, 0.0041, m.red, 84)
   }
   const height = 0.09 + 0.1 * Math.sin(t * 2.6)
-  const angle = -0.67,
-    from = vec(0.685 * Math.sin(angle), height, 0.685 * Math.cos(angle))
+  const radius = 0.695
+  const angle = -0.67
+  const from = vec(radius * Math.sin(angle), height, radius * Math.cos(angle))
   const axis = vec(-Math.cos(angle), 0.058, Math.sin(angle))
+  // The last winding and the length in the air are a single continuous tube.
+  // Begin beneath the silk on the far side. Follow the helix up to the
+  // departure point, matching its tangent and pitch when the thread lifts.
   const points = []
+  for (let j = -52; j < 0; j++) {
+    const distance = j * 0.06
+    const r = T.MathUtils.lerp(0.661, radius, T.MathUtils.smootherstep(distance, -3.12, -2.2))
+    const phi = angle - distance / radius
+    points.push(vec(r * Math.sin(phi), height + 0.058 * distance, r * Math.cos(phi)))
+  }
   for (let i = 0; i < 25; i++) {
     const travel = i / 5
     const jitter =
@@ -100,7 +112,9 @@ export function reel(scene, m, t) {
         .add(vec(0, jitter + 0.06 * travel * travel, 0)),
     )
   }
-  cord(holder, points, 0.007, m.red, 36)
+  const loose = cord(holder, points, 0.007, m.red, 156)
+  loose.name = 'reel-thread'
+  loose.userData.departure = 52
   holder.rotation.set(0.365 + (0.17 * t) / 4, 0.019, -0.97 + 0.15 * Math.cos(0.67 * t), 'ZXY')
   return holder
 }

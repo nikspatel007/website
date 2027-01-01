@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import { cards, checks, frames, rate, cut } from '../src/cut.mjs'
-import { patang, flyingLine } from '../src/objects.mjs'
+import { patang, flyingLine, reel } from '../src/objects.mjs'
 import { placeInFlight } from '../src/stage.mjs'
 import { random } from '../src/textures.mjs'
 
@@ -79,4 +79,33 @@ test('The surface seed and flight path repeat on independent render workers', ()
   const pose = sample(294)
   assert.notDeepEqual(sample(400), pose)
   assert.deepEqual(sample(294), pose)
+})
+
+test('The thread follows the reel before leaving tangentially, with no exposed cut ends', () => {
+  const radial = (p) => Math.hypot(p.x, p.z)
+  const mat = new T.MeshBasicMaterial()
+  const materials = { red: mat, silk: mat, copper: mat, wood: mat }
+  for (const frame of [0, 31, 57, 66, 83, cut.joint - 1]) {
+    const group = reel(new T.Group(), materials, frame / rate)
+    const line = group.getObjectByName('reel-thread')
+    const { path, radius } = line.geometry.parameters
+    const d = line.userData.departure
+    const at = path.points[d]
+    assert.ok(radial(path.points[0]) + radius < 0.68)
+    assert.ok(radial(at) > 0.68)
+    const into = at
+      .clone()
+      .sub(path.points[d - 1])
+      .normalize()
+    const out = path.points[d + 1].clone().sub(at).normalize()
+    assert.ok(into.dot(out) > 0.998)
+    assert.ok(Math.abs(out.x * at.x + out.z * at.z) < 1e-6)
+    for (const obj of group.children[0].children) {
+      if (obj.geometry?.type !== 'TubeGeometry') continue
+      const p = obj.geometry.parameters
+      for (const v of [p.path.points[0], p.path.points.at(-1)]) assert.ok(radial(v) + p.radius < 0.68)
+    }
+    group.traverse((obj) => obj.geometry?.dispose())
+  }
+  mat.dispose()
 })
