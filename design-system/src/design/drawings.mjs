@@ -57,7 +57,20 @@ export const drawings = {
       fine('M22 19l6-3M25 23l6-3M29 26l6-3')+detail(dot(15,22,2.25)+line('M3 35h9M6 40h11')), ['run','runner','shoe','jogging','5k','10k']],
     photography: ['Photography',
       line('M11 14H6q-2 0-2 3v19q0 2 3 2h34q3 0 3-3V17q0-3-3-3h-8l-4-6H19l-4 6ZM7 10h4')+
-      circle(24,25,8.75)+fine('M19 25q0-5 5-5')+detail(dot(37.5,19,2.45)), ['photo','photos','camera','camera lens','photograph','photographer','pictures','taking pictures']]
+      circle(24,25,8.75)+fine('M19 25q0-5 5-5')+detail(dot(37.5,19,2.45)), ['photo','photos','camera','camera lens','photograph','photographer','pictures','taking pictures']],
+    flying: ['Flying',
+      '<g transform="rotate(-16 24 24)">'+
+      line('M2 16Q24 14.5 46 16Q45 19 42 19L31 19.5M17 19.5 6 19Q3 19 2 16Z')+
+      line('M18 16 16 25Q16 32 24 32Q32 32 32 25L30 16M17 23Q24 20 31 23')+
+      fine('M9 19 17 29M39 19 31 29M21.5 15 23 9H25L26.5 15M20 31 16 36M28 31 32 36')+
+      line('M16 35v3M32 35v3')+
+      detail(ink('M24 27Q16 29 14 28Q15 26 24 27Q32 25 34 26Q33 28 24 27Z')+dot(24,27,3))+'</g>',
+      ['private pilot','pilot','aviation','flight','plane','airplane','aircraft','propeller']],
+    djing: ['DJing',
+      line('M35 33.8A17.5 17.5 0 1 1 37.9 22')+
+      fine('M8 23A13 13 0 0 1 18 11M21 37A13 13 0 0 0 26 35.5')+
+      circle(42,10,2.25)+line('M42 13V20Q42 23 39 24.5L33 28M33 26 27 29 29 32 35 29Z')+
+      detail(dot(20.5,24,4.15)), ['dj','disc jockey','vinyl','record','turntable','mixing','music','decks']]
   },
   Framing: {
     moonlight: ['Moonlight',

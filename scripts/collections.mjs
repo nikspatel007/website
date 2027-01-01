@@ -3,7 +3,7 @@ import {catalog} from '../design-system/src/design/icons.mjs'
 
 // A dated filename sorts newest first. Undated essays retain their stable URLs.
 // Keep the original pursuits together, then sort additional files by name.
-const pursuits=['work','tinkering','lumen','garba','running','photography']
+const pursuits=['work','tinkering','lumen','garba','running','photography','flying','djing']
 const dated=/^\d{4}-\d{2}-\d{2}-/
 function order(folder,slug){
   if(folder!=='pursuits')return dated.test(slug)?0:1

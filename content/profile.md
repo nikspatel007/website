@@ -17,7 +17,7 @@ I'm focused on making AI agents reliable enough to own real responsibilities: du
 
 ## Outside work
 
-Running, strength training, Garba, and photography.
+I’m a private pilot. I also run, train for strength, teach Garba, take photographs and DJ.
 
 ## Background
 

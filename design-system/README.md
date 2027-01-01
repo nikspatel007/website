@@ -11,6 +11,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
 | [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
+| [Diagrams and illustrations](#diagrams-and-illustrations) | Trace a process with a diagram. Show a consequence with an illustration. | Approved · C |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
@@ -187,7 +188,7 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 
 ## Icons
 
-**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. Give the dot from the handwritten i a job in every icon. It becomes the pupil in Lens, the dancer’s head in Garba or the knot in Kite.
+**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. Give the dot from the handwritten i a job in every icon. It becomes the pupil in Lens, the propeller hub in Flying or the center label of the record in DJing.
 
 ![Editorial drawings, controls and service links with red details](drawings.svg)
 
@@ -266,6 +267,21 @@ Write two standard Markdown images in a single paragraph. Give each local image 
 - Above the image, Polished and Raw are keyboard-accessible buttons. Wide screens with a fine pointer also get Compare. Drag the divider or use the arrow keys, Home and End. No view changes automatically.
 - With reduced motion, switch immediately. Without JavaScript, use the Raw disclosure below the diagram. Copied Markdown keeps both files and their descriptions.
 - The guide processes pairs with [renderWriting](src/design/study.mjs). The public site still has its own publishing pipeline. Use this renderer, [styles](public/study.css) and [interaction](public/study.js) together wherever the pattern is adopted.
+
+## Diagrams and illustrations
+
+**Approved · C.** Choose the drawing by the question a reader needs answered. A diagram explains how parts relate or which way the work goes. An illustration makes a reason or a conviction tangible. Use both when the second picture tells the reader something the first leaves open.
+
+[See the drawings](http://127.0.0.1:4174/design/decisions/) alongside the [source](../content/work.md). Each example starts with a complete picture. Play adds one observation. Pause, replay and keyboard controls stay outside the artwork. Both captions and text alternatives survive in Markdown.
+
+| Reader’s question | Treatment | What to check |
+| --- | --- | --- |
+| Which path does the work take? | **Diagram.** Start from the existing Agents drawing. Follow the branch to two tasks, then the route to a conversation. | Labels carry the distinction at phone size. The two independent tasks finish together. |
+| Where does the agent stop? | **Illustration.** Enlarge the pen from Blog into a separate drawing. Stop the red ink above an unsigned line. | The gap survives the nearest approach. The illustration never signs a name. |
+
+Use the [source drawings](src/design/decision.mjs) and [frame clock](public/decision.js) together. One tap starts a single pass. Changing examples pauses the first. Escape or leaving the page pauses playback. With reduced motion or scripts off, the finished drawings and the two exact quotes remain. Include a Raw view only with a real source draft that explains a choice.
+
+For a silent phone proof, build the guide, install the film dependencies and run `npm run render:decisions --prefix design-system/films` from the repository root. The export uses the same paths and clock. The first 156 frames follow both routes, then 132 frames hold on the decision to leave the line blank. Check the cut at frame 156 and the nib at its lowest point. The guide and film demonstrate the pattern. Publish an example on the site only when it serves a particular story.
 
 ## Contact
 

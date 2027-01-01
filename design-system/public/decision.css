@@ -1,0 +1,16 @@
+.decisions{width:min(76rem,100% - 2.75rem);margin:0 auto;padding-block:clamp(2.5rem,8vh,6.5rem) 2rem}
+.decisions h1{font-size:clamp(2.45rem,5vw,4.2rem);max-width:16em;text-wrap:balance}
+.examples{display:grid;gap:clamp(3rem,7vw,6rem);margin-block:clamp(2rem,5vw,4.5rem)}
+@media(min-width:61rem){.examples{grid-template-columns:1fr 1fr}}
+@media(max-width:60.999rem){.decisions{max-width:37rem}}
+.example header,.decisions footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;font:490 .96875rem/1.4 var(--sans);color:var(--muted)}
+.example header{border-top:1px solid var(--rule);padding-top:.5rem}
+.example h2{font:inherit;letter-spacing:0;line-height:var(--target)}
+.example figure{margin:0}
+.example figure>svg{display:block;width:100%;height:auto;margin:1rem auto 1.5rem}
+.example blockquote{font:430 clamp(1.55rem,2.32vw,2.1rem)/1.24 var(--serif);letter-spacing:-.028em;margin:0;text-wrap:pretty}
+.example button{margin:0;padding:0;min-height:var(--target);min-width:var(--target);font:inherit;color:var(--ink);border:none;background:none;cursor:pointer}
+.example button:not([hidden]){display:flex;align-items:center;justify-content:end;gap:.35rem}
+.example button:is(:focus-visible,:hover){color:var(--interaction)}
+.example button:not([data-playing]) .icon-pause,.example button[data-playing] .icon-play{display:none}
+.decisions footer a{display:inline-flex;align-items:center;min-height:var(--target)}

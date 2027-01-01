@@ -13,6 +13,7 @@
   },
   "description": "Patang • an original short film for Nik Patel’s personal design system",
   "scripts": {
+    "render:decisions": "node prepare-decisions.mjs && remotion render src/decisions.jsx Decisions out/Nik-Decisions.mp4 --props=out/decisions.json --codec=h264 --pixel-format=yuv420p --crf=15 --image-format=png --concurrency=3 --overwrite",
     "studio": "node prepare.mjs && remotion studio src/index.jsx",
     "still": "node prepare.mjs && remotion still src/index.jsx Patang out/poster.png --frame=396 --gl=swangle --overwrite",
     "proof": "node prepare.mjs && remotion render src/index.jsx Proof out/proof --sequence --image-format=png --gl=swangle --concurrency=2 --overwrite",

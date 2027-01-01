@@ -165,6 +165,20 @@ test('signed homepage, four destinations, entry links and discovery ship without
     assert.ok(read('writing/index.html').includes('data-essays'))
     assert.match(read('pursuits/index.html'),/href="\/photography\/"/)
     assert.ok(read('pursuits/photography.md').includes('](/photography/)'))
+    const pursuits = read('pursuits/index.html')
+    const description = catalog.sections.find(s=>s.url===ORIGIN+'/pursuits/').description
+    for(const [slug,title,keyword] of [['flying','Flying','private pilot'],['djing','DJing','DJ']]){
+      const entry = read('pursuits/'+slug+'.md')
+      assert.ok(entry.startsWith('# '+title+'\n\n'))
+      assert.ok(pursuits.includes('class="icon drawing icon-'+slug+'"'))
+      assert.ok(pursuits.includes('id="'+slug+'">'+title+'</h2>'))
+      assert.ok(pursuits.includes(ORIGIN+'/pursuits/#'+slug))
+      assert.ok(read('pursuits/index.md').includes('#'+entry.trim()))
+      assert.ok(read('llms-full.txt').includes('#'+entry.trim()))
+      assert.ok(read('index.md').includes(keyword))
+      assert.ok(description.includes(keyword))
+      assert.doesNotMatch(entry,/<(?:svg|button|span)/)
+    }
     for (const folder of ['lens','pursuits']) {
       const page = read(folder+'/index.html')
       const ids = [...page.split('<dialog')[0].matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)]

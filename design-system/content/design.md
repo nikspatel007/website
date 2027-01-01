@@ -45,6 +45,16 @@ The first eye looked flat. Lifting one corner gave the horizon room to cross the
 
 Show the finished diagram first. Offer Raw when the draft reveals a decision. Keep real notes in the author’s hand and label any reconstruction.
 
+## Diagrams and illustrations
+
+[When should an agent call me?](/design/decisions/) · Approved pattern
+
+**Diagram.** Use a diagram for a process, a choice between paths or a handoff. Let a reader follow the dot to see which tasks can run together and where someone needs to pick up the phone.
+
+**Illustration.** Make a conviction visible through one consequence. A pen comes close to the page. The signature line stays empty.
+
+Use both when they answer different questions. Both start still. Play once on request. The words come from [Work](https://nik-patel.com/work/).
+
 ## Components
 
 <!-- specimen navigation -->
@@ -79,7 +89,7 @@ Use the heading “Through my lens”. Give each idea a title and the detail tha
 
 ### Pursuits
 
-Show what Nik keeps working on and link to longer stories. Give each pursuit a stable address as it evolves.
+Show what Nik keeps working on and link to longer stories. Give each pursuit a stable address as it evolves. The dot in Flying is the propeller hub. In DJing it becomes the label at the center of the record.
 
 ## Photography
 

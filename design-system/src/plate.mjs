@@ -13,7 +13,8 @@ export function plate(){
   const rows=[]
   for(const group of new Set(catalog.map(item=>item.group))){
     const icons=catalog.filter(item=>item.group===group)
-    const columns=group==='Sections'?icons.length:group==='Controls'?5:Math.min(6,icons.length)
+    const columns=group==='Sections'?icons.length:group==='Controls'?5:
+      Math.ceil(icons.length/Math.ceil(icons.length/6))
     if(rows.length)rows.push('<path d="M24 '+(y-8)+'H936" stroke="'+tokens.colors.rule+'"/>')
     for(let i=0;i<icons.length;i++){
       if(i&&i%columns===0)y+=128
