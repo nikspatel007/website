@@ -644,59 +644,112 @@ test('All icons can inherit a color. Only the navigation drawings have a second 
   }
 })
 
-test('Contact alternatives share a timeline with no modal, backdrop or autoplay',async()=>{
-  const page=read('design/motion/index.html')
-  const {frameAt,endTime,fadeTime,previewTime}=await import('../public/motion-study.js')
-  assert.deepEqual(Array.from(page.matchAll(/data-case="([a-c])"/g),m=>m[1]),['a','b','c'])
-  assert.equal((page.match(/class="sheet-picture"/g)||[]).length,3)
-  assert.match(page,/type="range" aria-label="Time into opening"/)
+test('Contact opens and dismisses in the same event without timing the panel',()=>{
+  const events={}
+  const trigger={setAttribute(){},addEventListener(_,f){events.open=f}}
+  let visible=false,prevented=false
+  const panel={id:'contact',showModal(){visible=true},close(){visible=false},addEventListener(_,f){events.dismiss=f}}
+  runInNewContext(read('contact.js'),{document:{
+    querySelector:()=>panel,querySelectorAll:key=>key.startsWith('nav ')?[trigger]:[]
+  }})
+  events.open({metaKey:true})
+  assert.equal(visible,false)
+  events.open({preventDefault(){prevented=true}})
+  assert.ok(visible&&prevented)
+  events.dismiss({target:panel})
+  assert.equal(visible,false)
+  assert.doesNotMatch(read('style.css'),/(?:#contact|\.contact-sheet)(?:::[\w-]+|\[open\])?\s*\{[^}]*\b(?:animation|transition)\s*:\s*(?!none)/)
+  assert.match(read('design/index.md'),/Open and close instantly/)
+})
+
+test('The film is optional, described in Markdown and isolated from ordinary reading',async()=>{
+  const page=read('design/motion/index.html'),md=read('design/motion/index.md')
+  const {frameAt,shots}=await import('../public/motion-study.js')
+  assert.deepEqual(Array.from(page.matchAll(/data-jump="([^"]+)"/g),m=>m[1]),shots.map(s=>s.name))
+  const layers=Array.from(page.matchAll(/data-layer="([^"]+)"/g),m=>m[1])
+  assert.deepEqual(layers.sort(),Object.keys(frameAt(0)).sort())
+  for(const name of ['kite.webp','studies/lens.svg','studies/lens-draft.svg','lumen-strawberry.png']){
+    assert.ok(page.includes('href="/'+name+'"')&&existsSync('dist/'+name))
+  }
+  for(const line of ['I want a quiet page.','an illustrative sketch','It never mentioned the blue loop.']){
+    assert.ok(page.includes(line)&&md.includes(line))
+  }
+  assert.doesNotMatch(md,/<(?:svg|button|script)/)
+  assert.match(page,/data-controls hidden/)
+  assert.match(page,/aria-label="Film position" type="range"/)
   assert.ok(page.includes('href="/contact/"')&&page.includes('src="/motion-study.js"'))
-  assert.doesNotMatch(page,/<dialog|\/contact\.js|autofocus|data-motion=/)
+  assert.doesNotMatch(page,/<dialog|autofocus|autoplay|nik-ink|nik-signature/)
+  assert.doesNotMatch(read('motion-study.css'),/::backdrop|animation:|position:fixed|infinite/)
   assert.ok(read('design/index.md').includes('](/design/motion/)'))
-  const css=read('motion-study.css')
-  assert.doesNotMatch(css,/::backdrop|animation:|position:fixed|infinite/)
-  assert.deepEqual(frameAt(0),{fade:0,slide:120})
-  assert.ok(frameAt(previewTime).fade>0&&frameAt(previewTime).fade<1)
-  assert.ok(frameAt(previewTime).slide>30)
-  assert.equal(frameAt(fadeTime).fade,1)
-  assert.ok(frameAt(fadeTime).slide>0)
-  assert.deepEqual(frameAt(endTime),{fade:1,slide:0})
   for(const path of paths)if(path!=='design/motion/index.html')assert.doesNotMatch(read(path),/motion-study\.(?:js|css)/)
 })
 
-test('Playback is opt-in and stops on scrub, Escape or a reduced motion change',async()=>{
-  const {preview,previewTime,endTime}=await import('../public/motion-study.js')
-  const element=()=>({addEventListener(name,fn){this[name]=fn}})
-  const doc=element(),media={...element(),matches:false},bar={...element(),setAttribute(){}}
-  const slow={...element(),dataset:{rate:8}},fast={...element(),dataset:{rate:1}}
-  const nodes={'.player':{querySelector:()=>bar},'section':{style:{setProperty(){}}},
-    '.clock':{},'.explanation':{},'.speeds':{querySelectorAll:()=>[slow,fast]}}
+test('The string meets the Lens horizon, polished precedes the sketch and the loop holds',async()=>{
+  const {frameAt,shots,duration}=await import('../public/motion-study.js')
+  assert.equal(frameAt(shots[0].still).skyline.opacity,1)
+  assert.equal(frameAt(5900).string.d,'M92 240C136 204.8 197.6 226.8 268 165.2')
+  const polished=frameAt(shots[1].still)
+  assert.equal(polished.plate.opacity,1)
+  assert.equal(polished.paper.width,0)
+  assert.equal(frameAt(8700).paper.width,360)
+  assert.equal(frameAt(11800).heart.opacity,1)
+  assert.equal(frameAt(shots[2].still).fruit.opacity,1)
+  assert.equal(frameAt(duration).ending.opacity,1)
+  assert.deepEqual(frameAt(duration-1300),frameAt(duration))
+  for(let t=0;t<=duration;t+=125){
+    for(const attrs of Object.values(frameAt(t))){
+      for(const value of Object.values(attrs))assert.doesNotMatch(String(value),/NaN|undefined|Infinity/)
+      if('opacity' in attrs)assert.ok(attrs.opacity>=0&&attrs.opacity<=1)
+    }
+  }
+})
+
+test('The reader controls play, pause, stills, reduced motion and replay',async()=>{
+  const {preview,frameAt,shots,duration}=await import('../public/motion-study.js')
+  const element=(data={})=>({dataset:data,addEventListener(key,fn){this[key]=fn},
+    setAttribute(key,val){this[key]=val},getAttribute(key){return this[key]}})
+  const doc=element(),media=element(),bar=element(),play=element(),label={},time={},note={}
+  const jumps=shots.map(s=>element({jump:s.name}))
+  const layers=Object.keys(frameAt(0)).map(layer=>element({layer}))
+  const controls={querySelectorAll:()=>jumps,querySelector:key=>({'[data-play]':play,'input':bar,'time':time})[key]}
+  play.querySelector=()=>label
   let tick=null
   const win={matchMedia:()=>media,requestAnimationFrame(next){tick=next;return 0},cancelAnimationFrame(){tick=null}}
-  const step=time=>{const next=tick;tick=null;next(time)}
-  preview({querySelector:key=>nodes[key],ownerDocument:doc},win)
+  const step=ms=>{const run=tick;tick=null;run(ms)}
+  media.matches=false
+  preview({ownerDocument:doc,querySelector:key=>key==='[data-controls]'?controls:note,querySelectorAll:()=>layers},win)
   assert.equal(tick,null)
-  assert.equal(bar.value,previewTime)
-  slow.click()
-  step(0);step(260);step(440+8*60)
-  assert.equal(bar.value,60)
-  bar.value=25;bar.input()
+  assert.equal(bar.value,0)
+  play.click();step(0);step(600)
+  assert.equal(label.textContent,'Pause')
+  play.click()
   assert.equal(tick,null)
-  assert.equal(bar.value,25)
-  fast.click();doc.keydown({key:'Escape'})
+  play.click();step(900);step(1300)
+  assert.equal(bar.value,1000)
+  doc.keydown({key:'Escape'})
   assert.equal(tick,null)
-  fast.click();step(0);step(440+endTime)
-  assert.equal(bar.value,endTime)
+  play.click();bar.value=2000;bar.input()
   assert.equal(tick,null)
-  slow.click();media.matches=true;media.change()
-  assert.equal(nodes['.speeds'].hidden,true)
-  assert.equal(bar.value,previewTime)
+  assert.equal(bar.value,2000)
+  play.click();media.matches=true;media.change()
   assert.equal(tick,null)
-  fast.click()
+  assert.ok(play.hidden&&!note.hidden)
+  play.click()
   assert.equal(tick,null)
-  bar.value=72;bar.input()
-  assert.equal(bar.value,72)
-  media.matches=false;media.change();slow.click()
+  jumps[1].click()
+  assert.equal(bar.value,shots[1].still)
+  assert.equal(jumps[1]['aria-current'],'true')
+  media.matches=false;media.change();play.click()
   doc.hidden=true;doc.visibilitychange()
+  doc.hidden=false;doc.visibilitychange()
+  assert.equal(tick,null)
+  play.click();step(0);step(duration)
+  assert.equal(label.textContent,'Replay')
+  assert.equal(tick,null)
+  play.click();step(0);step(270)
+  assert.equal(layers.find(l=>l.dataset.layer==='ending').opacity,.5)
+  step(1040)
+  assert.equal(bar.value,500)
+  bar.pointerdown()
   assert.equal(tick,null)
 })

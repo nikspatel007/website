@@ -24,6 +24,7 @@ writeAssets()
 for (const asset of ['motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
+copyFileSync('../public/lumen-strawberry.png','dist/lumen-strawberry.png')
 const licenses=[read('public/credits.txt')]
 for(const [family,file] of [['newsreader','news'], ['dm-sans','sans']]){
   const root='node_modules/@fontsource-variable/'+family+'/'
@@ -85,4 +86,4 @@ const review=readingList({title:'Through my lens',mark:'lens',items:examples,com
 render(reviewRoute.slice(1,-1),'Through my lens',review.html,review.md)
 render('contact','Contact','<h1>Contact</h1>'+details,contactMD)
 writeFileSync('dist/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Nik Patel</title><meta http-equiv="refresh" content="0;url=/design/"><a href="/design/">Design system</a></html>\n')
-motionStudy(contactMD)
+motionStudy()

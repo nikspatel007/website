@@ -1,6 +1,6 @@
 ---
 name: nik-patel-design
-description: Design, extend or review Nik-Patel.com and its personal design system. Use for original SVG icons, visual identity, tokens, typography, spacing, interface states, the kite, Blog, Lens, Pursuits, Contact, Markdown reading layouts, Polished / Raw diagrams and production checks for these components. Scope this to Nik Patel’s personal site and its reusable assets. Skip unrelated company sites, infrastructure and prose-only edits.
+description: Design, extend or review Nik-Patel.com and its personal design system. Use for original SVG icons, visual identity, tokens, typography, spacing, interface states, the kite, cinematic illustration, Blog, Lens, Pursuits, Contact, Markdown reading layouts, Polished / Raw diagrams and production checks for these components. Scope this to Nik Patel’s personal site and its reusable assets. Skip unrelated company sites, infrastructure and prose-only edits.
 ---
 
 # Nik Patel design
@@ -20,6 +20,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 | Draw, select or maintain icons | Follow [the icon workflow](references/icons.md). Search by meaning first. Distinguish reusable symbols, one-off illustrations, controls and service marks. Use named originals from the catalog. |
 | Adjust type, color, spacing or component states | Use the semantic tokens, `design-system/public/style.css` and the shared component in `design-system/src/design/`. Keep guide-only layout in `public/guide.css` under the design system. Demonstrate behavior in the guide. |
 | Change the identity or motion | Check `design-system/src/identity.mjs` and `design-system/public/kite-motion.js`. Retain the original signature proportions and the connection from the pen stroke to the thread. Keep the skyline still. |
+| Explore story motion | Start with a question a still image leaves open. Read the motion section in the guide. Use an existing illustration or published detail. Plan what the reader sees first, what changes and what they notice at the end. Keep the experiment in the guide. |
 | Design a reading pattern | Check `design-system/src/design/entry.mjs`, `design-system/src/writing.mjs`, `design-system/src/design/study.mjs` and the guide’s Reading and Humanity sections. Read `PERSONAL-SITE.md` before working on production templates or content. |
 
 ## Protect the character of the site
@@ -27,7 +28,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - Keep the homepage to the kite illustration, selectable name, short introduction and Blog · Lens · Pursuits · Contact in that order. Let the illustration reveal My roots on demand. Keep the signature at the illustration and the end of essays.
 - Use upright Newsreader for names and headings, DM Sans for body and navigation, ink on white and a comfortable reading measure. Preserve the balanced spacing. Keep resting red accents to the kite and the small details on mobile navigation icons. Give focus, press and hover a clear accent.
 - Let the kite move subtly. Keep ordinary reading surfaces still. Respect reduced motion. Retain manual pause and keyboard access.
-- Let Blog lead with the first sentence. Give a Lens entry a perspective and the detail that shaped it. Let Pursuits show ongoing practice. Keep Contact’s email readable, its copy state clear and its social icons individually named for screen readers.
+- Let Blog lead with the first sentence. Give a Lens entry a perspective and the detail that shaped it. Let Pursuits show ongoing practice. Open and close Contact instantly. Keep the email readable, its copy state clear and its social icons individually named for screen readers.
 - Use the shared reading heading. Use a square with an upward arrow for Share. Keep Share and Copy Markdown separate at the right of each entry. Share the original address. Copy the full essay or the individual entry. Preserve working links without scripts and test clipboard denial and cancelled shares.
 - Keep the section title in words. Use the entries layout for Blog, Lens and Pursuits. Draw beside the individual entry when it helps a reader recognize a subject. Leave unfamiliar subjects in type. Use the smaller Blog heading token. Check a long title at phone width.
 - Use inline SVG with `currentColor`. Reuse the existing outline for color variations. Check the copied and saved artwork. Use `destinationLinks` for homepage navigation. At container widths up to 40rem, show just the four icons with red details. Above 40rem, show the words. Preserve link names in HTML and Markdown and reveal them on focus, press and hover. Keep comparison controls in the guide.
@@ -39,7 +40,8 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - The production entry is `scripts/build-personal-site.mjs`. It reads the opening of `content/profile.md` and renders the signed homepage. Use `public/nik-signature.webp` for the web. Keep the master private. Leave `src/pages/personal/home.html` to the generator.
 - For Blog use `content/posts/` and the publication checks in `PERSONAL-SITE.md`. For Lens and Pursuits edit one Markdown file per entry in `content/lens/` or `content/pursuits/`. Keep file names stable for links and copy actions. Use `scripts/collections.mjs` for editorial icon assignments.
 - Keep the guide unsigned. Check that the built homepage, reading pages and contact panel use the same approved components as the guide. Preview content and comparison controls stay out of the public build. Do not infer permission to publish drafts from a design approval.
-- Keep the existing 4.6 second kite breeze. Keep new motion options in the guide until selected. At `/design/motion/`, compare openings together in place using the same clock, a still reference and optional slow replay. Avoid repeated mobile dialogs and full-screen flashes. Include a meaningful still frame without scripts and respect reduced motion. Verify the real Contact interaction separately, including immediate keyboard focus return. Check the still state with reduced motion, the keyboard path, and the layout without scripts.
+- Keep the existing 4.6 second homepage breeze. A cinematic study can use a wider view to establish place, follow one line between illustrations or move in to reveal a detail. At `/design/motion/`, see the three examples in “A closer look”. These are proposals. Preserve the finished diagram and one-tap Raw view outside the film.
+- For a film, keep the page usable before play and after pause. Provide intentional playback, an accessible timeline, still frames and the same meaning in Markdown. Keep motion within the illustration. Avoid flashing backgrounds, automatic replay, scroll capture and animated article text. With reduced motion offer manual frames. Test Escape, hidden tabs, script-free reading and immediate Contact focus return.
 
 ## Record a decision
 

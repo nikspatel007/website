@@ -1,56 +1,113 @@
 import {mkdirSync,writeFileSync} from 'node:fs'
+import {marked} from 'marked'
 import {icon} from './icons.mjs'
-import {htmlText} from '../writing.mjs'
-import {frameAt,previewTime,endTime,fadeTime} from '../../public/motion-study.js'
+import {frameAt,shots,duration,clock} from '../../public/motion-study.js'
 
-// Small inert diagrams use the same glyphs as Contact. No modal, links or focus
-// changes inside the demonstration, even when scripts are disabled.
-export function contactDrawing(address){
-  const mark=(name,x,y,size)=>icon(name).replace(/class="[^"]+"/,'').replace(/width="\d+" height="\d+"/,
-    'x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'"')
-  return '<svg class="sheet-picture" viewBox="0 0 180 98" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+
-    '<rect x=".5" y=".5" width="179" height="97" rx="9" fill="white" stroke="#dcdedf"/>'+
-    '<text x="14" y="28" font-family="Newsreader, Georgia, serif" font-size="20" fill="currentColor">Contact</text>'+
-    mark('close',155,11,13)+mark('mail',14,40,12)+
-    '<text x="32" y="50" font-family="DM, sans-serif" font-size="11.5" fill="currentColor">'+htmlText(address)+'</text>'+
-    mark('copy',153,40,12)+'<path stroke="#e4e6e7" d="M14 62H166"/>'+
-    mark('linkedin',28,73,13)+mark('x',84,73,12)+mark('github',139,73,13)+'</svg>'
+const notes=`## Three ways to use motion
+
+**Place.** A red kite lifts. As the view widens, Chicago appears at the end of the string. “I want a quiet page. I still want the kite to catch a little breeze.”
+
+**Process.** The string becomes the horizon in Lens. The finished mark gives way to an illustrative sketch. The crossed-out eye shows why the curve matters.
+
+**Discovery.** A second AI saw a heart in Lumen’s first sketch and a strawberry in the sixth. The view moves up to the leaves. “It never mentioned the blue loop.”
+
+[Read The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/)`
+
+// Render a complete opening shot even when scripting is unavailable. The animation
+// updates attributes on these same layers and never swaps the image sources.
+function film(){
+  const frame=frameAt(0)
+  const layer=name=>'data-layer="'+name+'" '+Object.entries(frame[name]).map(([k,v])=>k+'="'+v+'"').join(' ')
+  const kite='<image href="/kite.webp" width="1536" height="1024"/>'
+  const outline=icon('lens').match(/<path d="([^"]+)"/)[1]
+  return `<svg class="film" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg"
+      role="img" aria-label="A red kite over Chicago, the making of the Lens mark and the blue loop in Lumen’s strawberry. The three shots are described below.">
+    <defs>
+      <clipPath id="shore"><path d="M0 562H431V717L457 716V706L465 705V715L475 713V710H502V717H1536V1024H0Z"/></clipPath>
+      <clipPath id="patang"><path d="M905 243H1123V465H1000L979 454 975 438 905 385Z"/></clipPath>
+      <clipPath id="sketch"><rect ${layer('paper')} height="400"/></clipPath>
+      <clipPath id="pixels"><rect width="1200" height="500"/></clipPath>
+      <linearGradient id="shade" x2="0" y2="1">
+        <stop offset="0" stop-color="#12141b" stop-opacity="0"/>
+        <stop offset="1" stop-color="#12141b"/>
+      </linearGradient>
+    </defs>
+    <rect width="360" height="400" fill="white"/>
+    <g ${layer('skyline')}>
+      <g clip-path="url(#shore)">${kite}</g>
+      <g ${layer('patang')}><g clip-path="url(#patang)">${kite}</g></g>
+    </g>
+    <path ${layer('string')} fill="none" stroke="currentColor" stroke-linecap="round"/>
+    <g class="caption" fill="currentColor">
+      <text ${layer('quiet')} x="180" y="339">I want a quiet page.</text>
+      <text ${layer('breeze')} x="180" y="310">I still want the kite to catch<tspan x="180" dy="29">a little breeze.</tspan></text>
+    </g>
+    <g transform="translate(74.4 86) scale(4.4)" stroke="currentColor" fill="none" stroke-width="1.19">
+      <path ${layer('eye')} d="${outline}" pathLength="1" stroke-dasharray="1" stroke-linecap="round"/>
+      <circle ${layer('ring')} cx="24" cy="23.25" r="10" pathLength="1" stroke-dasharray="1"/>
+    </g>
+    <circle ${layer('dot')} cx="180" cy="181.92" fill="currentColor"/>
+    <image ${layer('plate')} href="/studies/lens.svg" y="74" width="360" height="236"/>
+    <g clip-path="url(#sketch)">
+      <rect width="360" height="400" fill="#fcfbf8"/>
+      <image href="/studies/lens-draft.svg" y="74" width="360" height="236"/>
+    </g>
+    <text ${layer('note')} class="credit" x="180" y="352" fill="#515459">Illustrative sketch</text>
+    <circle ${layer('pupil')} cx="180" cy="181.92" fill="#12141b"/>
+    <g ${layer('pictures')}>
+      <g clip-path="url(#pixels)">
+        <image href="/lumen-strawberry.png" width="1200" height="674" style="image-rendering:pixelated"/>
+      </g>
+    </g>
+    <g class="caption" fill="white">
+      <g ${layer('heart')}>
+        <text class="credit" x="180" y="299" fill="#bcc3ce">Lumen · Sketch 1</text>
+        <text x="180" y="337">A second AI saw a heart.</text>
+      </g>
+      <g ${layer('fruit')}>
+        <text class="credit" x="180" y="299" fill="#bcc3ce">Lumen · Sketch 6</text>
+        <text x="180" y="337">Then a strawberry.</text>
+      </g>
+      <g ${layer('shade')}>
+        <rect y="211" width="360" height="87" fill="url(#shade)"/>
+        <rect y="297" width="360" height="103" fill="#12141b"/>
+      </g>
+      <g ${layer('ending')}>
+        <text x="180" y="318">It never mentioned<tspan x="180" dy="30" fill="#56d9ed">the blue loop.</tspan></text>
+      </g>
+    </g>
+  </svg>`
 }
 
-export function motionStudy(source){
+export function motionStudy(){
   const path='dist/design/motion/'
   mkdirSync(path,{recursive:true})
-  const address=source.match(/\(mailto:([^)]+)\)/)?.[1]
-  if(!address)throw Error('Contact needs an email address')
-  const options=[
-    ['a','Instant','Always visible','Live today'],
-    ['b','Fade','Appears in place',fadeTime+' ms'],
-    ['c','Slide up','Enters from below',endTime+' ms']
-  ]
-  const {fade,slide}=frameAt(previewTime)
-  const rows=options.map(([key,title,detail,time])=>
-    '<div class="motion-row" data-case="'+key+'"><div class="treatment"><div class="timing">'+key.toUpperCase()+' · '+time+'</div>'+
-    '<h2>'+title+'</h2><p>'+detail+'</p></div>'+
-    '<div class="stage" aria-hidden="true">'+contactDrawing(address)+'</div></div>'
-  )
-  writeFileSync(path+'index.md',['# Opening Contact','The first panel stays visible. Compare the other two on one timeline.',
-    ...options.map(([key,title,detail,time])=>key.toUpperCase()+' · '+title+' — '+detail+' ('+time+')'),
-    '[Contact](/contact/) · [Design system](/design/)'].join('\n\n')+'\n')
-  writeFileSync(path+'index.html',[
-    '<!doctype html><html lang="en"><head><meta charset="utf-8">',
-    '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">',
-    '<title>Opening Contact · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">',
-    '<link rel="stylesheet" href="/design/tokens.css"><link rel="stylesheet" href="/style.css">',
-    '<link rel="stylesheet" href="/motion-study.css"></head><body class="interior">',
-    '<main class="reading motion-study"><header><a class="return" href="/">Nik Patel</a><a href="/design/">Design system</a></header>',
-    '<article><h1>Opening Contact</h1>',
-    '<div class="player" hidden><div class="speeds"><button type="button" data-rate="8">Play slowly <span>⅛×</span></button>',
-    '<button type="button" data-rate="1">Real time</button></div>',
-    '<div class="track"><input type="range" aria-label="Time into opening" min="0" max="'+endTime+'" value="'+previewTime+'">'+
-    '<span aria-hidden="true" class="clock">'+previewTime+' ms</span></div></div>',
-    '<p class="explanation">All three at '+previewTime+' ms.</p>',
-    '<section aria-label="Contact opening comparison" style="--fade:'+fade+';--slide:'+slide+'%">'+rows.join('')+'</section>',
-    '<p class="footnote">A stays visible for reference. <a href="/contact/">Contact page</a></p>',
-    '</article></main><script type="module" src="/motion-study.js"></script></body></html>'
-  ].join('\n'))
+  const intro='A motion study for the design system'
+  const rule='Contact opens instantly. The homepage keeps its quiet breeze. This short film explores where an illustration could carry part of a story.'
+  writeFileSync(path+'index.md',['# A closer look',intro,rule,notes,
+    '[Contact page](/contact/) · [Design system](/design/)'].join('\n\n')+'\n')
+  writeFileSync(path+'index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <title>A closer look · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="stylesheet" href="/design/tokens.css"><link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/motion-study.css"></head><body class="interior">
+  <main class="reading motion-study"><header><a class="return" href="/">Nik Patel</a><a href="/design/">Design system</a></header>
+  <article><h1>A closer look</h1><p class="subtitle">${intro}</p>
+  <figure>${film()}
+    <div data-controls hidden>
+      <div class="transport">
+        <button type="button" data-play>${icon('play')}${icon('pause')}<span>Play</span></button>
+        <input aria-label="Film position" type="range" min="0" max="${duration}" step="10" value="0">
+        <time datetime="PT${duration/1000}S">0:00 / ${clock(duration)}</time>
+      </div>
+      <div class="shots" role="group" aria-label="Jump to a still frame">
+        ${shots.map(s=>'<button type="button" data-jump="'+s.name+'">'+s.name+'</button>').join('')}
+      </div>
+    </div>
+    <figcaption hidden data-reduced>Reduced motion is on. Choose a still or use the timeline.</figcaption>
+    <noscript><p>The opening frame is shown. Read all three shots below.</p></noscript>
+  </figure>
+  <p>${rule}</p>${marked.parse(notes)}</article>
+  <footer><a href="index.md">View Markdown</a><a href="/contact/">Contact page</a></footer></main>
+  <script type="module" src="/motion-study.js"></script></body></html>\n`)
 }

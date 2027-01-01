@@ -14,7 +14,9 @@ In the signed edition, the handwritten name forms part of the kite string. The m
 
 Keep the name and introduction close. Leave a larger gap below the illustration. The breeze repeats at irregular intervals of 20 to 40 seconds.
 
-[Compare Contact transitions](/design/motion/). Watch all three together at normal speed or in slow motion. The first panel shows the live behavior.
+Contact opens and closes instantly. Keep the address one tap away.
+
+[Watch A closer look](/design/motion/), a short study in cinematic illustration. A wide view establishes place. One continuous line connects an idea to its sketch. A close-up reveals a detail in the story. These examples are under review.
 
 ## Icons
 

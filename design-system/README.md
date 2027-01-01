@@ -131,13 +131,25 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 - With reduced motion enabled, show the still illustration and hide the motion control.
 - Cancel animation and timers in background tabs. When the page becomes visible, wait a fresh interval. Preserve a manual pause.
 
-### Contact motion · in review
+### Contact · approved
 
-[Compare Contact openings](http://127.0.0.1:4174/design/motion/) in one view. A is the live instant opening and stays visible for reference. B fades into place in 140 ms. C slides in from below in 220 ms. The initial view freezes all three at 40 ms so the differences remain visible without scripts. Replay at one eighth speed or real time, or use the timeline to inspect a single frame.
+Open and close Contact instantly. The reader can reach the email address on the same tap. Preserve Escape, focus return and the standalone Contact page. Keep the link feedback time separate from the time it takes to open the panel.
 
-The motion study uses inert illustrations. No native modal, page dimming, focus changes or autoplay belong in the comparison. The original fade and 4 px lift were difficult to distinguish on a phone. Keep the reference still, change one behavior at a time and use the actual live component for the final interaction check. With reduced motion enabled, offer the still view and manual timeline only.
+### Cinematic illustration · proposal
 
-Keep the [example](src/design/motion.mjs), [styles](public/motion-study.css) and [playback controls](public/motion-study.js) in the guide until a treatment is approved. The website opens Contact immediately.
+Watch [A closer look](http://127.0.0.1:4174/design/motion/). This 19-second study brings three examples together to review their visual language. In a story, choose the one shot that serves the subject. Leave the surrounding page still.
+
+| If the reader would benefit from seeing… | Try | Example |
+| --- | --- | --- |
+| Where a detail belongs | Begin close, then widen the frame. | Chicago appears at the other end of the kite string. The homepage keeps its fixed view. |
+| How a choice was made | Align one feature across both views. Show the finished diagram first. | The string becomes the Lens horizon. A drawing study reveals the discarded flat eye. Keep the Raw button independent of playback. |
+| What was overlooked | Give the viewer time to look, then move closer and hold. | Let the strawberry read clearly before framing the loop above its leaves. Use Lumen’s published images without inventing sketches between them. |
+
+**Authoring.** Describe the final observation in one sentence. If one well-framed still already makes it clear, use that. Choose one point of attention, a readable starting frame, one camera move and an ending that holds. Use quiet cuts or a shared shape to join shots. Set the pace from the time it takes to read or notice the change. Keep the words of the article selectable and copyable. Keep sound optional. This example is silent.
+
+**Implementation.** The [example and transcript](src/design/motion.mjs) share artwork with the guide. [The score and player](public/motion-study.js) give each shot a start time and a representative still. The timings belong to this film. Keep the existing kite timing and shared UI tokens independent. Use one requestAnimationFrame clock and update existing SVG layers. A time on the timeline should give the same image during play, pause and scrubbing.
+
+**Review.** Check an ordinary phone first. Start only on Play. Pause on Escape or when the document is hidden. Keep the reader in control of scrolling. No automatic loop, full-screen flash or delay before reading. With reduced motion, offer chapter stills and manual seeking only. Without scripts, show the opening image, shot descriptions and source link in the normal page flow. Keep films outside the production build until approved individually.
 
 ## Mobile navigation
 
