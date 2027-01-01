@@ -290,7 +290,7 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reading/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reading/index.html'])
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path
@@ -304,6 +304,44 @@ test('Guide and standalone contact links and anchors resolve locally',()=>{
       assert.ok(existsSync('dist/'+target),ref)
       if(url.hash)assert.ok(read(target).includes('id="'+url.hash.slice(1)+'"'),ref)
     }
+  }
+})
+
+test('Both decision studies use real excerpts, still artwork and usable text without scripts',async()=>{
+  const {decisionStudy}=await import('./design/decision.mjs')
+  const source=readFileSync('../content/work.md','utf8')
+  const html=read('design/decisions/index.html')
+  const md=read('design/decisions/index.md')
+  const {examples}=decisionStudy(source)
+  assert.ok(read('design/index.html').includes('href="/design/decisions/"'))
+  assert.equal(examples.length,2)
+  for (const {art,quote} of examples){
+    assert.ok(html.includes(art)&&html.includes(quote))
+    assert.ok(source.includes(quote)&&md.includes('> '+quote))
+    assert.ok(md.includes(art.match(/aria-label="([^"]+)"/)[1]))
+  }
+  assert.equal(html.match(/<button type="button" hidden>/g).length,2)
+  assert.doesNotMatch(md,/<(?:script|svg|button)/)
+  assert.throws(()=>decisionStudy('An invented quotation.'),/Verify/)
+})
+
+test('The ink stays on the nib and clear of the paper even when seeking to the closest point',async()=>{
+  const {decisionFrame}=await import('../public/decision.js')
+  const mark=()=>({setAttribute(key,value){this[key]=value}})
+  const ink=mark(),nib=mark(),shadow=mark()
+  const root={querySelectorAll:()=>[],querySelector:q=>({'[data-ink]':ink,'[data-pen]':nib,'[data-shadow]':shadow})[q]}
+  for(let ms=0;ms<=3400;ms+=10){
+    decisionFrame(root,ms)
+    assert.ok(ink.cy+ink.r<324)
+    const [,x,y]=nib.transform.match(/translate\((\S+) ([^)]+)\)/)
+    assert.equal(ink.cx,Number(x))
+    assert.equal(ink.cy,Number(y)+ink.r)
+  }
+  assert.equal(ink.cy,296)
+  for(const ms of [2240,1650,1800]){
+    decisionFrame(root,ms)
+    assert.equal(ink.cy+ink.r,321)
+    assert.equal(nib.transform,'translate(160 301) rotate(58)')
   }
 })
 

@@ -45,6 +45,16 @@ The first eye looked flat. Lifting one corner gave the horizon room to cross the
 
 Show the finished diagram first. Offer Raw when the draft reveals a decision. Keep real notes in the author’s hand and label any reconstruction.
 
+## Diagrams and illustrations
+
+[When should an agent call me?](/design/decisions/) · Study for review
+
+**A · Diagram.** When the question is “Which way does the work go?”, show the whole path. Let a reader follow the dot to see which tasks can run together and where someone needs to pick up the phone.
+
+**B · Illustration.** When the question is “Why does this matter?”, show one consequence. A pen comes close to the page. The signature line stays empty.
+
+Both start still. Play once on request. The words come from [Work](https://nik-patel.com/work/).
+
 ## Components
 
 <!-- specimen navigation -->
