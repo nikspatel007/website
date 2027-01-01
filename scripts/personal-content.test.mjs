@@ -107,6 +107,40 @@ test('legacy fallback preserves the original Vite dependency entry without loadi
   } finally { rmSync(tmp, { recursive: true, force: true }) }
 })
 
+test('photography ships complete HTML, portable Markdown and only the listed images', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'nik-gallery-'))
+  const contentDir = join(tmp,'content')
+  const outDir = join(tmp,'dist')
+  const read = path => readFileSync(join(outDir,path),'utf8')
+  try {
+    cpSync(join(root,'content'),contentDir,{recursive:true})
+    const studies = JSON.parse(readFileSync(join(contentDir,'photography.json'),'utf8'))
+    const frames = studies.flatMap(s=>s.frames)
+    writeFileSync(join(contentDir,'photography/unlisted.jpg'),'unlisted')
+    buildPersonal({contentDir,outDir})
+    const html = read('photography/index.html')
+    const md = read('photography/index.md')
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/)[1])
+    assert.equal(schema['@type'],'ImageGallery')
+    assert.equal(schema.image.length,frames.length)
+    assert.ok(frames.length>2)
+    assert.deepEqual([...html.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]),frames.map(f=>f.src))
+    assert.equal(html.split('class="photo-technique"').length-1,studies.filter(s=>s.technique).length)
+    assert.match(html,/property="og:image" content="https:\/\/nik-patel\.com\/photography\//)
+    assert.match(html,/href="\/pursuits\/"/)
+    assert.doesNotMatch(html+md,/icloud\.com|data:image|file:\/\//i)
+    for (const [i,frame] of frames.entries()) {
+      assert.equal(schema.image[i].contentUrl,ORIGIN+frame.src)
+      assert.equal(schema.image[i].description,frame.alt)
+      assert.ok(md.includes(']('+ORIGIN+frame.src+')'))
+      assert.deepEqual(readFileSync(join(outDir,frame.src)),readFileSync(join(contentDir,frame.src)))
+    }
+    assert.ok(!existsSync(join(outDir,'photography/unlisted.jpg')))
+    assert.ok(read('llms-full.txt').includes(md.trim()))
+    assert.doesNotMatch(read('index.html'),/photography\.(?:css|js|jpg)/)
+  } finally { rmSync(tmp,{recursive:true,force:true}) }
+})
+
 test('signed homepage, four destinations, entry links and discovery ship without guide controls', () => {
   const outDir = mkdtempSync(join(tmpdir(), 'nik-pages-'))
   const read = path => readFileSync(join(outDir, path), 'utf8')
@@ -120,7 +154,7 @@ test('signed homepage, four destinations, entry links and discovery ship without
     assert.doesNotMatch(read('index.md'), /My roots|Ahmedabad|<svg/)
     const links = [...home.matchAll(/<a href="(.*?)"><svg[^>]+>.*?<\/svg><span>([^<]+)<\/span><\/a>/g)]
     assert.deepEqual(links.slice(0,4).map(m=>m.slice(1)), [['/writing/','Blog'],['/lens/','Lens'],['/pursuits/','Pursuits'],['/contact/','Contact']])
-    assert.equal(catalog.sections.length,5)
+    assert.equal(catalog.sections.length,6)
     for (const section of catalog.sections) {
       const route = new URL(section.url).pathname
       assert.ok(read(route+'index.html').includes('rel="canonical" href="'+section.url+'"'))
@@ -129,6 +163,8 @@ test('signed homepage, four destinations, entry links and discovery ship without
       assert.ok(read(route+'index.md').startsWith('# '))
     }
     assert.ok(read('writing/index.html').includes('data-essays'))
+    assert.match(read('pursuits/index.html'),/href="\/photography\/"/)
+    assert.ok(read('pursuits/photography.md').includes('](/photography/)'))
     for (const folder of ['lens','pursuits']) {
       const page = read(folder+'/index.html')
       const ids = [...page.split('<dialog')[0].matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)]

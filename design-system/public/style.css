@@ -125,3 +125,5 @@ a:active,.portrait button:active,.contact-details button:active,.contact-sheet f
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .icon.drawing{width:var(--drawing-size);height:var(--drawing-size)}
+.icon.service{width:1.75rem;height:1.75rem}
+@media(forced-colors:active){.icon [data-detail]{color:inherit}}

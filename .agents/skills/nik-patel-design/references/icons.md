@@ -28,16 +28,16 @@ Treat the second use as a review prompt. Grow with the work and avoid quotas. Fo
 ## Compose the mark
 
 1. Choose two neighbors from the same family. Identify a silhouette a reader can recognize at the smallest intended size. For a Garba turn, follow the sweep of the skirt. For an idea like a decision, follow the fork in the path.
-2. Draw one dominant contour. Add a lighter detail only if it explains something. The rising line in Nik’s signature can become a trail or horizon. The dot can be a pupil, a dancer’s head or the end of a path. Omit either device when forced. Avoid stamping a miniature kite or initials onto everything.
-3. Use original paths in `design-system/src/design/drawings.mjs`. Use the existing `line`, `fine`, `ink`, `circle` and `dot` helpers. Let `icon()` supply the round joins, caps and color. Keep open counters, clear edges and comparable visual weight. Avoid filters, extra colors, stock sets and embedded images.
+2. Draw one dominant contour. Add a lighter detail only if it explains something. The rising line in Nik’s signature can become a trail or horizon. Use the red dot from the handwritten i exactly once. It can become a pupil, a dancer’s head or the end of a path. Adjust the contour until the dot belongs. Keep the rising stroke optional and avoid a repeated corner badge.
+3. Use original paths in `design-system/src/design/drawings.mjs`. Use the existing `line`, `fine`, `ink`, `circle` and `dot` helpers. Use `detail(dot(x,y,r))` or include that same dot with a related stroke in one `detail()` group. Let `icon()` supply the round joins, caps and color. Keep open counters, clear edges and comparable visual weight. Avoid filters, extra colors, stock sets and embedded images.
 4. Register one entry in the closest existing group as `key: [label, paths, aliases]`. Use a short lowercase key with hyphens, a readable label and distinct search phrases. Keep the keys stable. Look up an alias before assigning it. Add a group only when readers would browse it as a separate subject.
-5. For controls, use the Controls group in `design-system/src/design/icons.mjs`. Draw a clear action using simple geometry. Keep services in their own group and retain their licenses.
+5. For controls, use the Controls group in `design-system/src/design/icons.mjs`. Draw a clear action using simple geometry. For a two-stroke control, use `action(base, accent, x, y)` with the dot centered on the action at `x, y`. Keep services in their own group, preserve the logo paths and licenses, and use `brand()` for the outward arrow.
 
 | Family | Grid and strokes | Check in context |
 | --- | --- | --- |
 | Editorial | 48 units, 1.85 main stroke, 1.16 detail | Inspect at 28 and 48 px. Check the actual title with its type and spacing as well. |
 | Controls | 24 units, 1.75 stroke | 16, 18 and 20 px inside a minimum 44 × 44 px target |
-| Services | Original logo proportions | 20 px, accessible service name and visible feedback |
+| Services | Original logo proportions | 28 px including the red arrow, accessible service name and visible feedback |
 
 For a published entry, map the stable filename in `scripts/collections.mjs` or use a matching Pursuits key. Leave an unfamiliar subject in type. Verify the actual link and its Markdown target in the production build. For reading titles, pass an optional `mark` key such as `photography` to the heading renderer. Try the subject beside the words at phone width and in the margin on desktop. Keep the same left edge for all body text. Compare with type alone. For other components use `icon('photography')` beside visible text. Keep decorative SVGs hidden from assistive technology. Give the parent a name when there is no visible text. Use `icon('photography',{file:true})` for the labeled standalone SVG. Keep presentation markup out of Markdown.
 
@@ -45,7 +45,7 @@ For a published entry, map the stable filename in `scripts/collections.mjs` or u
 
 Use `blog`, `lens`, `pursuits` and `contact` in that order for homepage navigation. In a container up to 40rem wide, use the ink drawings with red on the pen stroke, pupil, trail and seal. Set each drawing to 32 px with a target of at least 44 px square. Show each name on focus, press and hover. Above 40rem, show the words. Keep each link’s name in the HTML and Markdown. Test whether a reader can identify Pursuits without a hint. The sealed letter opens Contact. Keep `mail` for the email address and `share` for sharing the entry.
 
-Use the original paths and `currentColor` for outlines and fills. Keep the default file free of a fixed palette. Where a second ink helps a section drawing, use the existing `detail()` group sparingly. Check the default, a single color and a colored detail in the gallery and the exported SVG. Protect service artwork and licenses.
+Start every icon with the surrounding ink and a kite-red dot. On service links the dot anchors the separate outbound arrow. Check that the dot stays visible at the smallest intended size. Let red identify a subject, movement or action. The Share arrow takes the accent while its box stays in ink. Use the shared interaction token and the brighter red on the dark viewer. Keep each silhouette readable in one color. Verify Red detail, Follow text and a custom color in the gallery, pasted SVG and saved file. Standalone SVGs must show both colors without a stylesheet.
 
 ## Review and maintain
 

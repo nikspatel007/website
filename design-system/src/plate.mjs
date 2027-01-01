@@ -11,15 +11,15 @@ const stamp=(name,x,y,size)=>icon(name,{file:true})
 export function plate(){
   let y=28
   const rows=[]
-  for(const group of new Set(catalog.filter(item=>item.grid===48).map(item=>item.group))){
+  for(const group of new Set(catalog.map(item=>item.group))){
     const icons=catalog.filter(item=>item.group===group)
-    const columns=group==='Sections'?icons.length:Math.min(6,icons.length)
+    const columns=group==='Sections'?icons.length:group==='Controls'?5:Math.min(6,icons.length)
     if(rows.length)rows.push('<path d="M24 '+(y-8)+'H936" stroke="'+tokens.colors.rule+'"/>')
     for(let i=0;i<icons.length;i++){
       if(i&&i%columns===0)y+=128
       const {label,name}=icons[i]
       const x=24+(i%columns+.5)*912/columns
-      const size=group==='Sections'?80:56
+      const size=group==='Sections'?80:group==='Controls'?36:group==='Services'?42:56
       const art=stamp(name,x,y+12,size)
       rows.push(art,'<text x="'+x+'" y="'+(y+size+42)+'" font-size="'+(size===80?24:18)+'">'+label+'</text>')
     }
@@ -27,7 +27,7 @@ export function plate(){
   }
   return '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="'+y+'" viewBox="0 0 960 '+y+'" color="'+tokens.colors.ink+
     '" fill="currentColor" font-family="DM Sans,Arial,sans-serif" text-anchor="middle">\n'+
-    '<title>Original drawings for Nik Patel</title>\n<rect width="100%" height="100%" fill="#fff"/>\n'+rows.join('\n')+'\n</svg>\n'
+    '<title>Nik Patel · Drawings, controls and social links</title>\n<rect width="100%" height="100%" fill="#fff"/>\n'+rows.join('\n')+'\n</svg>\n'
 }
 
 // Compare a proposal with its neighbors before regenerating the full sheet.

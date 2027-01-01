@@ -73,13 +73,13 @@ if(dialog?.showModal){
     svg.setAttribute('role','img')
     svg.setAttribute('aria-label',label.textContent)
     if(ink!=='inherit')svg.setAttribute('color',ink)
-    if(shade==='detail')svg.querySelector('[data-detail]').setAttribute('color',accent.dataset.color)
+    if(shade!=='detail')svg.querySelector('[data-detail]').removeAttribute('color')
     source.value=new XMLSerializer().serializeToString(svg)
-    save.href=shade==='inherit'?active.href:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source.value)
+    save.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source.value)
     save.download=active.dataset.drawing+'.svg'
     source.hidden=true
     status.textContent=''
-    const sizes=drawing.classList.contains('drawing')?[28,48,96]:[16,20,40]
+    const sizes=drawing.classList.contains('drawing')?[28,48,96]:drawing.classList.contains('service')?[20,28,40]:[16,20,40]
     proof.replaceChildren(...sizes.map(px=>{
       const sample=document.createElement('span')
       const mark=svg.cloneNode(true)
@@ -99,8 +99,6 @@ if(dialog?.showModal){
       event.preventDefault()
       active=tile
       label.textContent=tile.getAttribute('aria-label')
-      accent.disabled=accent.hidden=!tile.querySelector('[data-detail]')
-      if(accent.disabled&&color.value==='detail')color.value='inherit'
       paint()
       dialog.showModal()
     })

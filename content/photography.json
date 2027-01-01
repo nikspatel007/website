@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Light",
+    "mark": "moonlight",
+    "note": "A glow behind the canvas is the only hint of anyone there. In the next frame, the light is at two people’s feet.",
+    "technique": "The tent was a 1/30-second exposure at f/3.2. Under the stars, the shutter stayed open for 13 seconds at f/2.8.",
+    "frames": [
+      {
+        "src": "/photography/moonlit-tent.jpg",
+        "alt": "A warm light shines through the canvas of a tent beneath the moon and clouds.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/lantern.jpg",
+        "alt": "Two people stand behind a small lantern under a sky full of stars.",
+        "width": 1600,
+        "height": 1067
+      }
+    ]
+  },
+  {
+    "title": "Distance",
+    "mark": "distance",
+    "note": "At the water’s edge, the orange is a line. From above, it becomes a ring. Then you spot the people on the boardwalk.",
+    "technique": "The first frame was shot at 17 mm and the second at 38 mm. Both used f/4 and ISO 100.",
+    "frames": [
+      {
+        "src": "/photography/shoreline.jpg",
+        "alt": "Steam rises where a strip of turquoise meets an orange shoreline and clouds reflected in water.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/overlook.jpg",
+        "alt": "An overlook reveals a turquoise pool ringed in orange with a line of people on a boardwalk.",
+        "width": 1600,
+        "height": 1067
+      }
+    ]
+  },
+  {
+    "title": "Time",
+    "mark": "star-trails",
+    "note": "At dusk, the last streak of light sits below the branches. A couple of hours later, the stars are drawing circles above them.",
+    "technique": "The first exposure lasted 1/30 of a second at f/8. In the second frame, the trees stay sharp while the stars trace the Earth’s rotation.",
+    "frames": [
+      {
+        "src": "/photography/joshua-trees.jpg",
+        "alt": "Joshua trees in silhouette against the last gold light on the horizon.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/star-trails.jpg",
+        "alt": "Arcs of starlight curl above two Joshua trees and a pile of boulders.",
+        "width": 1600,
+        "height": 1067
+      }
+    ]
+  },
+  {
+    "title": "Single frames",
+    "mark": "single-frame",
+    "collection": true,
+    "frames": [
+      {
+        "src": "/photography/crescent.jpg",
+        "alt": "A crescent moon above two spiky plants silhouetted in the fading light.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/waterfall.jpg",
+        "alt": "A white waterfall and its reflection between dark cliffs.",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/photography/sunburst.jpg",
+        "alt": "Sunlight flares over a person in a hat looking into a canyon.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/rainbow.jpg",
+        "alt": "A small rainbow spans a river deep in a yellow canyon.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/black-bear.jpg",
+        "alt": "A black bear walks between bare trunks on a green forest floor.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/reflection.jpg",
+        "alt": "Clouds lit in pink and blue mirror the peaks of the mountains in a lake.",
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "src": "/photography/ridge.jpg",
+        "alt": "Two groups of trees flank a dark ridge beneath a broad sky fading from blue to orange.",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/photography/moon.jpg",
+        "alt": "A partly lit moon with a sharply textured edge in a black sky.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  }
+]

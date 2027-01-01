@@ -3,6 +3,7 @@ import { contactMarkdown } from '../design-system/src/design/profile.mjs'
 import { contactComponent } from '../design-system/src/design/contact.mjs'
 import { destinationLinks } from '../design-system/src/design/navigation.mjs'
 import { readingList } from '../design-system/src/design/entry.mjs'
+import { photoGallery } from '../design-system/src/design/photography.mjs'
 import { study, studyRenderer } from '../design-system/src/design/study.mjs'
 import { tokenCSS } from '../design-system/src/design/tokens.mjs'
 import { firstLine } from '../design-system/src/writing.mjs'
@@ -128,7 +129,7 @@ function articleList(posts, archive, limit = posts.length) {
 function publishAssets(outDir) {
   const source = join(ROOT, 'design-system/public')
   for (const name of ['kite.webp','style.css','entry.css','navigation.css','study.css',
-    'copy.js','contact.js','entry.js','study.js','kite-motion.js']) {
+    'copy.js','contact.js','entry.js','study.js','kite-motion.js','photography.css','photography.js']) {
     copyFileSync(join(source, name), join(outDir, name))
   }
   const credits = [readFileSync(join(source, 'credits.txt'), 'utf8')]
@@ -158,11 +159,14 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
   else scripts.push('copy')
   if (markup.includes('class="reading-list"')) { styles.push('entry'); scripts.push('entry') }
   if (markup.includes('class="study"')) { styles.push('study'); scripts.push('study') }
+  const cover = schema['@type'] === 'ImageGallery' ? schema.image[0] : null
+  if (cover) { styles.push('photography'); scripts.push('photography') }
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     '<title>' + H(title) + '</title><meta name="description" content="' + H(description) + '" data-np-meta>' +
     '<link rel="canonical" href="' + H(canonical) + '" data-np-meta><meta name="theme-color" content="#ffffff">' +
     '<meta property="og:title" content="' + H(title) + '" data-np-meta><meta property="og:description" content="' + H(description) + '" data-np-meta><meta property="og:type" content="' + H(kind) + '" data-np-meta><meta property="og:url" content="' + H(canonical) + '" data-np-meta>' +
-    '<meta name="twitter:card" content="summary" data-np-meta><link rel="alternate" type="text/markdown" href="' + H(ORIGIN + markdownPath) + '" data-np-meta>' +
+    (cover ? '<meta property="og:image" content="' + H(cover.contentUrl) + '" data-np-meta><meta property="og:image:alt" content="' + H(cover.description) + '" data-np-meta>' : '') +
+    '<meta name="twitter:card" content="' + (cover ? 'summary_large_image' : 'summary') + '" data-np-meta><link rel="alternate" type="text/markdown" href="' + H(ORIGIN + markdownPath) + '" data-np-meta>' +
     '<link rel="alternate" type="application/rss+xml" title="Nik Patel — Writing" href="' + ORIGIN + '/feed.xml" data-np-meta>' +
     '<script type="application/ld+json" data-np-meta>' + J(schema) + '</script>' +
     '<link rel="preload" as="font" type="font/woff2" crossorigin href="/news.woff2">' +
@@ -172,8 +176,9 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
 }
 
 function readingPage({ body, route, dialog = '', article = false }) {
-  const parent = article ? '<a href="/writing/">Blog</a>' : route === '/work/' ? '<a href="/pursuits/">Pursuits</a>' : ''
-  return '<main class="reading"><header><a class="return" href="/">Nik Patel</a>' + parent + '</header>' +
+  const gallery = route === '/photography/'
+  const parent = article ? '<a href="/writing/">Blog</a>' : route === '/work/' || gallery ? '<a href="/pursuits/">Pursuits</a>' : ''
+  return '<main class="reading' + (gallery ? ' photography' : '') + '"><header><a class="return" href="/">Nik Patel</a>' + parent + '</header>' +
     '<article>' + body + (article ? signoff : '') + '</article>' +
     '<footer><a class="copy" href="' + route + 'index.md" aria-live="polite">Markdown</a>' +
     (dialog ? '<a href="/contact/">Contact</a>' : '') + '</footer></main>' + dialog
@@ -219,7 +224,7 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
     if (!article) sections.push({title, url:canonical, markdown:canonical + 'index.md',description})
   }
   // Own only generated directories. Unpublishing must remove each stale Markdown file too.
-  for (const dir of ['writing','pursuits','lens']) rmSync(join(outDir, dir), {recursive:true,force:true})
+  for (const dir of ['writing','pursuits','lens','photography']) rmSync(join(outDir, dir), {recursive:true,force:true})
   const itemList = items => ({'@type':'ItemList',itemListElement:items.map((item,i) =>
     ({'@type':'ListItem',position:i+1,url:item.url,name:item.title}))})
   const writingUrl = ORIGIN + '/writing/'
@@ -249,6 +254,20 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
     publish({route,title,description,md:result.md,body:result.html,type:'CollectionPage',
       data:{mainEntity:itemList(entries.map(item => ({title:item.title,url:ORIGIN + route + '#' + item.slug})))}})
   }
+  const studies = JSON.parse(readFileSync(join(contentDir,'photography.json'),'utf8'))
+  const gallery = photoGallery(studies)
+  // Ship only the named web copies, never a directory of originals.
+  mkdirSync(join(outDir,'photography'), {recursive:true})
+  const image = studies.flatMap(study=>study.frames).map(({src,alt,width,height})=>{
+    if (!/^\/photography\/[a-z0-9-]+\.(?:jpg|webp|avif)$/.test(src)) throw Error('Invalid photography asset ' + src)
+    copyFileSync(join(contentDir,src),join(outDir,src))
+    return {'@type':'ImageObject',contentUrl:ORIGIN + src,description:alt,width,height,creator:{'@id':PERSON_ID}}
+  })
+  publish({route:'/photography/',title:'Photography',type:'ImageGallery',
+    description:'Photographs by Nik Patel, with field notes on light, distance and time.',
+    body:'<h1>Photography</h1>' + gallery.html,
+    md:'# Photography\n\n' + gallery.md.replaceAll('](/photography/','](' + ORIGIN + '/photography/'),
+    data:{image}})
   const work = read('work')
   publish({route:'/work/',title:'Work',description:firstLine(work),body:renderMarkdown(work),md:work})
   publish({route:'/contact/',title:'Contact',description:'Email Nik Patel or find him on LinkedIn, X and GitHub.',type:'ContactPage',body:'<h1>Contact</h1>' + details,md:contact})

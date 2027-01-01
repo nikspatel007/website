@@ -14,11 +14,21 @@ In the signed edition, the handwritten name forms part of the kite string. The m
 
 Keep the name and introduction close. Leave a larger gap below the illustration. The breeze repeats at irregular intervals of 20 to 40 seconds.
 
+Contact opens and closes instantly. Keep the address one tap away.
+
+[Short films](/design/motion/) shows how a thread connects two places in *Patang* and why *The Next Beat* stays in the room after a Garba turn. Both are approved references for writing and direction. Read each cut by time or use the prompts to start a new story.
+
+[Film placement](/design/motion/#placement) uses A · Compact in collections and B · Full frame in individual stories. The same still waits for the reader to press Play.
+
+[A closer look](/design/motion/#study) is a separate illustration study under review.
+
 ## Icons
 
 The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail. The dot from the eye seals the letter.
 
-Try “camera”, “dance” or “perspective”. Open a drawing to choose a color. Copy or save the SVG with that color, or choose “Follow text” so it inherits the surrounding ink.
+Every icon carries the red dot from the handwritten i. It becomes the dancer’s head in Garba, the knot on the kite or the start of the arrow in Share. On a social link, the dot anchors the arrow beside the logo. Keep the rest in ink.
+
+Try “camera”, “dance” or “perspective”. Open an icon to copy or save it with Red detail. Choose Follow text for a single color that inherits the surrounding ink.
 
 <!-- specimen icons -->
 
@@ -70,6 +80,20 @@ Use the heading “Through my lens”. Give each idea a title and the detail tha
 ### Pursuits
 
 Show what Nik keeps working on and link to longer stories. Give each pursuit a stable address as it evolves.
+
+## Photography
+
+**Field notes · approved.** Tell the story first. Choose one detail a reader can see or something the photographer remembers. Offer Technique underneath when a verified choice helps explain the picture.
+
+**Pairing frames.** Start with one frame. Add a second when you can name what it changes. A wide photograph of a Garba circle shows the formation. A closer view of the feet can show how a dancer enters it.
+
+See the [photographs](https://nik-patel.com/photography/) or try the pattern here with two views of the kite illustration. Open Field note to see what changes, then Technique to see how.
+
+<!-- specimen photography -->
+
+Keep each picture whole. Place the drawing beside the title and leave the pictures clear. Use the dot to point out a light source, a distant figure, the center of a star trail or a subject within a single frame. Omit the mark when it adds no clue.
+
+Keep both pictures visible in reading order. Let the reader scroll through a whole collection, including when scripts are off. Never invent the photographer’s intent.
 
 ## Standards
 

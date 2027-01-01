@@ -8,6 +8,12 @@
 - Historical article references: `content/writing/archive.json`. Mark a link verified only after checking the original URL. Unverified archive links are never promoted as locally published articles.
 - Use the shared components in `design-system/src/` and styles in `design-system/public/`. Run `npm run content:build` after changes. The generator owns `src/pages/personal/home.html`. The public build includes the small web signature. Keep its master, sample copy, experiments and private preview links out of the release.
 
+## Publish photographs
+
+[Pursuits](content/pursuits/photography.md) links to [Photography](https://nik-patel.com/photography/). The gallery uses the order in `content/photography.json`. Group related frames deliberately. Set `collection` to true for independent pictures. Keep the subject, alt text and original aspect ratio of each frame. Use a short `note` for the story and an optional `technique` for verified details. The gallery, Markdown and discovery metadata come from this single list.
+
+Only commit approved web copies. Remove embedded location, device and personal metadata before adding a photograph. Put each web copy in `content/photography/` and set its public `src` to `/photography/filename.jpg`. Keep private sources outside Git. The builder copies only listed images. Test from Pursuits with scripts on and off and scroll to the last frame on a narrow screen.
+
 ## Publish an article
 
 1. Create one Markdown file: `npm run new:post -- descriptive-slug`. Or copy `content/post-template.md`.
@@ -39,6 +45,7 @@ Every local article is present as **server-delivered static HTML** at `/writing/
 | `/writing/index.md` | Markdown writing index |
 | `/llms.txt` | Agent-friendly entry points and published article URLs |
 | `/lens/`, `/pursuits/` | Collections with per-entry anchors and `<slug>.md` files |
+| `/photography/` | Photographs, field notes, ImageGallery metadata and portable `index.md` |
 | `/work/`, `/contact/` | Standalone pages with matching `index.md` |
 | `/llms-full.txt` | Markdown profile, public sections and all locally published articles |
 | `/content.json` | Structured article title, summary, dates, tags, author, canonical and Markdown URLs, and recommended citation |

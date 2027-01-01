@@ -1,0 +1,23 @@
+{
+  "name": "nik-patel-films",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "@fontsource-variable/newsreader": "6.0.3",
+    "@remotion/cli": "4.0.553",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553",
+    "three": "0.188.0"
+  },
+  "description": "Patang • an original short film for Nik Patel’s personal design system",
+  "scripts": {
+    "studio": "node prepare.mjs && remotion studio src/index.jsx",
+    "still": "node prepare.mjs && remotion still src/index.jsx Patang out/poster.png --frame=396 --gl=swangle --overwrite",
+    "proof": "node prepare.mjs && remotion render src/index.jsx Proof out/proof --sequence --image-format=png --gl=swangle --concurrency=2 --overwrite",
+    "render": "node prepare.mjs && remotion render src/index.jsx Patang out/Patang-silent.mp4 --gl=swangle --codec=h264 --crf=15 --jpeg-quality=98 --concurrency=3 --timeout=90000 --overwrite",
+    "render:scored": "node prepare.mjs && remotion render src/index.jsx Patang out/Patang.mp4 --props=scored.json --audio-codec=aac --audio-bitrate=256k --gl=swangle --codec=h264 --crf=15 --jpeg-quality=98 --concurrency=3 --timeout=90000 --overwrite",
+    "test": "node --test test/*.test.mjs"
+  }
+}

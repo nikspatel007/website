@@ -5,6 +5,7 @@ import {runInNewContext} from 'node:vm'
 import {tokens} from './design/tokens.mjs'
 import {contactComponent} from './design/contact.mjs'
 import {renderWriting} from './design/study.mjs'
+import {photoGallery} from './design/photography.mjs'
 import {catalog,icon,names} from './design/icons.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync,readdirSync} from 'node:fs'
@@ -45,7 +46,7 @@ test('Openings skip media, code blocks and links while keeping readable text',()
   assert.equal(htmlText('A &amp; B < C & D'),'A &amp; B &lt; C &amp; D')
   assert.equal(markdownText('[literal](link)'), '\\[literal\\](link)')
 })
-test('Red details stay scoped to mobile navigation and feedback stays legible on white',()=>{
+test('Kite red stays legible on white, with a brighter detail for the dark viewer',()=>{
   const styles=read('design/tokens.css')+read('style.css')
   const token=name=>styles.match(new RegExp('--'+name+':#([a-f0-9]+)'))[1]
   function luminance(hex){
@@ -56,6 +57,8 @@ test('Red details stay scoped to mobile navigation and feedback stays legible on
   }
   const contrast=(luminance(token('paper'))+.05)/(luminance(token('interaction'))+.05)
   assert.ok(contrast>=4.5)
+  assert.ok((luminance(token('red-on-dark'))+.05)/(luminance('0b0b0c')+.05)>=4.5)
+  assert.ok(read('photography.css').includes('.photo-viewer .icon [data-detail]{color:var(--red-on-dark)}'))
   for(const sheet of [styles,read('guide.css'),read('study.css'),read('entry.css'),read('navigation.css')]){
     for(const [,selectors,rule] of sheet.matchAll(/([^{}]+)\{([^{}]+)\}/g)){
       if(!rule.includes('var(--interaction)'))continue
@@ -287,7 +290,7 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/navigation/index.html','design/reading/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reading/index.html'])
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path
@@ -349,6 +352,63 @@ test('The icon catalog exposes every drawing, control and social logo once',()=>
   assert.ok(read('studies/lens.svg').includes(icon('lens').match(/<path .*(?=<\/svg>)/)[0]))
   assert.ok(html.includes('src="/gallery.js"'))
   assert.ok(html.includes('href="#humanity"'))
+})
+
+test('The photo guide demonstrates story before technique using public artwork',()=>{
+  const html=read('design/index.html').split('id="photography">Photography</h2>')[1].split('</section>')[0]
+  const md=read('design/index.md').split('## Photography\n')[1].split('## Standards')[0]
+  assert.match(html,/Pairing frames/)
+  assert.ok(html.includes('href="https://nik-patel.com/photography/"'))
+  assert.ok(html.includes(icon('distance')))
+  assert.match(html,/<details class="photo-note"><summary[^>]*>Field note<\/summary>/)
+  assert.match(html,/<p>From the city[^<]*<\/p><details class="photo-technique"><summary aria-label="Technique for Distance">Technique<\/summary>/)
+  assert.doesNotMatch(html,/<details[^>]+ open/)
+  assert.equal(html.match(/<img /g).length,2)
+  assert.ok(html.indexOf('</details>')<html.indexOf('<img '))
+  assert.ok(html.indexOf('<img ')<html.indexOf('<dialog '))
+  assert.doesNotMatch(html,/<(?:img|div)[^>]* hidden/)
+  assert.match(md,/kite\.webp\)\n!\[.*kite-detail\.svg\)/)
+  assert.match(md,/\*\*Field note\*\* From the city[^\n]*\n\n\*\*Technique\*\* Both views/)
+  assert.doesNotMatch(md,/<(?:svg|dialog|details|img|button)/)
+  assert.equal(read('studies/kite-detail.svg').split('base64,')[1].split('"')[0],readFileSync('public/kite.webp').toString('base64'))
+})
+
+test('A story can stand alone and a technique always belongs to a story',()=>{
+  const study={title:'"Dusk"',frames:[{src:'/a.jpg',width:90,height:60,alt:'A tent'}]}
+  const note='A glow at the door.'
+  const story=photoGallery([{...study,note}])
+  assert.equal(story.html.match(/<details /g).length,1)
+  assert.doesNotMatch(story.md,/Technique/)
+  const technique='Light & shadow < 1 second'
+  const pair=photoGallery([{...study,note,technique}])
+  assert.match(pair.html,/aria-label="Technique for &quot;Dusk&quot;"/)
+  assert.match(pair.html,/Light &amp; shadow &lt; 1 second<\/p><\/details><\/details><div class="photo-row"/)
+  for(const bad of [{technique},{note,technique:' '},{note,technique:'A\nB'},{note,technique:42}])
+    assert.throws(()=>photoGallery([{...study,...bad}]),/Technique/)
+})
+
+test('Photographs keep reading order and intrinsic ratios with or without a drawing',()=>{
+  const frame={src:'/a.jpg',width:900,height:600,alt:'A "red" kite & its thread'}
+  const single=photoGallery([{title:'Sky',frames:[frame]}])
+  assert.match(single.html,/alt="A &quot;red&quot; kite &amp; its thread" width="900" height="600"/)
+  assert.doesNotMatch(single.html,/<details|icon drawing/)
+  const frames=[frame,{...frame,src:'/b.jpg',width:450},{...frame,src:'/c.jpg'}]
+  const group=photoGallery([{title:'Views',collection:true,frames}])
+  assert.deepEqual(Array.from(group.html.matchAll(/<img src="([^"]+)"/g),m=>m[1]),frames.map(f=>f.src))
+  assert.equal(group.md.split('\n\n![').length,4)
+  assert.match(group.html,/--columns:1.5fr 0.75fr/)
+  assert.equal(group.html.match(/class="photo-row"/g).length,2)
+  assert.throws(()=>photoGallery([{title:'Views',frames}]),/collection/)
+  for(const bad of [{alt:' '},{width:0},{height:NaN},{src:'//host/a.jpg'},{src:'/../private.jpg'}])
+    assert.throws(()=>photoGallery([{title:'View',frames:[{...frame,...bad}]}]))
+  assert.throws(()=>photoGallery([{title:'View',mark:'play',frames:[frame]}]),/editorial/)
+})
+
+test('Photo cues have distinct meanings from camera, duration and viewer controls',()=>{
+  for(const [term,name] of Object.entries({camera:'photography',duration:'time',light:'moonlight',scale:'distance',
+    'long exposure':'star-trails',viewfinder:'single-frame','previous photo':'previous','next photo':'next'})){
+    assert.deepEqual(findIcons(catalog,term).map(m=>m.name),[name])
+  }
 })
 
 test('An isolated Polished and Raw image pair is a progressive enhancement to Markdown',()=>{
@@ -626,20 +686,200 @@ test('Navigation uses four named links in the same order with optional visible l
   assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
   assert.ok(style.includes('a:focus-visible span{opacity:1}'))
 })
-test('All icons can inherit a color. Only the navigation drawings have a second color channel',()=>{
-  const drawings=[]
-  for(const {name,href} of catalog){
+test('Every drawing, control and service link has one red signature dot on the page, sheet and file',()=>{
+  const plate=readFileSync('drawings.svg','utf8')
+  for(const {name,href,grid} of catalog){
     const svg=read(href.slice(1))
-    assert.match(svg,/currentColor/)
-    assert.doesNotMatch(svg,/(?:stroke|fill|color)="#/i)
-    if(svg.includes('data-detail'))drawings.push(name)
+    assert.ok(svg.includes('color="'+tokens.colors.ink+'"'),name)
+    for(const version of [svg,icon(name)]){
+      assert.doesNotMatch(version,/(?:stroke|fill)="#/i)
+      assert.equal(version.split('data-detail=').length,2,name)
+      const detail=version.match(/<g data-detail="accent" color="(#[a-f0-9]+)"[^>]*>(.*?)<\/g>/)
+      assert.equal(detail?.[1],tokens.colors.interaction,name)
+      const dots=[...detail[2].matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)" fill="currentColor" stroke="none"\/>/g)]
+      assert.equal(dots.length,1,name)
+      const [x,y,r]=dots[0].slice(1).map(Number)
+      assert.ok(r>={48:1.9,24:1.7,16:1}[grid],name)
+      assert.ok([x,y].every(c=>c>=r && c+r<=grid),name)
+      assert.match(version.replace(detail[0],''),/<(?:path|circle|rect) /,name)
+    }
+    assert.ok(plate.includes(svg.slice(svg.indexOf('>')+1,svg.indexOf('</svg>'))),name)
   }
-  assert.deepEqual(drawings,['blog','lens','pursuits','contact'])
+  assert.equal(plate.split('data-detail=').length-1,catalog.length)
+  assert.ok(read('design/index.html').includes('value="detail" selected'))
+  assert.ok(read('style.css').includes('forced-colors:active'))
   assert.notEqual(icon('contact'),icon('mail'))
-  assert.doesNotMatch(icon('share'),/<circle/)
+  assert.match(icon('share'),/M8 9H5.75/)
+  assert.equal(icon('share').match(/<circle /g).length,1)
   assert.match(icon('share'),/M12 15.25V2/)
   const guide=read('design/index.html')
   for(const value of [tokens.colors.ink,tokens.colors.lake,tokens.colors.interaction,'custom','detail','inherit']){
     assert.ok(guide.includes('value="'+value+'"'))
   }
+})
+
+test('The outbound arrow stays separate from each original service logo',()=>{
+  for(const [name,file] of [['linkedin','linkedin'],['x','twitter-x'],['github','github']]){
+    const logo=readFileSync('src/design/brands/'+file+'.svg','utf8').match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1].trim()
+    assert.ok(icon(name).includes(logo+'</g><g data-detail='))
+  }
+})
+
+test('Contact opens and dismisses in the same event without timing the panel',()=>{
+  const events={}
+  const trigger={setAttribute(){},addEventListener(_,f){events.open=f}}
+  let visible=false,prevented=false
+  const panel={id:'contact',showModal(){visible=true},close(){visible=false},addEventListener(_,f){events.dismiss=f}}
+  runInNewContext(read('contact.js'),{document:{
+    querySelector:()=>panel,querySelectorAll:key=>key.startsWith('nav ')?[trigger]:[]
+  }})
+  events.open({metaKey:true})
+  assert.equal(visible,false)
+  events.open({preventDefault(){prevented=true}})
+  assert.ok(visible&&prevented)
+  events.dismiss({target:panel})
+  assert.equal(visible,false)
+  assert.doesNotMatch(read('style.css'),/(?:#contact|\.contact-sheet)(?:::[\w-]+|\[open\])?\s*\{[^}]*\b(?:animation|transition)\s*:\s*(?!none)/)
+  assert.match(read('design/index.md'),/Open and close instantly/)
+})
+
+test('Both approved films share timed direction in HTML and Markdown without embedding private media',async()=>{
+  const {films,briefs,second}=await import('./design/film-guide.mjs')
+  const html=read('design/motion/index.html'),md=read('design/motion/index.md')
+  const guide=read('design/index.md')
+  assert.deepEqual(films.map(f=>[f.title,f.frames/f.rate]),[['Patang',18],['The Next Beat',21]])
+  for(const [i,film] of films.entries()){
+    const {title,rate,frames,line,beats}=film
+    const original=readFileSync(i?'../content/pursuits/garba.md':'../content/roots.md','utf8')
+    assert.ok(original.toLowerCase().includes(line.toLowerCase()))
+    assert.ok(guide.includes(title))
+    assert.equal(beats[0][0],0)
+    for(const [j,[start,label,action]] of beats.entries()){
+      assert.ok(Number.isInteger(start)&&start<(beats[j+1]?.[0]??frames))
+      for(const text of [second(start,rate),label,action,line,title]){
+        assert.ok(md.includes(text)&&html.includes(text),text)
+      }
+    }
+    assert.ok(html.includes('for '+title+'</span></summary>'))
+  }
+  for(const [label,copy] of briefs){
+    for(const text of [label,copy])assert.ok(md.includes(text)&&html.includes(text))
+  }
+  assert.ok(html.includes('<details class="new-film">'))
+  assert.ok(html.includes('id="study">A closer look</h2><p class="subtitle">Illustration study · Under review'))
+  assert.ok(guide.includes('Approved decisions')&&guide.includes('**Short films.**'))
+  assert.doesNotMatch(html+md,/<video|data:video|\.(mp4|mov|wav|zip)\b|file:\/\/|\/mnt\//i)
+})
+
+test('Collection and story previews preserve the same public destination and credit',async()=>{
+  const {filmPreview}=await import('./design/film-preview.mjs')
+  const html=read('design/motion/index.html'),md=read('design/motion/index.md')
+  const links=Array.from(html.matchAll(/<a class="film-preview" data-context="(\w+)" href="#study">([\s\S]+?)<\/a>/g))
+  assert.deepEqual(links.map(m=>m[1]),['collection','story'])
+  assert.equal(links[0][2],links[1][2])
+  assert.match(links[0][2],/src="\/kite\.webp" alt=""/)
+  assert.match(links[0][2],/Illustration study · 19 s/)
+  assert.ok(md.includes('[A closer look](/design/motion/#study) · Illustration study · 19 s'))
+  for(const label of ['A · Compact','B · Full frame']){
+    for(const guide of [html,md,read('design/index.md')])assert.ok(guide.includes(label))
+  }
+  const source={title:'A < B',credit:'Lee & Jo',poster:'/still.jpg',href:'/writing/example/',seconds:18}
+  const cover=filmPreview(source,'story')
+  assert.ok(cover.includes('A &lt; B')&&cover.includes('Lee &amp; Jo'))
+  assert.throws(()=>filmPreview(source,'other'))
+  for(const override of [{title:''},{credit:''},{seconds:0},{href:'//example.com'},{poster:'../private.png'}]){
+    assert.throws(()=>filmPreview({...source,...override},'collection'))
+  }
+})
+
+test('The film is optional, described in Markdown and isolated from ordinary reading',async()=>{
+  const page=read('design/motion/index.html'),md=read('design/motion/index.md')
+  const {frameAt,shots}=await import('../public/motion-study.js')
+  assert.deepEqual(Array.from(page.matchAll(/data-jump="([^"]+)"/g),m=>m[1]),shots.map(s=>s.name))
+  const layers=Array.from(page.matchAll(/data-layer="([^"]+)"/g),m=>m[1])
+  assert.deepEqual(layers.sort(),Object.keys(frameAt(0)).sort())
+  for(const name of ['kite.webp','studies/lens.svg','studies/lens-draft.svg','lumen-strawberry.png']){
+    assert.ok(page.includes('href="/'+name+'"')&&existsSync('dist/'+name))
+  }
+  for(const line of ['I want a quiet page.','an illustrative sketch','It never mentioned the blue loop.']){
+    assert.ok(page.includes(line)&&md.includes(line))
+  }
+  assert.doesNotMatch(md,/<(?:svg|button|script)/)
+  assert.match(page,/data-controls hidden/)
+  assert.match(page,/aria-label="Film position" type="range"/)
+  assert.ok(page.includes('href="/contact/"')&&page.includes('src="/motion-study.js"'))
+  assert.doesNotMatch(page,/<dialog|autofocus|autoplay|nik-ink|nik-signature/)
+  assert.doesNotMatch(read('motion-study.css'),/::backdrop|animation:|position:fixed|infinite/)
+  assert.ok(read('design/index.md').includes('](/design/motion/)'))
+  for(const path of paths)if(path!=='design/motion/index.html')assert.doesNotMatch(read(path),/motion-study\.(?:js|css)/)
+})
+
+test('The string meets the Lens horizon, polished precedes the sketch and the loop holds',async()=>{
+  const {frameAt,shots,duration}=await import('../public/motion-study.js')
+  assert.equal(frameAt(shots[0].still).skyline.opacity,1)
+  assert.equal(frameAt(5900).string.d,'M92 240C136 204.8 197.6 226.8 268 165.2')
+  const polished=frameAt(shots[1].still)
+  assert.equal(polished.plate.opacity,1)
+  assert.equal(polished.paper.width,0)
+  assert.equal(frameAt(8700).paper.width,360)
+  assert.equal(frameAt(11800).heart.opacity,1)
+  assert.equal(frameAt(shots[2].still).fruit.opacity,1)
+  assert.equal(frameAt(duration).ending.opacity,1)
+  assert.deepEqual(frameAt(duration-1300),frameAt(duration))
+  for(let t=0;t<=duration;t+=125){
+    for(const attrs of Object.values(frameAt(t))){
+      for(const value of Object.values(attrs))assert.doesNotMatch(String(value),/NaN|undefined|Infinity/)
+      if('opacity' in attrs)assert.ok(attrs.opacity>=0&&attrs.opacity<=1)
+    }
+  }
+})
+
+test('The reader controls play, pause, stills, reduced motion and replay',async()=>{
+  const {preview,frameAt,shots,duration}=await import('../public/motion-study.js')
+  const element=(data={})=>({dataset:data,addEventListener(key,fn){this[key]=fn},
+    setAttribute(key,val){this[key]=val},getAttribute(key){return this[key]}})
+  const doc=element(),media=element(),bar=element(),play=element(),label={},time={},note={}
+  const jumps=shots.map(s=>element({jump:s.name}))
+  const layers=Object.keys(frameAt(0)).map(layer=>element({layer}))
+  const controls={querySelectorAll:()=>jumps,querySelector:key=>({'[data-play]':play,'input':bar,'time':time})[key]}
+  play.querySelector=()=>label
+  let tick=null
+  const win={matchMedia:()=>media,requestAnimationFrame(next){tick=next;return 0},cancelAnimationFrame(){tick=null}}
+  const step=ms=>{const run=tick;tick=null;run(ms)}
+  media.matches=false
+  preview({ownerDocument:doc,querySelector:key=>key==='[data-controls]'?controls:note,querySelectorAll:()=>layers},win)
+  assert.equal(tick,null)
+  assert.equal(bar.value,0)
+  play.click();step(0);step(600)
+  assert.equal(label.textContent,'Pause')
+  play.click()
+  assert.equal(tick,null)
+  play.click();step(900);step(1300)
+  assert.equal(bar.value,1000)
+  doc.keydown({key:'Escape'})
+  assert.equal(tick,null)
+  play.click();bar.value=2000;bar.input()
+  assert.equal(tick,null)
+  assert.equal(bar.value,2000)
+  play.click();media.matches=true;media.change()
+  assert.equal(tick,null)
+  assert.ok(play.hidden&&!note.hidden)
+  play.click()
+  assert.equal(tick,null)
+  jumps[1].click()
+  assert.equal(bar.value,shots[1].still)
+  assert.equal(jumps[1]['aria-current'],'true')
+  media.matches=false;media.change();play.click()
+  doc.hidden=true;doc.visibilitychange()
+  doc.hidden=false;doc.visibilitychange()
+  assert.equal(tick,null)
+  play.click();step(0);step(duration)
+  assert.equal(label.textContent,'Replay')
+  assert.equal(tick,null)
+  play.click();step(0);step(270)
+  assert.equal(layers.find(l=>l.dataset.layer==='ending').opacity,.5)
+  step(1040)
+  assert.equal(bar.value,500)
+  bar.pointerdown()
+  assert.equal(tick,null)
 })

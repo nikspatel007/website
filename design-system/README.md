@@ -8,7 +8,8 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
-| [Icons](#icons) | Original editorial drawings, controls and service logos | Approved navigation and entry placement. Review new drawings individually |
+| [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
+| [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
@@ -41,6 +42,7 @@ The guide builds separately from the website. The [production generator](../scri
 | Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
 | Diagram reveal | [Markup and Markdown](src/design/study.mjs), [behavior](public/study.js) and [styles](public/study.css) |
 | Contact | [Markup](src/design/contact.mjs), [behavior](public/contact.js) and [published links](../content/profile.md) |
+| Personal films | [Story and direction](../.agents/skills/nik-patel-design/references/films.md), [timed examples](src/design/film-guide.mjs) and [Remotion project](films/README.md) |
 | Identity and motion | [Artwork placement](src/identity.mjs), [kite illustration](public/kite.webp) and [motion](public/kite-motion.js) |
 | Type, layout and feedback | [Shared styles](public/style.css) and [guide styles](public/guide.css) |
 | Checks | [Tests](src/design.test.mjs) |
@@ -91,7 +93,7 @@ Set “Nik Patel” in upright Newsreader as selectable text. Keep both words in
 
 ### Color · approved
 
-The resting homepage uses red for the kite and for four small details in the phone navigation. Artwork inside posts retains its original colors. Keep text, links, selected tabs and underlines neutral. Give links, icons and tabs a red accent on pointer hover or press. For keyboard navigation, use a visible red outline. Keep ordinary links underlined so readers can recognize them before interacting.
+The resting homepage uses red for the kite and one detail in every icon. Artwork inside posts retains its original colors. Keep text, links, selected tabs and underlines neutral. Give links, icons and tabs a red accent on pointer hover or press. For keyboard navigation, use a visible red outline. Keep ordinary links underlined so readers can recognize them before interacting.
 
 Edit [tokens.json](tokens.json) to change the shared values. The darker red keeps small text legible on white while the illustrated kite retains its watercolor tones.
 
@@ -100,7 +102,8 @@ Edit [tokens.json](tokens.json) to change the shared values. The darker red keep
 | `--paper` | `#FFFFFF` | Page background |
 | `--ink` | `#212224` | Name, navigation, selected tab and its underline |
 | `--muted` | `#616365` | Secondary labels, inactive tabs and footer links |
-| `--interaction` | `#B93223` | Hover, press, keyboard focus and mobile navigation details |
+| `--interaction` | `#B93223` | Hover, press, keyboard focus and icon details |
+| `--red-on-dark` | `#FF796B` | Icon details in the dark photo viewer |
 
 On touchscreens use the press state. Limit hover color to devices with a fine pointer that supports hover. When focus leaves or the press ends, restore the resting colors. Preserve a selected tab’s underline until the selection changes.
 
@@ -118,7 +121,7 @@ Use the default spacing scale of 1. Values come from the home group in [tokens.j
 
 The landscape rule takes precedence when both conditions apply.
 
-### Motion · approved
+### Kite motion · approved
 
 Give the kite an irregular breeze every 20–40 seconds. Keep the signature, skyline, water and typography still. Let the string follow the kite.
 
@@ -130,6 +133,45 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 - Keep the picture and motion control independent. Replaying a breeze resets the timer so the animations never overlap.
 - With reduced motion enabled, show the still illustration and hide the motion control.
 - Cancel animation and timers in background tabs. When the page becomes visible, wait a fresh interval. Preserve a manual pause.
+
+### Contact · approved
+
+Open and close Contact instantly. The reader can reach the email address on the same tap. Preserve Escape, focus return and the standalone Contact page. Keep the link feedback time separate from the time it takes to open the panel.
+
+### Short films · approved direction
+
+[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, a teacher lets us watch the turn before telling us what he watches next. The two films share a way of looking. Each finds its own image, rhythm and ending.
+
+Use the [story and direction guide](../.agents/skills/nik-patel-design/references/films.md) to carry this approach into an essay, a technical demonstration or another film. In each case, begin with the evidence. What changes for the viewer if the shot lasts another second?
+
+The [cut notes](src/design/film-guide.mjs) supply both HTML and Markdown. Each segment in the timing strip is proportional to the time spent on that part of the story. Expand **Read the cut** for the sequence or **Start another story** for reusable prompts. The timing of [Patang](films/README.md) comes directly from the Remotion edit. Keep these timings local to the films.
+
+Approval covers storytelling and direction. Keep private footage, portraits and mixes outside the public project. Placement inside My roots remains an option for a separate release decision. Keep the homepage breeze, instant Contact and ordinary reading surfaces unchanged.
+
+### Film placement · approved
+
+Open **Film placement** in the [motion guide](http://127.0.0.1:4174/design/motion/#placement). Both examples use the same public illustration and link to the same study. Compare how much room the next entry has.
+
+- **A · Compact** belongs in collections. Put a small still beside the play mark, title, credit and running time. The entire row is one link.
+- **B · Full frame** belongs in individual stories. Use the reading column at the poster’s natural ratio. Protect the subject when placing the title and play mark.
+
+The [preview component](src/design/film-preview.mjs) takes a public poster, destination, title, credit and duration. Choose the layout with `collection` or `story`. Use a cover with space along the bottom edge. The [guide styles](public/motion-study.css) and [example player](public/motion-study.js) stay out of ordinary pages. Link to a readable fallback and preserve the source link in Markdown.
+
+### Cinematic illustration · proposal
+
+Watch [A closer look](http://127.0.0.1:4174/design/motion/#study). This 19-second study brings three examples together to review their visual language. In a story, choose the one shot that serves the subject. Leave the surrounding page still.
+
+| If the reader would benefit from seeing… | Try | Example |
+| --- | --- | --- |
+| Where a detail belongs | Begin close, then widen the frame. | Chicago appears at the other end of the kite string. The homepage keeps its fixed view. |
+| How a choice was made | Align one feature across both views. Show the finished diagram first. | The string becomes the Lens horizon. A drawing study reveals the discarded flat eye. Keep the Raw button independent of playback. |
+| What was overlooked | Give the viewer time to look, then move closer and hold. | Let the strawberry read clearly before framing the loop above its leaves. Use Lumen’s published images without inventing sketches between them. |
+
+**Authoring.** Describe the final observation in one sentence. If one well-framed still already makes it clear, use that. Choose one point of attention, a readable starting frame, one camera move and an ending that holds. Use quiet cuts or a shared shape to join shots. Set the pace from the time it takes to read or notice the change. Keep the words of the article selectable and copyable. Keep sound optional. This example is silent.
+
+**Implementation.** The [example and transcript](src/design/motion.mjs) share artwork with the guide. [The score and player](public/motion-study.js) give each shot a start time and a representative still. The timings belong to this film. Keep the existing kite timing and shared UI tokens independent. Use one requestAnimationFrame clock and update existing SVG layers. A time on the timeline should give the same image during play, pause and scrubbing.
+
+**Review.** Check an ordinary phone first. Start only on Play. Pause on Escape or when the document is hidden. Keep the reader in control of scrolling. No automatic loop, full-screen flash or delay before reading. With reduced motion, offer chapter stills and manual seeking only. Without scripts, show the opening image, shot descriptions and source link in the normal page flow. Keep films outside the production build until approved individually.
 
 ## Mobile navigation
 
@@ -145,9 +187,9 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 
 ## Icons
 
-**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. The dot from the handwritten i becomes a focal point. Use it where it says something, such as the pupil in Lens or the dancer’s head in Garba.
+**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. Give the dot from the handwritten i a job in every icon. It becomes the pupil in Lens, the dancer’s head in Garba or the knot in Kite.
 
-![Original section, subject, writing and personal drawings](drawings.svg)
+![Editorial drawings, controls and service links with red details](drawings.svg)
 
 **Placement.** Use the four drawings for mobile navigation. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
 
@@ -155,13 +197,13 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 | --- | --- | --- |
 | Editorial drawings | 48-unit grid, rounded ends, 1.85 contour, 1.16 detail. Use the surrounding ink color. | 28 and 48 px in the gallery, then at the size of the actual title |
 | Controls | 24-unit grid, 1.75 stroke. Keep details legible and shapes familiar. | 20 px Contact, 18 px reading actions, 16 px breeze |
-| Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. | 20 px |
+| Service logos | Retain original proportions and the [license](public/credits.txt). Only these marks come from Bootstrap Icons. Add the red outward arrow beside the logo. | 28 px including the arrow |
 
 **Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
 
-**Color.** The gallery can copy or save the selected SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
+**Color · approved.** Every inline icon and standalone file includes exactly one kite-red dot by default. The stroke it anchors can share its color. Keep the rest in the surrounding ink on the page and use Ink in standalone files. The gallery can also copy or save a single-color SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
 
-For the four section drawings, “Red detail” applies a second color only to the pen stroke, pupil, trail or seal. The gallery reads the same `data-detail` group used by the navigation. The phone layout uses these details by default. Keep the desktop links in ink. The color controls belong to the guide.
+Place a single `dot()` inside `detail()`. The light inside a tent, the start of the Share arrow and the center of the copied sheet each give it a purpose. On service links, use the dot at the base of the separate outward arrow. The shape must still read in one color. The gallery and downloads share the same SVG paths. Keep the color controls in the guide.
 
 **Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
 
@@ -189,6 +231,25 @@ node design-system/src/find-icon.mjs --list
 Include the placement, closest alternative and reason for a new drawing in the review. Record a recurring gap there even when the best answer today is text. Keep review tied to the work, with no scheduled quota.
 
 For a new editorial mark, add one named entry to [drawings.mjs](src/design/drawings.mjs). Run `node design-system/src/plate.mjs` from the repository root and `npm test --prefix design-system`. The build updates the gallery, download, index and Markdown together. Follow the [drawing and review instructions](../.agents/skills/nik-patel-design/references/icons.md) for the visual checks.
+
+## Photography
+
+[Photography](https://nik-patel.com/photography/) opens from Pursuits. [Try the pattern](http://127.0.0.1:4174/design/#photography) with two views of the public kite illustration. Start with the strongest frame. Before adding another, finish the sentence “The second picture lets me see …” Keep just one if the answer repeats the first.
+
+| Use | Example | Choose it when |
+| --- | --- | --- |
+| Single frame | A portrait in Pursuits | The person or action already reads clearly. |
+| Pair | A Garba circle beside a close view of the footwork | One frame establishes the formation and the other explains a step. |
+| Collection | Independent photographs in a travel essay | There is a reason to browse the full set. Never infer a story from two adjacent uploads. |
+| Field note | A light that reappears in two pictures | Tell the story first. Keep essential context visible and give each image its own description. |
+
+**Field notes · approved.** Open Field note for the story. Start with one detail in the photograph or a memory Nik has shared. Let readers open Technique underneath if a verified choice explains what they see. A shutter speed can explain a trail of light. Skip settings that add nothing. Leave private metadata out of published examples.
+
+Use [photoGallery](src/design/photography.mjs) with [photography.css](public/photography.css). [photography.js](public/photography.js) adds enlargement and keyboard navigation. Each study takes a title, one or two frames and optional `mark` and `note`. An optional `technique` needs a `note`. Set `collection: true` for independent frames. Give each frame a local `src`, descriptive `alt`, `width` and `height`. Use the returned `html` and `md` together. Keep the original order, ratios and descriptions. Native disclosures keep the story and technique optional. In Markdown, put both under the images in the same order. Test every picture by scrolling with scripts off.
+
+The dot from the signature has a job in each drawing. In `moonlight` it lights the tent. In `distance` it puts a person on the horizon. In `star-trails` it locates the center of rotation. In `single-frame` it picks out one subject. Use `photography` for the pursuit and `time` for a clock. A new album can use different subjects or plain type. Keep the pictures free of overlays.
+
+Use approved web copies for publication. Keep private albums, source files, embedded location data and unapproved personal stories out of the repository.
 
 ## Humanity
 

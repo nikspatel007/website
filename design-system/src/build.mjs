@@ -1,3 +1,4 @@
+import {motionStudy} from './design/motion.mjs'
 import {contactMarkdown} from './design/profile.mjs'
 import {destinationLinks,navigationRoute} from './design/navigation.mjs'
 import {renderSkyline} from './identity.mjs'
@@ -20,9 +21,10 @@ const system=guide(read('content/design.md'),{details,nav,navMarkdown,decisions}
 
 rmSync('dist',{recursive:true,force:true})
 writeAssets()
-for (const asset of ['navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
+copyFileSync('../public/lumen-strawberry.png','dist/lumen-strawberry.png')
 const licenses=[read('public/credits.txt')]
 for(const [family,file] of [['newsreader','news'], ['dm-sans','sans']]){
   const root='node_modules/@fontsource-variable/'+family+'/'
@@ -47,6 +49,7 @@ function render(folder,title,body,md) {
     '<link rel="stylesheet" href="/style.css">',
     isStudy?'<link rel="stylesheet" href="/entry.css"><script type="module" src="/entry.js"></script>':'',
     isGuide?'<link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/study.css"><link rel="stylesheet" href="/navigation.css">':'',
+    isGuide?'<link rel="stylesheet" href="/photography.css"><script type="module" src="/photography.js"></script>':'',
     '</head><body class="interior'+(isGuide?' guide':isStudy?' reading-study':'')+'"><main class="reading">',
     '<header><a class="return" href="/design/">Nik Patel</a>'+
     (isStudy?'<a href="/design/#patterns">Design system</a>':'<a href="index.md">View Markdown</a>')+'</header>',
@@ -84,3 +87,4 @@ const review=readingList({title:'Through my lens',mark:'lens',items:examples,com
 render(reviewRoute.slice(1,-1),'Through my lens',review.html,review.md)
 render('contact','Contact','<h1>Contact</h1>'+details,contactMD)
 writeFileSync('dist/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Nik Patel</title><meta http-equiv="refresh" content="0;url=/design/"><a href="/design/">Design system</a></html>\n')
+motionStudy()
