@@ -18,7 +18,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
-| [Editorial voice](#editorial-voice) | Open directly in plain, precise English. | Opening and wording chosen |
+| [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen |
 
 ## Run the guide
 
@@ -386,9 +386,17 @@ Start with the thing Nik did, noticed or decided. Use familiar words. Keep the d
 
 In [Work](../content/work.md), “I let my AI agents book meetings with me” gives the reader a concrete example of permission. Later, “before an agent makes a promise on my behalf” tells the reader exactly when Nik wants a call. Both are direct.
 
-**Editing test.** Cut the introduction and read the sentence aloud. If a shorter version changes who is responsible, how certain Nik is or when a decision applies, restore the missing words. Check any new qualifier against the source.
+**Editing test.** Read the sentence aloud. If a shorter version changes who is responsible, how certain Nik is or when a decision applies, restore the missing words. Check any new qualifier against the source.
 
 Candor and understatement are options. Let Nik acknowledge his own part when it matters. A specific fact can carry confidence on its own. Skip the extra sentence explaining what readers should admire.
+
+### Sentence flow
+
+Nik often thinks aloud. Find the point he reached and arrange the details in the order a reader needs them. Remove false starts and repetitions. Keep an open question open when it matters to the story.
+
+Favor a complete sentence that carries the thought through without a pause. Try moving an opening condition after the main point or weaving it into the sentence. If the reader has to wait too long for the verb, give the context its own sentence. Keep commas where grammar or clarity calls for them.
+
+The [Garba example](content/design.md#sentence-flow) shows how the same observation can take two shapes. In the [Work example](../content/work.md), “I do want a call” is already a complete thought. The words that follow tell the reader when.
 
 ## Publishing and maintenance
 

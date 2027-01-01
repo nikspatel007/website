@@ -723,6 +723,18 @@ test('Editorial voice uses the same published Work excerpts in HTML and Markdown
   for(const page of [md,html])assert.ok(page.includes('https://nik-patel.com/work/'))
 })
 
+test('The voice guide keeps both Garba sentence structures intact in HTML and Markdown',()=>{
+  const source=readFileSync('../content/pursuits/garba.md','utf8')
+  assert.ok(source.includes('When I’m teaching a turn, I watch what happens on the next beat.'))
+  const md=read('design/index.md').split('### Sentence flow\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<h3>Sentence flow</h3>')[1].split('</section>')[0]
+  for(const example of [md,html]){
+    assert.ok(example.includes('https://nik-patel.com/pursuits/#garba'))
+    assert.match(example,/When Nik teaches Garba, he pays close attention to the first beat after a turn[.]/)
+    assert.match(example,/One thing Nik pays close attention to when teaching Garba is the first beat after a turn[.]/)
+  }
+})
+
 test('Guide and agent use the same approved decision list',()=>{
   const rules=readFileSync('../.agents/skills/nik-patel-design/references/decisions.md','utf8').trim()
   const skill=readFileSync('../.agents/skills/nik-patel-design/SKILL.md','utf8')

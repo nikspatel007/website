@@ -141,6 +141,22 @@ The opening of [Work](https://nik-patel.com/work/) tells us what the agents can 
 
 Candor and quiet confidence are optional. Sometimes it helps to say who held things up. Sometimes the decision itself says enough.
 
+### Sentence flow
+
+Start with the point Nik reached while thinking aloud. Arrange the details so a reader can follow the thought on the first pass.
+
+Compare two ways to describe what Nik notices when he teaches [Garba](https://nik-patel.com/pursuits/#garba).
+
+**Context first**
+
+When Nik teaches Garba, he pays close attention to the first beat after a turn.
+
+**Preferred phrasing**
+
+One thing Nik pays close attention to when teaching Garba is the first beat after a turn.
+
+The first sentence needs a comma after its opening clause. In the second sentence everything from “One thing” through “Garba” forms the subject. It connects directly to the verb “is.”
+
 ## Photography
 
 **Field notes · approved.** Tell the story first. Choose one detail a reader can see or something the photographer remembers. Offer Technique underneath when a verified choice helps explain the picture.
