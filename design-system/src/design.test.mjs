@@ -662,6 +662,34 @@ test('Contact opens and dismisses in the same event without timing the panel',()
   assert.match(read('design/index.md'),/Open and close instantly/)
 })
 
+test('Both approved films share timed direction in HTML and Markdown without embedding private media',async()=>{
+  const {films,briefs,second}=await import('./design/film-guide.mjs')
+  const html=read('design/motion/index.html'),md=read('design/motion/index.md')
+  const guide=read('design/index.md')
+  assert.deepEqual(films.map(f=>[f.title,f.frames/f.rate]),[['Patang',18],['The Next Beat',21]])
+  for(const [i,film] of films.entries()){
+    const {title,rate,frames,line,beats}=film
+    const original=readFileSync(i?'../content/pursuits/garba.md':'../content/roots.md','utf8')
+    assert.ok(original.toLowerCase().includes(line.toLowerCase()))
+    assert.ok(guide.includes(title))
+    assert.equal(beats[0][0],0)
+    for(const [j,[start,label,action]] of beats.entries()){
+      assert.ok(Number.isInteger(start)&&start<(beats[j+1]?.[0]??frames))
+      for(const text of [second(start,rate),label,action,line,title]){
+        assert.ok(md.includes(text)&&html.includes(text),text)
+      }
+    }
+    assert.ok(html.includes('for '+title+'</span></summary>'))
+  }
+  for(const [label,copy] of briefs){
+    for(const text of [label,copy])assert.ok(md.includes(text)&&html.includes(text))
+  }
+  assert.ok(html.includes('<details class="new-film">'))
+  assert.ok(html.includes('id="study">A closer look</h2><p class="subtitle">Illustration study · Under review'))
+  assert.ok(guide.includes('Approved decisions')&&guide.includes('**Short films.**'))
+  assert.doesNotMatch(html+md,/<video|data:video|\.(mp4|mov|wav|zip)\b|file:\/\/|\/mnt\//i)
+})
+
 test('The film is optional, described in Markdown and isolated from ordinary reading',async()=>{
   const page=read('design/motion/index.html'),md=read('design/motion/index.md')
   const {frameAt,shots}=await import('../public/motion-study.js')

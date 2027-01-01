@@ -2,6 +2,7 @@
 
 - **Identity.** Join the handwritten name to the kite string. Keep the skyline still. Use the small web signature on the homepage and at the end of essays. Keep the original private. Let the picture reveal My roots so visitors can choose when to read the story.
 - **Foundations.** Use upright Newsreader for names and headings, DM Sans for text and balanced spacing. Reserve red on the resting homepage for the kite and small details on mobile navigation icons. Respect reduced motion. The existing kite breeze lasts 4.6 seconds. Keep the rest of the page still.
+- **Short films.** Use *Patang* and *The Next Beat* as references for writing and direction. Start with one true detail. Let a change in the picture reveal what Nik notices. Stay for the consequence. Check the cut muted on a phone, then with sound. Get separate approval for publication and placement.
 - **Contact.** Open and close instantly. Keep the address immediately available and return keyboard focus on dismissal.
 - **Navigation.** Give Blog, Lens, Pursuits and Contact room for a single row of generous tap targets. At up to 40rem, show the pen, eye, trail and sealed letter. Reveal each name on focus, hover or press. On wider screens, show the words. Give the social links in Contact recognizable marks and accessible names. Leave the email address visible.
 - **Writing.** Let the first sentence introduce an essay. Sign it once at the end. Keep the words easy to copy as Markdown.

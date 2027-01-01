@@ -16,9 +16,9 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 Contact opens and closes instantly. Keep the address one tap away.
 
-[Watch A closer look](/design/motion/), a short study in cinematic illustration. A wide view establishes place. One continuous line connects an idea to its sketch. A close-up reveals a detail in the story. These examples are under review.
+[Short films](/design/motion/) shows how a thread connects two places in *Patang* and why *The Next Beat* stays in the room after a Garba turn. Both are approved references for writing and direction. Read each cut by time or use the prompts to start a new story.
 
-In a second study, *Patang*, a close view of a knot in bamboo opens into a view of Chicago across Lake Michigan. The line comes from My roots. The proposed film would play on request inside that story. The editable Remotion project lives in the repository under `design-system/films`.
+[A closer look](/design/motion/#study) is a separate illustration study under review.
 
 ## Icons
 

@@ -41,6 +41,7 @@ The guide builds separately from the website. The [production generator](../scri
 | Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
 | Diagram reveal | [Markup and Markdown](src/design/study.mjs), [behavior](public/study.js) and [styles](public/study.css) |
 | Contact | [Markup](src/design/contact.mjs), [behavior](public/contact.js) and [published links](../content/profile.md) |
+| Personal films | [Story and direction](../.agents/skills/nik-patel-design/references/films.md), [timed examples](src/design/film-guide.mjs) and [Remotion project](films/README.md) |
 | Identity and motion | [Artwork placement](src/identity.mjs), [kite illustration](public/kite.webp) and [motion](public/kite-motion.js) |
 | Type, layout and feedback | [Shared styles](public/style.css) and [guide styles](public/guide.css) |
 | Checks | [Tests](src/design.test.mjs) |
@@ -135,11 +136,19 @@ The homepage pattern starts with a gentle lift once the illustration loads. Each
 
 Open and close Contact instantly. The reader can reach the email address on the same tap. Preserve Escape, focus return and the standalone Contact page. Keep the link feedback time separate from the time it takes to open the panel.
 
+### Short films · approved direction
+
+[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, a teacher lets us watch the turn before telling us what he watches next. The two films share a way of looking. Each finds its own image, rhythm and ending.
+
+Use the [story and direction guide](../.agents/skills/nik-patel-design/references/films.md) to carry this approach into an essay, a technical demonstration or another film. In each case, begin with the evidence. What changes for the viewer if the shot lasts another second?
+
+The [cut notes](src/design/film-guide.mjs) supply both HTML and Markdown. Each segment in the timing strip is proportional to the time spent on that part of the story. Expand **Read the cut** for the sequence or **Start another story** for reusable prompts. The timing of [Patang](films/README.md) comes directly from the Remotion edit. Keep these timings local to the films.
+
+Approval covers storytelling and direction. Keep private footage, portraits and mixes outside the public project. Placement inside My roots remains an option for a separate release decision. Keep the homepage breeze, instant Contact and ordinary reading surfaces unchanged.
+
 ### Cinematic illustration · proposal
 
-Watch [A closer look](http://127.0.0.1:4174/design/motion/). This 19-second study brings three examples together to review their visual language. In a story, choose the one shot that serves the subject. Leave the surrounding page still.
-
-[Patang](films/README.md) is a second proposal. A wooden reel turns, a knot comes into focus and the view opens to a red kite over Lake Michigan. The story comes from [My roots](../content/roots.md). The standalone Remotion project uses Three.js for the paper, bamboo, camera and water. Its timed sound is optional. The proposed home for playback is inside My roots, after the visitor chooses the picture. Keep the homepage breeze and ordinary reading surfaces unchanged.
+Watch [A closer look](http://127.0.0.1:4174/design/motion/#study). This 19-second study brings three examples together to review their visual language. In a story, choose the one shot that serves the subject. Leave the surrounding page still.
 
 | If the reader would benefit from seeing… | Try | Example |
 | --- | --- | --- |

@@ -1,8 +1,8 @@
 # Patang
 
-A film study for Nik Patel’s **My roots**. The word *patang* names the kite. The wind tells us where it has gone.
+An approved film reference for Nik Patel’s **My roots**. The word *patang* names the kite. The wind tells us where it has gone.
 
-18 seconds · 1080 × 1350 · 24 fps · optional sound · under review
+18 seconds · 1080 × 1350 · 24 fps · optional sound · placement undecided
 
 ## Watch it without sound
 
@@ -48,8 +48,10 @@ Change cuts and text in [cut.mjs](src/cut.mjs). The camera and focus live in [st
 
 ## For the next film
 
+Read the [story and direction guide](../../.agents/skills/nik-patel-design/references/films.md) and compare [both approved cuts](../src/design/film-guide.mjs). The same attention to a physical detail can lead to very different films.
+
 Start with one true detail. Write down what a viewer can discover by watching it change. Borrow a technique from a reference, then find a reason for it in Nik’s material. Here, a macro view lets us see a knot that would disappear in a wide shot. A camera retreat gives the knot a place in the world.
 
 Choose the tool for the shot. Use Remotion to time a cut, sound and titles. Use 3D when light, tension or camera position matters. A real drawing or a recording can be the strongest source for a different story. Preserve the original when showing raw work.
 
-Review at phone size, muted first, then with sound. Inspect hard cuts one frame either side. Check the still, the words and the ending. If approved for the site, offer Play inside **My roots**, reached through the picture. Leave the homepage breeze alone. Provide a static alternative and readable text, with manual controls, no autoplay and no looping. Keep the renderer out of the page bundle.
+Review at phone size, muted first, then with sound. Inspect hard cuts one frame either side. Check the still, the words and the ending. One proposed placement is inside **My roots**, reached through the picture. Confirm placement and release before publishing. Leave the homepage breeze alone. Provide a static alternative and readable text, with manual controls, no autoplay and no looping. Keep the renderer out of the page bundle.
