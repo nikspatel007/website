@@ -79,8 +79,8 @@ export function decisionStudy(source){
   ]
   if(quotes.some(q=>!source.includes(q)))throw Error('Verify the selected quotations against Work')
   const examples=[
-    {key:'diagram',label:'A · Diagram',art:diagram(),quote:quotes[0],duration:4300},
-    {key:'illustration',label:'B · Illustration',art:illustration(),quote:quotes[1],duration:3400}
+    {key:'diagram',label:'Diagram',art:diagram(),quote:quotes[0],duration:4300},
+    {key:'illustration',label:'Illustration',art:illustration(),quote:quotes[1],duration:3400}
   ]
   const html=examples.map(({key,label,art,quote,duration})=>
     '<section class="example" data-example="'+key+'" data-duration="'+duration+'" aria-labelledby="label-'+key+'">'+

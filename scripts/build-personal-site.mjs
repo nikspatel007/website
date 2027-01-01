@@ -243,7 +243,7 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
   }
   for (const [folder,title,description] of [
     ['lens','Through my lens','How Nik Patel thinks about care, leadership, simplicity and the results of AI work.'],
-    ['pursuits','Pursuits','Work, tinkering, Lumen, Garba, running and photography.']
+    ['pursuits','Pursuits','Nik Patel’s work, tinkering, Lumen, Garba, running, photography, flying as a private pilot and DJing.']
   ]) {
     const route = '/' + folder + '/'
     const entries = entriesFrom(folder,contentDir).map(item => {

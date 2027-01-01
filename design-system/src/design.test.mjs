@@ -307,14 +307,19 @@ test('Guide and standalone contact links and anchors resolve locally',()=>{
   }
 })
 
-test('Both decision studies use real excerpts, still artwork and usable text without scripts',async()=>{
+test('Approved diagrams and illustrations answer different questions and work without scripts',async()=>{
   const {decisionStudy}=await import('./design/decision.mjs')
   const source=readFileSync('../content/work.md','utf8')
   const html=read('design/decisions/index.html')
   const md=read('design/decisions/index.md')
   const {examples}=decisionStudy(source)
   assert.ok(read('design/index.html').includes('href="/design/decisions/"'))
-  assert.equal(examples.length,2)
+  assert.deepEqual(examples.map(e=>e.label),['Diagram','Illustration'])
+  const guide=read('design/index.md')
+  assert.ok(guide.includes('**Diagrams and illustrations.**'))
+  assert.ok(guide.includes('Use both when they answer different questions.'))
+  assert.match(md,/## Diagram\n\nAn agent can run independent tasks/)
+  assert.match(md,/## Illustration\n\nA fountain pen/)
   for (const {art,quote} of examples){
     assert.ok(html.includes(art)&&html.includes(quote))
     assert.ok(source.includes(quote)&&md.includes('> '+quote))
@@ -440,6 +445,16 @@ test('Photographs keep reading order and intrinsic ratios with or without a draw
   for(const bad of [{alt:' '},{width:0},{height:NaN},{src:'//host/a.jpg'},{src:'/../private.jpg'}])
     assert.throws(()=>photoGallery([{title:'View',frames:[{...frame,...bad}]}]))
   assert.throws(()=>photoGallery([{title:'View',mark:'play',frames:[frame]}]),/editorial/)
+})
+
+test('Pilot and DJ searches find the corresponding Pursuits drawings',()=>{
+  for(const [term,key] of Object.entries({'private pilot':'flying',aviation:'flying',plane:'flying',
+    DJ:'djing',vinyl:'djing',turntable:'djing',mixing:'djing'})){
+    const hits=findIcons(catalog,term)
+    assert.deepEqual(hits.map(i=>i.name),[key])
+    assert.equal(hits[0].group,'Pursuits')
+    assert.equal(hits[0].grid,48)
+  }
 })
 
 test('Photo cues have distinct meanings from camera, duration and viewer controls',()=>{
