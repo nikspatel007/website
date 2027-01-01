@@ -730,6 +730,8 @@ test('The voice guide keeps both Garba sentence structures intact in HTML and Ma
   const html=read('design/index.html').split('<h3>Sentence flow</h3>')[1].split('</section>')[0]
   for(const example of [md,html]){
     assert.ok(example.includes('https://nik-patel.com/pursuits/#garba'))
+    assert.match(example,/Context first[\s\S]*Context woven in/)
+    assert.doesNotMatch(example,/Preferred phrasing/i)
     assert.match(example,/When Nik teaches Garba, he pays close attention to the first beat after a turn[.]/)
     assert.match(example,/One thing Nik pays close attention to when teaching Garba is the first beat after a turn[.]/)
   }

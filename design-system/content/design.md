@@ -143,7 +143,7 @@ Candor and quiet confidence are optional. Sometimes it helps to say who held thi
 
 ### Sentence flow
 
-Start with the point Nik reached while thinking aloud. Arrange the details so a reader can follow the thought on the first pass.
+Find the point Nik reached while thinking aloud. Keep the details that explain his reasoning. Write complete sentences that build on each other.
 
 Compare two ways to describe what Nik notices when he teaches [Garba](https://nik-patel.com/pursuits/#garba).
 
@@ -151,11 +151,15 @@ Compare two ways to describe what Nik notices when he teaches [Garba](https://ni
 
 When Nik teaches Garba, he pays close attention to the first beat after a turn.
 
-**Preferred phrasing**
+The opening clause tells the reader when this happens. The comma gives the reader a natural pause.
+
+**Context woven in**
 
 One thing Nik pays close attention to when teaching Garba is the first beat after a turn.
 
-The first sentence needs a comma after its opening clause. In the second sentence everything from “One thing” through “Garba” forms the subject. It connects directly to the verb “is.”
+Here the focus is on what Nik notices. The phrase ending in “Garba” leads straight into the verb “is.”
+
+Both versions fit. Choose the one that follows most naturally from the sentence before it.
 
 ## Photography
 

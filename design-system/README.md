@@ -392,11 +392,14 @@ Candor and understatement are options. Let Nik acknowledge his own part when it 
 
 ### Sentence flow
 
-Nik often thinks aloud. Find the point he reached and arrange the details in the order a reader needs them. Remove false starts and repetitions. Keep an open question open when it matters to the story.
+Nik often thinks aloud. Give the reader the considered version of his thought. Keep what he noticed, the reasons behind his decision and any uncertainty that still matters. Remove false starts and repeated explanations. Read each sentence with the one before it to check that the connection is clear.
 
-Favor a complete sentence that carries the thought through without a pause. Try moving an opening condition after the main point or weaving it into the sentence. If the reader has to wait too long for the verb, give the context its own sentence. Keep commas where grammar or clarity calls for them.
+Both [Garba examples](content/design.md#sentence-flow) fit his voice. Choose by what the reader needs first.
 
-The [Garba example](content/design.md#sentence-flow) shows how the same observation can take two shapes. In the [Work example](../content/work.md), “I do want a call” is already a complete thought. The words that follow tell the reader when.
+- **Context first.** A short opening clause such as “When Nik teaches Garba” sets the scene. Keep the comma that closes it.
+- **Context woven in.** Lead with what Nik pays attention to when the reader already knows the setting. Let the observation unfold in one continuous sentence.
+
+When a sentence feels crowded, move a condition or give it a sentence of its own. Keep punctuation that helps the reader follow the thought.
 
 ## Publishing and maintenance
 
