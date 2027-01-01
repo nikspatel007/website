@@ -1,8 +1,9 @@
-import {copyFileSync, mkdirSync, writeFileSync} from 'node:fs'
+import {copyFileSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {marked} from 'marked'
 import {tokens,tokenCSS} from './tokens.mjs'
 import {catalog,icon} from './icons.mjs'
 import {gallery,lensStudy} from './gallery.mjs'
+import {photoGallery} from './photography.mjs'
 import {renderWriting} from './study.mjs'
 import {renderSkyline} from '../identity.mjs'
 import {breezeMs} from '../../public/kite-motion.js'
@@ -26,6 +27,12 @@ export function writeAssets(){
   for (const {name,href} of catalog)writeFileSync('dist'+href,icon(name,{file:true})+'\n')
   mkdirSync('dist/studies',{recursive:true})
   writeFileSync('dist/studies/lens.svg',lensStudy())
+  // The public example shows the construction of an existing illustration.
+  // Keep the detail local so its Markdown image works outside the guide.
+  const kite=readFileSync('public/kite.webp').toString('base64')
+  writeFileSync('dist/studies/kite-detail.svg',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="829 201 375 250" width="990" height="660">'+
+    '<title>The curved spar across the kite</title><image width="1536" height="1024" href="data:image/webp;base64,'+kite+'"/></svg>')
 }
 
 // Paired HTML and plain Markdown keep the guide usable without any artwork.
@@ -41,7 +48,16 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     'Use words on wide screens. At 40rem and below, use four drawings with a small red detail. Keep each link’s name available to assistive technology.',
     'Each breeze lasts '+breezeMs/1000+' seconds. Keep the skyline, signature and text still.'
   ].map(line=>'- '+line).join('\n')
+  const photography=photoGallery([{
+    title:'Distance',mark:'distance',
+    frames:[
+      {src:'/kite.webp',width:1536,height:1024,alt:'A long thread connects a red kite to the Chicago skyline.'},
+      {src:'/studies/kite-detail.svg',width:990,height:660,alt:'A bowed spar stretches between the corners of the paper kite.'}
+    ],
+    note:'From the city, the kite reads as a red diamond. Up close, the curve of the spar shows how the paper holds its shape.'
+  }],{level:3})
   const specimens={
+    photography:[photography.html,photography.md],
     decisions:['<details id="decisions" class="assets specs"><summary>'+decisionTitle.slice(2)+'</summary>'+marked.parse(rules.join('\n'))+'</details>', '##'+decisions],
     type:[typeSample,'Newsreader for names and headings. DM Sans for navigation and body text.'],
     specs:['<details class="assets specs"><summary>Type, spacing and motion</summary>'+marked.parse(specs)+'</details>',specs],

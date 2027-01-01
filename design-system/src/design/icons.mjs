@@ -16,6 +16,8 @@ const groups={
     copy:['Copy','<rect x="8.5" y="8.5" width="12.5" height="13" rx="2.25"/><path d="M15.5 5V4.75a2.25 2.25 0 0 0-2.25-2.25h-8A2.25 2.25 0 0 0 3 4.75v8A2.25 2.25 0 0 0 5.25 15H5.5"/>', ['clipboard','copy address','copy markdown','copy svg']],
     check:['Copied','<path d="m3.5 12 5.6 5.6Q14 11 21 6"/>', ['confirmation','success','checkmark']],
     close:['Close','<path d="m5 5 14 14M5 19 19 5"/>', ['dismiss','cancel']],
+    previous:['Previous','<path d="M20.5 12H3.75M10.75 5l-7 7 7 7"/>', ['previous photo','arrow left']],
+    next:['Next','<path d="M3.5 12h16.75M13.25 5l7 7-7 7"/>', ['next photo','arrow right']],
     play:['Play','<path d="M6.5 4.5a1 1 0 0 1 1.5-.85l12 7.5a1 1 0 0 1 0 1.7l-12 7.5a1 1 0 0 1-1.5-.85z"/>', ['replay','resume','start']],
     pause:['Pause','<path d="M7.5 4v16m9-16v16"/>', ['hold']]
   },

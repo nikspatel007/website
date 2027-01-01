@@ -9,6 +9,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
 | [Icons](#icons) | Original editorial drawings, controls and service logos | Approved navigation and entry placement. Review new drawings individually |
+| [Photography](#photography) | Single frames, pairs, collections and optional field notes | Proposal in the guide |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
@@ -229,6 +230,23 @@ node design-system/src/find-icon.mjs --list
 Include the placement, closest alternative and reason for a new drawing in the review. Record a recurring gap there even when the best answer today is text. Keep review tied to the work, with no scheduled quota.
 
 For a new editorial mark, add one named entry to [drawings.mjs](src/design/drawings.mjs). Run `node design-system/src/plate.mjs` from the repository root and `npm test --prefix design-system`. The build updates the gallery, download, index and Markdown together. Follow the [drawing and review instructions](../.agents/skills/nik-patel-design/references/icons.md) for the visual checks.
+
+## Photography
+
+[Try the proposal](http://127.0.0.1:4174/design/#photography) with two views of the public kite illustration. Start with the strongest frame. Before adding another, finish the sentence “The second picture lets me see …” Keep just one if the answer repeats the first.
+
+| Use | Example | Choose it when |
+| --- | --- | --- |
+| Single frame | A portrait in Pursuits | The person or action already reads clearly. |
+| Pair | A Garba circle beside a close view of the footwork | One frame establishes the formation and the other explains a step. |
+| Collection | Independent photographs in a travel essay | There is a reason to browse the full set. Never infer a story from two adjacent uploads. |
+| Field note | A change in shutter speed or a choice during practice | A short, verified detail rewards curiosity. Keep essential context visible and give each image its own description. |
+
+Use [photoGallery](src/design/photography.mjs) with [photography.css](public/photography.css). [photography.js](public/photography.js) adds enlargement and keyboard navigation. Each study takes a title, one or two frames and optional `mark` and `note`. Set `collection: true` for independent frames. Give each frame a local `src`, descriptive `alt`, `width` and `height`. Use the returned `html` and `md` together. Keep the original order, ratios and descriptions. A native disclosure hides only the note. Test every picture by scrolling with scripts off.
+
+The dot from the signature has a job in each drawing. In `moonlight` it lights the tent. In `distance` it puts a person on the horizon. In `star-trails` it locates the center of rotation. In `single-frame` it picks out one subject. Use `photography` for the pursuit and `time` for a clock. A new album can use different subjects or plain type. Keep the pictures free of overlays.
+
+Use approved web copies for publication. Keep private albums, source files, embedded location data and unapproved personal stories out of the repository.
 
 ## Humanity
 

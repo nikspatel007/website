@@ -79,6 +79,18 @@ Use the heading “Through my lens”. Give each idea a title and the detail tha
 
 Show what Nik keeps working on and link to longer stories. Give each pursuit a stable address as it evolves.
 
+## Photography
+
+**Proposed pattern.** Start with one frame. Add a second when you can name what it changes. A wide photograph of a Garba circle shows the formation. A closer view of the feet can show how a dancer enters it.
+
+Try the pattern with two views of the kite illustration. Open Field note for the connection.
+
+<!-- specimen photography -->
+
+Keep each picture whole. Place the drawing beside the title and leave the pictures clear. Use the dot to point out a light source, a distant figure, the center of a star trail or a subject within a single frame. Omit the mark when it adds no clue.
+
+Keep both pictures visible in reading order. Let the reader scroll through a whole collection, including when scripts are off. Put optional context in a field note. Never invent the photographer’s intent.
+
 ## Standards
 
 ### Voice

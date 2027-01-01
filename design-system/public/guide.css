@@ -11,6 +11,7 @@
 .guide .reading h2{font-size:2.15rem;margin:0;letter-spacing:-.045em;scroll-margin-top:2rem}
 .guide .reading h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 .3rem}
 .guide .reading h3:first-child{margin-top:0}
+.guide .photo-gallery{margin-block:1.4rem 1.8rem}
 .guide section p,.guide section li{color:var(--text);max-width:57ch}
 .guide section li:last-child{margin-bottom:0}
 .guide section p:has(>a[href^="/design/"]){margin-top:1rem}

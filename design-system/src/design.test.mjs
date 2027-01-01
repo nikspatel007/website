@@ -5,6 +5,7 @@ import {runInNewContext} from 'node:vm'
 import {tokens} from './design/tokens.mjs'
 import {contactComponent} from './design/contact.mjs'
 import {renderWriting} from './design/study.mjs'
+import {photoGallery} from './design/photography.mjs'
 import {catalog,icon,names} from './design/icons.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync,readdirSync} from 'node:fs'
@@ -349,6 +350,46 @@ test('The icon catalog exposes every drawing, control and social logo once',()=>
   assert.ok(read('studies/lens.svg').includes(icon('lens').match(/<path .*(?=<\/svg>)/)[0]))
   assert.ok(html.includes('src="/gallery.js"'))
   assert.ok(html.includes('href="#humanity"'))
+})
+
+test('The photo guide proposes a pair using public artwork and a native field note',()=>{
+  const html=read('design/index.html').split('id="photography">Photography</h2>')[1].split('</section>')[0]
+  const md=read('design/index.md').split('## Photography\n')[1].split('## Standards')[0]
+  assert.match(html,/Proposed pattern/)
+  assert.ok(html.includes(icon('distance')))
+  assert.match(html,/<details class="photo-note"><summary[^>]*>Field note<\/summary>/)
+  assert.equal(html.match(/<img /g).length,2)
+  assert.ok(html.indexOf('</details>')<html.indexOf('<img '))
+  assert.ok(html.indexOf('<img ')<html.indexOf('<dialog '))
+  assert.doesNotMatch(html,/<(?:img|div)[^>]* hidden/)
+  assert.match(md,/kite\.webp\)\n!\[.*kite-detail\.svg\)/)
+  assert.match(md,/\*\*Field note\*\* From the city/)
+  assert.doesNotMatch(md,/<(?:svg|dialog|details|img|button)/)
+  assert.equal(read('studies/kite-detail.svg').split('base64,')[1].split('"')[0],readFileSync('public/kite.webp').toString('base64'))
+})
+
+test('Photographs keep reading order and intrinsic ratios with or without a drawing',()=>{
+  const frame={src:'/a.jpg',width:900,height:600,alt:'A "red" kite & its thread'}
+  const single=photoGallery([{title:'Sky',frames:[frame]}])
+  assert.match(single.html,/alt="A &quot;red&quot; kite &amp; its thread" width="900" height="600"/)
+  assert.doesNotMatch(single.html,/<details|icon drawing/)
+  const frames=[frame,{...frame,src:'/b.jpg',width:450},{...frame,src:'/c.jpg'}]
+  const group=photoGallery([{title:'Views',collection:true,frames}])
+  assert.deepEqual(Array.from(group.html.matchAll(/<img src="([^"]+)"/g),m=>m[1]),frames.map(f=>f.src))
+  assert.equal(group.md.split('\n\n![').length,4)
+  assert.match(group.html,/--columns:1.5fr 0.75fr/)
+  assert.equal(group.html.match(/class="photo-row"/g).length,2)
+  assert.throws(()=>photoGallery([{title:'Views',frames}]),/collection/)
+  for(const bad of [{alt:' '},{width:0},{height:NaN},{src:'//host/a.jpg'},{src:'/../private.jpg'}])
+    assert.throws(()=>photoGallery([{title:'View',frames:[{...frame,...bad}]}]))
+  assert.throws(()=>photoGallery([{title:'View',mark:'play',frames:[frame]}]),/editorial/)
+})
+
+test('Photo cues have distinct meanings from camera, duration and viewer controls',()=>{
+  for(const [term,name] of Object.entries({camera:'photography',duration:'time',light:'moonlight',scale:'distance',
+    'long exposure':'star-trails',viewfinder:'single-frame','previous photo':'previous','next photo':'next'})){
+    assert.deepEqual(findIcons(catalog,term).map(m=>m.name),[name])
+  }
 })
 
 test('An isolated Polished and Raw image pair is a progressive enhancement to Markdown',()=>{

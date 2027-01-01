@@ -56,6 +56,23 @@ export const drawings = {
       line('M11 14H6q-2 0-2 3v19q0 2 3 2h34q3 0 3-3V17q0-3-3-3h-8l-4-6H19l-4 6ZM7 10h4')+
       circle(24,25,8.75)+fine('M19 25q0-5 5-5')+dot(37.5,19,1.65), ['photo','photos','camera','camera lens','photograph','photographer','pictures','taking pictures']]
   },
+  Framing: {
+    moonlight: ['Moonlight',
+      line('M3 38Q12 33 21 14Q28 29 44 36Q24 42 3 38Z')+
+      fine('M10 39Q16 32 21 14Q22 27 31 39M39 7a7 7 0 1 1-9-3q0 10 9 3Z')+
+      dot(20,32,2.75), ['light','lit tent','night light','lantern']],
+    distance: ['Distance',
+      line('M3 19Q14 11 24 15Q33 19 45 12M4 40C10 30 40 34 40 25C40 21 31 20 24 20')+
+      fine('M4 26Q10 21 24 20M14 44Q23 38 35 37')+
+      dot(15,6,2.2)+line('M15 10v4'), ['scale','far away','near and far','horizon']],
+    'star-trails': ['Star trails',
+      line('M5 26A20 20 0 0 1 41 13M44 20Q45 26 42 31M13 31A14 14 0 0 1 9 22M12 15A14 14 0 0 1 37 25')+
+      fine('M17 20A8 8 0 0 1 30 16M32 21A8 8 0 0 1 19 28')+
+      dot(24,22,2.45)+line('M3 42Q9 41 18 37L25 39L36 33Q41 34 45 37'), ['long exposure','stars','passage of time','night sky']],
+    'single-frame': ['Single frame',
+      line('M4 17V8h10M34 8h10v9M44 31v9H34M14 40H4v-9')+
+      fine('M10 30C19 25 27 32 38 22')+dot(14,18,3.15), ['singles','viewfinder','single photograph','framing a shot']]
+  },
   Ideas: {
     agents: ['Agents',
       line('M12 21C10 2 26 0 33 14C41 31 35 45 24 44C18 43 15 39 14 34')+

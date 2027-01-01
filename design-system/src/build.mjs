@@ -21,7 +21,7 @@ const system=guide(read('content/design.md'),{details,nav,navMarkdown,decisions}
 
 rmSync('dist',{recursive:true,force:true})
 writeAssets()
-for (const asset of ['motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
 copyFileSync('../public/lumen-strawberry.png','dist/lumen-strawberry.png')
@@ -49,6 +49,7 @@ function render(folder,title,body,md) {
     '<link rel="stylesheet" href="/style.css">',
     isStudy?'<link rel="stylesheet" href="/entry.css"><script type="module" src="/entry.js"></script>':'',
     isGuide?'<link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/study.css"><link rel="stylesheet" href="/navigation.css">':'',
+    isGuide?'<link rel="stylesheet" href="/photography.css"><script type="module" src="/photography.js"></script>':'',
     '</head><body class="interior'+(isGuide?' guide':isStudy?' reading-study':'')+'"><main class="reading">',
     '<header><a class="return" href="/design/">Nik Patel</a>'+
     (isStudy?'<a href="/design/#patterns">Design system</a>':'<a href="index.md">View Markdown</a>')+'</header>',
