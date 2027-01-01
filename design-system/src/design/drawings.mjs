@@ -5,8 +5,8 @@ import {tokens} from './tokens.mjs'
 const line = d => '<path d="'+d+'"/>'
 const fine = d => '<path stroke-width="1.16" d="'+d+'"/>'
 const ink = d => '<path fill="currentColor" stroke="none" d="'+d+'"/>'
-const dot = (x,y,r=2.1) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor" stroke="none"/>'
-// Give each symbol one accent. The SVG works on its own and a single-color
+export const dot = (x,y,r=2.1) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor" stroke="none"/>'
+// Every accent includes a dot at a focal point or the end of a stroke. The SVG works on its own and a single-color
 // export only has to remove this group's color to follow the parent ink.
 export const detail = paths => '<g data-detail="accent" color="'+tokens.colors.interaction+'" stroke="currentColor">'+paths+'</g>'
 const circle = (x,y,r) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'
@@ -19,7 +19,7 @@ export const drawings = {
       line('M8 36 13 17Q22 16 30 8L40 18Q32 26 31 35L12 39M27 11l10 10M31 9l5-5 8 8-5 5M9 37l11-11')+
       circle(22,24,2.65)+
       detail(fine('M3 42C14 34 33 46 45 26')+
-      ink('M3 42Q8 36 18 37.5Q9 37.6 3 42Z')), ['essay','essays','pen','writing','blogs','blog post']],
+      ink('M3 42Q8 36 18 37.5Q9 37.6 3 42Z')+dot(44.7,26.4,2.3)), ['essay','essays','pen','writing','blogs','blog post']],
     lens: ['Lens',
       line('M3 26C13 10 31 6 45 20C35 36 18 41 3 26Z')+
       circle(24,23.25,10)+detail(dot(24,21.8,3.35))+
@@ -48,14 +48,13 @@ export const drawings = {
       line('M33 18V34H27V40H15V34H9V28H4V16H10V10H22V16H28')+
       fine('M14 10Q16 5 22 4M20 16q2-8 9-9')+
       line('M26 19C29 12 37 18 41 11C45 4 34 2 32 9C29 22 44 16 39 28')+
-      detail(ink('M10 17h5v5h-5zM19 25h4v4h-4z'))+dot(39,28,1.9), ['pixel art','strawberry','ai art']],
+      detail(ink('M10 17h5v5h-5zM19 25h4v4h-4z')+dot(39,28,2.4)), ['pixel art','strawberry','ai art']],
     garba: ['Garba',
-      dot(25,8,3.45)+
       line('M12 5Q11 16 23 16Q33 16 39 7M20 16Q26 22 21 26Q17 31 6 34Q24 42 42 31Q26 30 26 16M23 37l-3 7M27 37l5 4')+
-      detail(fine('M8 23C-2 30 14 34 31 29C41 26 48 19 38 18M17 38Q28 43 42 35')), ['dance','dancer','turn']],
+      detail(dot(25,8,3.45)+fine('M8 23C-2 30 14 34 31 29C41 26 48 19 38 18M17 38Q28 43 42 35')), ['dance','dancer','turn']],
     running: ['Running',
       line('M7 26 13 13Q20 20 24 9Q27 22 39 26Q44 27 44 33C26 37 20 28 7 26ZM6 30C16 31 31 42 44 36')+
-      fine('M22 19l6-3M25 23l6-3M29 26l6-3')+dot(15,22,1.55)+detail(line('M3 35h9M6 40h11')), ['run','runner','shoe','jogging','5k','10k']],
+      fine('M22 19l6-3M25 23l6-3M29 26l6-3')+detail(dot(15,22,2.25)+line('M3 35h9M6 40h11')), ['run','runner','shoe','jogging','5k','10k']],
     photography: ['Photography',
       line('M11 14H6q-2 0-2 3v19q0 2 3 2h34q3 0 3-3V17q0-3-3-3h-8l-4-6H19l-4 6ZM7 10h4')+
       circle(24,25,8.75)+fine('M19 25q0-5 5-5')+detail(dot(37.5,19,2.45)), ['photo','photos','camera','camera lens','photograph','photographer','pictures','taking pictures']]
@@ -103,32 +102,33 @@ export const drawings = {
   Writing: {
     note: ['Field note',
       line('M9 9Q19 9 36 5L39 37Q27 37 12 42ZM13 5l3 36')+
-      fine('M20 17l11-2M22 29l5-1')+detail(line('M21 23l9-2')+dot(31,21,1.5)), ['field notes','notebook','journal']],
+      fine('M20 17l11-2M22 29l5-1')+detail(line('M21 23l9-2')+dot(31,21,2.1)), ['field notes','notebook','journal']],
     quote: ['Quote',
       ink('M21 8C3 15 0 36 12 36C22 36 22 22 12 23C13 17 17 12 21 8ZM43 8C25 15 22 36 34 36C44 36 44 22 34 23C35 17 39 12 43 8Z')+
-      detail(line('M10 42Q27 41 42 34')), ['quotes','quotation','blockquote']],
+      detail(line('M10 42Q27 41 42 34')+dot(42,34,2.4)), ['quotes','quotation','blockquote']],
     link: ['Link',
       line('M22 16l7-7C40-2 52 14 38 24l-7 6M17 19l-8 7C-2 36 13 50 23 38l5-6')+
       detail(fine('M13 33Q24 27 34 14')+dot(24,24)), ['anchor','permalink','hyperlink']],
     bookmark: ['Bookmark',
       line('M11 42V9Q11 6 14 6H35Q37 6 37 9V41L24 30Z')+
-      fine('M16 12H28')+dot(17,12,1.6)+detail(line('M28 6v12l3-2 3 2V6')), ['save','read later']],
+      fine('M16 12H28')+detail(dot(17,12,2.1)+line('M28 6v12l3-2 3 2V6')), ['save','read later']],
     diagram: ['Diagram',
       line('M24 14V19C24 26 10 20 10 31M24 19C24 24 38 18 38 29M5 31h10v10H5zM33 29h10v10H33z')+
-      detail(circle(24,9,5))+dot(24,21), ['flowchart','flow chart','workflow','process map']],
+      detail(dot(24,9,4.85))+dot(24,21), ['flowchart','flow chart','workflow','process map']],
     raw: ['Raw notes',
       line('M4 35 13 15Q11 36 19 25C27 13 28 1 23 6C15 14 16 41 23 35Q27 32 35 18Q24 43 44 23')+
       detail(fine('M8 42Q16 37 40 35')+dot(37,11)), ['draft','rough','sketch','handwriting','notes']]
   },
   'Kite and city': {
     kite: ['Kite',
-      detail(line('M17 8 39 4 44 26 23 28Z'))+line('M17 8Q32 8 44 26M39 4 23 28')+
-      fine('M27 22C21 39 10 25 12 36Q13 42 3 44M21 28l-2 6 6-3Z')+dot(27,22,1.65), ['patang','kite flying']],
+      line('M17 8Q32 8 44 26M39 4 23 28')+
+      fine('M27 22C21 39 10 25 12 36Q13 42 3 44M21 28l-2 6 6-3Z')+
+      detail(line('M17 8 39 4 44 26 23 28Z')+dot(27,22,2.45)), ['patang','kite flying']],
     breeze: ['Breeze',
       line('M4 22C19 22 43 18 39 8C36 1 25 8 31 13M9 29C25 29 47 23 44 35Q43 42 35 40')+
-      fine('M14 36Q22 35 28 33')+detail(fine('M6 15Q18 16 22 11')+dot(22,11,1.7)), ['wind','air']],
+      fine('M14 36Q22 35 28 33')+detail(fine('M6 15Q18 16 22 11')+dot(22,11,2.1)), ['wind','air']],
     skyline: ['Chicago',
       line('M3 35h5V21h5v-7h4V9h6v16h5v-6h6v13h5v-6h4v9M18 9V3M22 9V4')+
-      fine('M31 19v-5')+dot(39,13)+detail(fine('M4 39Q24 37 45 38M14 43l17-1')), ['city','buildings','lake michigan']]
+      fine('M31 19v-5')+detail(dot(39,13,2.55)+fine('M4 39Q24 37 45 38M14 43l17-1')), ['city','buildings','lake michigan']]
   }
 }

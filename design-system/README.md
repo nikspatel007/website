@@ -8,8 +8,8 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
-| [Icons](#icons) | One red detail on every editorial drawing, control and service link | Approved color treatment. Review new drawings individually |
-| [Photography](#photography) | Single frames, pairs, collections and optional field notes | Proposal in the guide |
+| [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
+| [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Frame layouts under review |
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
@@ -187,7 +187,7 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 
 ## Icons
 
-**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. The dot from the handwritten i becomes a focal point. Use it where it says something, such as the pupil in Lens or the dancer’s head in Garba.
+**Reviewing the drawings.** A rising stroke appears as a pen line in Blog, a horizon in Lens and a trail in Pursuits. Give the dot from the handwritten i a job in every icon. It becomes the pupil in Lens, the dancer’s head in Garba or the knot in Kite.
 
 ![Editorial drawings, controls and service links with red details](drawings.svg)
 
@@ -201,9 +201,9 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 
 **Contact only · approved.** Show the LinkedIn, X and GitHub logos without permanent labels on desktop and touchscreens. Reveal names on hover or keyboard focus. The email address stays visible. Give controls at least 44 × 44 CSS pixels and a readable name. Hide decorative SVGs from assistive technology.
 
-**Color · approved.** Every inline icon and standalone file starts with one red detail. Keep the rest in the surrounding ink on the page and use Ink in standalone files. The gallery can also copy or save a single-color SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
+**Color · approved.** Every inline icon and standalone file includes exactly one kite-red dot by default. The stroke it anchors can share its color. Keep the rest in the surrounding ink on the page and use Ink in standalone files. The gallery can also copy or save a single-color SVG in Ink, Lake blue, Kite red or a custom color. “Follow text” leaves the paint as `currentColor`. Inline the SVG to inherit CSS color. A file used in an image element has its own color context, so choose a color before saving if it needs a particular ink. Check contrast on the intended background.
 
-Use `detail()` to pick out the part that carries the meaning. On a photograph it can be the light inside a tent. On Share it is the outgoing arrow. On Copy it is the second sheet. The shape must still read in one color. The gallery and downloads share the same SVG paths. Keep the color controls in the guide.
+Place a single `dot()` inside `detail()`. The light inside a tent, the start of the Share arrow and the center of the copied sheet each give it a purpose. On service links, use the dot at the base of the separate outward arrow. The shape must still read in one color. The gallery and downloads share the same SVG paths. Keep the color controls in the guide.
 
 **Reuse.** Select a drawing in the guide to inspect three sizes, copy its SVG or save it. Without JavaScript each name links to the SVG. Use `icon('lens')` beside text, or `icon('lens',{file:true})` for a labeled standalone file. The build generates `/design/icons/index.json` with each name, label, group, grid, file path and search aliases. The same keys drive the SVG exports.
 
@@ -241,9 +241,11 @@ For a new editorial mark, add one named entry to [drawings.mjs](src/design/drawi
 | Single frame | A portrait in Pursuits | The person or action already reads clearly. |
 | Pair | A Garba circle beside a close view of the footwork | One frame establishes the formation and the other explains a step. |
 | Collection | Independent photographs in a travel essay | There is a reason to browse the full set. Never infer a story from two adjacent uploads. |
-| Field note | A change in shutter speed or a choice during practice | A short, verified detail rewards curiosity. Keep essential context visible and give each image its own description. |
+| Field note | A light that reappears in two pictures | Tell the story first. Keep essential context visible and give each image its own description. |
 
-Use [photoGallery](src/design/photography.mjs) with [photography.css](public/photography.css). [photography.js](public/photography.js) adds enlargement and keyboard navigation. Each study takes a title, one or two frames and optional `mark` and `note`. Set `collection: true` for independent frames. Give each frame a local `src`, descriptive `alt`, `width` and `height`. Use the returned `html` and `md` together. Keep the original order, ratios and descriptions. A native disclosure hides only the note. Test every picture by scrolling with scripts off.
+**Field notes · approved.** Open Field note for the story. Start with one detail in the photograph or a memory Nik has shared. Let readers open Technique underneath if a verified choice explains what they see. A shutter speed can explain a trail of light. Skip settings that add nothing. Leave private metadata out of published examples.
+
+Use [photoGallery](src/design/photography.mjs) with [photography.css](public/photography.css). [photography.js](public/photography.js) adds enlargement and keyboard navigation. Each study takes a title, one or two frames and optional `mark` and `note`. An optional `technique` needs a `note`. Set `collection: true` for independent frames. Give each frame a local `src`, descriptive `alt`, `width` and `height`. Use the returned `html` and `md` together. Keep the original order, ratios and descriptions. Native disclosures keep the story and technique optional. In Markdown, put both under the images in the same order. Test every picture by scrolling with scripts off.
 
 The dot from the signature has a job in each drawing. In `moonlight` it lights the tent. In `distance` it puts a person on the horizon. In `star-trails` it locates the center of rotation. In `single-frame` it picks out one subject. Use `photography` for the pursuit and `time` for a clock. A new album can use different subjects or plain type. Keep the pictures free of overlays.
 

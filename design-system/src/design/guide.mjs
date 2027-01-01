@@ -54,7 +54,8 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
       {src:'/kite.webp',width:1536,height:1024,alt:'A long thread connects a red kite to the Chicago skyline.'},
       {src:'/studies/kite-detail.svg',width:990,height:660,alt:'A bowed spar stretches between the corners of the paper kite.'}
     ],
-    note:'From the city, the kite reads as a red diamond. Up close, the curve of the spar shows how the paper holds its shape.'
+    note:'From the city, the kite looks like a red diamond. Up close, you can see the bow that holds the paper taut.',
+    technique:'Both views come from one illustration. The second frames a 375 × 250 area around the curved spar.'
   }],{level:3})
   const specimens={
     photography:[photography.html,photography.md],

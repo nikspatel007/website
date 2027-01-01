@@ -354,20 +354,36 @@ test('The icon catalog exposes every drawing, control and social logo once',()=>
   assert.ok(html.includes('href="#humanity"'))
 })
 
-test('The photo guide proposes a pair using public artwork and a native field note',()=>{
+test('The photo guide demonstrates story before technique using public artwork',()=>{
   const html=read('design/index.html').split('id="photography">Photography</h2>')[1].split('</section>')[0]
   const md=read('design/index.md').split('## Photography\n')[1].split('## Standards')[0]
   assert.match(html,/Proposed pattern/)
   assert.ok(html.includes(icon('distance')))
   assert.match(html,/<details class="photo-note"><summary[^>]*>Field note<\/summary>/)
+  assert.match(html,/<p>From the city[^<]*<\/p><details class="photo-technique"><summary aria-label="Technique for Distance">Technique<\/summary>/)
+  assert.doesNotMatch(html,/<details[^>]+ open/)
   assert.equal(html.match(/<img /g).length,2)
   assert.ok(html.indexOf('</details>')<html.indexOf('<img '))
   assert.ok(html.indexOf('<img ')<html.indexOf('<dialog '))
   assert.doesNotMatch(html,/<(?:img|div)[^>]* hidden/)
   assert.match(md,/kite\.webp\)\n!\[.*kite-detail\.svg\)/)
-  assert.match(md,/\*\*Field note\*\* From the city/)
+  assert.match(md,/\*\*Field note\*\* From the city[^\n]*\n\n\*\*Technique\*\* Both views/)
   assert.doesNotMatch(md,/<(?:svg|dialog|details|img|button)/)
   assert.equal(read('studies/kite-detail.svg').split('base64,')[1].split('"')[0],readFileSync('public/kite.webp').toString('base64'))
+})
+
+test('A story can stand alone and a technique always belongs to a story',()=>{
+  const study={title:'"Dusk"',frames:[{src:'/a.jpg',width:90,height:60,alt:'A tent'}]}
+  const note='A glow at the door.'
+  const story=photoGallery([{...study,note}])
+  assert.equal(story.html.match(/<details /g).length,1)
+  assert.doesNotMatch(story.md,/Technique/)
+  const technique='Light & shadow < 1 second'
+  const pair=photoGallery([{...study,note,technique}])
+  assert.match(pair.html,/aria-label="Technique for &quot;Dusk&quot;"/)
+  assert.match(pair.html,/Light &amp; shadow &lt; 1 second<\/p><\/details><\/details><div class="photo-row"/)
+  for(const bad of [{technique},{note,technique:' '},{note,technique:'A\nB'},{note,technique:42}])
+    assert.throws(()=>photoGallery([{...study,...bad}]),/Technique/)
 })
 
 test('Photographs keep reading order and intrinsic ratios with or without a drawing',()=>{
@@ -669,9 +685,9 @@ test('Navigation uses four named links in the same order with optional visible l
   assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
   assert.ok(style.includes('a:focus-visible span{opacity:1}'))
 })
-test('Every drawing, control and service link has a red detail in the page, the sheet and the file',()=>{
+test('Every drawing, control and service link has one red signature dot on the page, sheet and file',()=>{
   const plate=readFileSync('drawings.svg','utf8')
-  for(const {name,href} of catalog){
+  for(const {name,href,grid} of catalog){
     const svg=read(href.slice(1))
     assert.ok(svg.includes('color="'+tokens.colors.ink+'"'),name)
     for(const version of [svg,icon(name)]){
@@ -679,7 +695,11 @@ test('Every drawing, control and service link has a red detail in the page, the 
       assert.equal(version.split('data-detail=').length,2,name)
       const detail=version.match(/<g data-detail="accent" color="(#[a-f0-9]+)"[^>]*>(.*?)<\/g>/)
       assert.equal(detail?.[1],tokens.colors.interaction,name)
-      assert.match(detail[2],/<(?:path|circle|rect) /,name)
+      const dots=[...detail[2].matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)" fill="currentColor" stroke="none"\/>/g)]
+      assert.equal(dots.length,1,name)
+      const [x,y,r]=dots[0].slice(1).map(Number)
+      assert.ok(r>={48:1.9,24:1.7,16:1}[grid],name)
+      assert.ok([x,y].every(c=>c>=r && c+r<=grid),name)
       assert.match(version.replace(detail[0],''),/<(?:path|circle|rect) /,name)
     }
     assert.ok(plate.includes(svg.slice(svg.indexOf('>')+1,svg.indexOf('</svg>'))),name)
@@ -688,7 +708,8 @@ test('Every drawing, control and service link has a red detail in the page, the 
   assert.ok(read('design/index.html').includes('value="detail" selected'))
   assert.ok(read('style.css').includes('forced-colors:active'))
   assert.notEqual(icon('contact'),icon('mail'))
-  assert.doesNotMatch(icon('share'),/<circle/)
+  assert.match(icon('share'),/M8 9H5.75/)
+  assert.equal(icon('share').match(/<circle /g).length,1)
   assert.match(icon('share'),/M12 15.25V2/)
   const guide=read('design/index.html')
   for(const value of [tokens.colors.ink,tokens.colors.lake,tokens.colors.interaction,'custom','detail','inherit']){
