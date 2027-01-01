@@ -55,6 +55,18 @@ Show the finished diagram first. Offer Raw when the draft reveals a decision. Ke
 
 Use both when they answer different questions. Both start still. Play once on request. The words come from [Work](https://nik-patel.com/work/).
 
+### Numbers and data
+
+In [What counts](https://nik-patel.com/lens/#2026-12-23-what-counts), imagine keeping two of ten outputs. The numbers stay put. Only the reason for looking changes.
+
+**Measurement.** A bracket answers “How many?”
+
+<!-- specimen bracket -->
+
+**Personal observation.** One red pen stroke answers “Which ones would I keep?”
+
+<!-- specimen pen -->
+
 ## Components
 
 <!-- specimen navigation -->

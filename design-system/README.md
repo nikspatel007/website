@@ -283,6 +283,14 @@ Use the [source drawings](src/design/decision.mjs) and [frame clock](public/deci
 
 For a silent phone proof, build the guide, install the film dependencies and run `npm run render:decisions --prefix design-system/films` from the repository root. The export uses the same paths and clock. The first 156 frames follow both routes, then 132 frames hold on the decision to leave the line blank. Check the cut at frame 156 and the nib at its lowest point. The guide and film demonstrate the pattern. Publish an example on the site only when it serves a particular story.
 
+### Numbers and data
+
+**Approved · C.** Use a bracket when the reader needs to see how many belong together. Use one kite-red pen stroke when Nik makes a judgment about what matters. Give the stroke a dot and room to clear its subject. Leave the numbers, scale and positions alone.
+
+In [What counts](../content/lens/2026-12-23-what-counts.md), Nik imagines keeping two of ten outputs. The bracket groups two sheets. The pen circles the same pair as if he just chose them. This is a hypothetical example. Label the groups directly so the comparison survives in grayscale, at phone size and in Markdown.
+
+The [example](src/design/counts.mjs) draws one row twice and changes only the annotation. Check the underlying quantity before adapting the drawing. A mark is optional when a sentence already makes the point.
+
 ## Contact
 
 Keep **Contact** last on the homepage and beside Copy Markdown on reading pages. The shared panel includes an envelope, the full email address, a copy control and three profile links. Keep the homepage free of a second row of links.

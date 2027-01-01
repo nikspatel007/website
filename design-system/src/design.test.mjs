@@ -307,6 +307,29 @@ test('Guide and standalone contact links and anchors resolve locally',()=>{
   }
 })
 
+test('What counts changes only the mark and preserves the ten outputs in both formats',()=>{
+  const source=readFileSync('../content/lens/2026-12-23-what-counts.md','utf8')
+  assert.match(source,/ten things and I throw eight away, I got two results/)
+  const html=read('design/index.html'),md=read('design/index.md')
+  assert.ok(md.includes('**Numbers and data.**'))
+  const rows=['bracket','pen'].map(key=>{
+    const path='studies/count-'+key+'.svg'
+    const svg=read(path)
+    const alt=svg.match(/aria-label="([^"]+)"/)[1]
+    assert.ok(html.includes('src="/'+path+'" alt="'+alt+'"'))
+    assert.ok(md.includes('!['+alt+'](/'+path+')'))
+    assert.equal(svg.match(/data-sheet=/g).length,10)
+    assert.equal(svg.match(/<circle /g).length,1)
+    assert.ok(svg.includes(tokens.colors.interaction))
+    assert.match(svg,/>8 discarded<.*>2 kept</)
+    return svg
+  })
+  const sheets=svg=>svg.match(/<g data-sheet="\d+".*?<\/g>/g)
+  assert.deepEqual(sheets(rows[0]),sheets(rows[1]))
+  assert.ok(rows[0].includes('M384 26v3'))
+  assert.ok(rows[1].includes('M397 31C367 27'))
+})
+
 test('Approved diagrams and illustrations answer different questions and work without scripts',async()=>{
   const {decisionStudy}=await import('./design/decision.mjs')
   const source=readFileSync('../content/work.md','utf8')
