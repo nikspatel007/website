@@ -57,6 +57,12 @@ Show the finished diagram first. Offer Raw when the draft reveals a decision. Ke
 
 Use both when they answer different questions. Both start still. Play once on request. The words come from [Work](https://nik-patel.com/work/).
 
+### Visual metaphors
+
+Start with a gesture you can recognize without a caption. A second option is to give a detail from the story a physical job. In these illustrations, [the loop the reviewer missed](https://nik-patel.com/writing/2026-12-06-the-blue-loop/) becomes a handle.
+
+<!-- specimen metaphors -->
+
 ### Technical architecture
 
 Show the system map first. Then follow a real input through to its result.

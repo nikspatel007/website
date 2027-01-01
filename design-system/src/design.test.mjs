@@ -307,6 +307,36 @@ test('Guide and standalone contact links and anchors resolve locally',()=>{
   }
 })
 
+test('Visual metaphors lead with the handoff and keep all four captions in Markdown',()=>{
+  for(const page of [read('design/index.html'),read('design/index.md')]){
+    const study=page.split('Visual metaphors')[1].split('Technical architecture')[0]
+    assert.ok(page.includes('Visual metaphors.'))
+    assert.ok(study.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/'))
+    const captions=['The handoff','Give Lumen the brush.','Mark what the second AI missed.',
+      'The blue loop','Let the loop hold the weight.','Pick the one with the loop.']
+    let previous=-1
+    for(const caption of captions){
+      const index=study.indexOf(caption,previous+1)
+      assert.ok(index>previous,caption)
+      previous=index
+    }
+    assert.deepEqual(study.match(/Trust|Judgment/g),['Trust','Judgment','Trust','Judgment'])
+    assert.doesNotMatch(study,/kite|<button|<details/i)
+  }
+})
+
+test('The four Lumen views share a single plate and retain their descriptions',()=>{
+  const file='studies/lumen-metaphors.webp'
+  assert.deepEqual(readFileSync('dist/'+file),readFileSync('public/'+file))
+  const html=read('design/index.html').split('id="visual-metaphors"')[1].split('Technical architecture')[0]
+  const md=read('design/index.md')
+  const views=[...html.matchAll(/<svg viewBox="([^"]+)"[^>]+role="img" aria-label="([^"]+)"/g)]
+  assert.deepEqual(views.map(v=>v[1]),['0 0 627 627','627 0 627 627','0 627 627 627','627 627 627 627'])
+  assert.equal(html.split('<image href="/'+file+'" width="1254" height="1254"').length-1,4)
+  assert.equal(new Set(views.map(v=>v[2])).size,4)
+  assert.ok(md.includes('!['+views.map(v=>v[2]).join(' ')+'](/'+file+')'))
+})
+
 test('The technical map precedes the worked example in both HTML and Markdown',()=>{
   const html=read('design/index.html'),md=read('design/index.md')
   const svg=read('studies/lumen-map.svg').trim()
