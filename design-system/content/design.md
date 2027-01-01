@@ -16,7 +16,9 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 Contact opens and closes instantly. Keep the address one tap away.
 
-[Short films](/design/motion/) shows how a thread connects two places in *Patang* and why *The Next Beat* stays in the room after a Garba turn. Both are approved references for writing and direction. Read each cut by time or use the prompts to start a new story.
+[Short films](/design/motion/) shows how a thread connects two places in *Patang*, why *The Next Beat* stays in the room after a Garba turn and how *The First Tug* makes the pull of a kite visible.
+
+**Human movement.** Start wide so the action reads without a caption. Cut briefly to the fingers, then return wide as the flyer shifts his weight. Use the wide view for a standalone illustration.
 
 [Film placement](/design/motion/#placement) uses A · Compact in collections and B · Full frame in individual stories. The same still waits for the reader to press Play.
 

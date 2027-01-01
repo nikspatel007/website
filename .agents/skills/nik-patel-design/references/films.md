@@ -13,12 +13,13 @@ For an essay, let the first sentence carry the invitation. For a caption, add wh
 
 ## Direction
 
-Plan each shot around the source, what changes and where the eye goes next. Use the [two cuts](../../../../design-system/src/design/film-guide.mjs) as editable examples.
+Plan each shot around the source, what changes and where the eye goes next. Use the [approved cuts](../../../../design-system/src/design/film-guide.mjs) as editable examples.
 
 | Work | What carries the story | What to check |
 | --- | --- | --- |
 | *Patang* | Follow thread, bamboo and paper out to the lake. Reveal the places with one line from [My roots](../../../../content/roots.md). | Does the thread stay connected when the reel turns? Does the view have time to register before the words arrive? |
 | *The Next Beat* | Begin the line from [Garba](../../../../content/pursuits/garba.md). Let the audience watch the turn before the teacher tells them where to look. | Can viewers follow the hands at slower speed and see what happens after the landing? Do the marks disappear in time? |
+| *The First Tug* | Show the flyer and kite together. Cut to the fingers as the line tightens, then go wide as the flyer leans back and the kite climbs. Close on [Lumen’s original painting](https://lumen.codeticks.com/p/2027-01-01T02-00-00-033Z). | Can the wide shot stand alone without text? Does the line stay connected? The close-up lasts 32 frames here. Let the next gesture set its own timing. |
 
 Choose a new visual idea for each subject. For a demonstration, an uninterrupted recording of the decision and its result may be enough. For a person, preserve movement, identity and credit. Use real frames to slow down a gesture. Label an illustration or reconstruction when its status could be mistaken. A composed sound is separate from a room recording.
 
@@ -40,5 +41,5 @@ Use the same title, credit, duration and destination in both contexts. Keep one 
 
 - Watch the first, last and fastest frames, each cut on both sides, and every point where objects touch. Inspect text over the busiest frame. Check the real crop and control area on a phone.
 - Watch muted. Then play with sound. Use authorized audio, protect dynamic range and check sync. Caption speech and provide a written description. Preserve manual controls, a poster, reduced motion and a useful reading path without scripts.
-- Check the exported duration, frame count, resolution and audio. Both examples happen to be 4:5 at 24 fps. Pick timing and a crop for each destination.
+- Check the exported duration, frame count, resolution and audio. These examples use 4:5 at 24 fps. Pick timing and a crop for each destination.
 - Keep original recordings, scores, unpublished work and real people’s portraits in the appropriate private project. Only the public-safe notes and approved source code belong here. Confirm release rights and placement separately. Keep films out of the production bundle until requested.

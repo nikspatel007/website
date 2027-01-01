@@ -141,13 +141,19 @@ Open and close Contact instantly. The reader can reach the email address on the 
 
 ### Short films · approved direction
 
-[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, a teacher lets us watch the turn before telling us what he watches next. The two films share a way of looking. Each finds its own image, rhythm and ending.
+[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, a teacher lets us watch the turn before telling us what he watches next. In *The First Tug*, a brief view of the fingers reveals where a kite flyer feels the pull.
 
 Use the [story and direction guide](../.agents/skills/nik-patel-design/references/films.md) to carry this approach into an essay, a technical demonstration or another film. In each case, begin with the evidence. What changes for the viewer if the shot lasts another second?
 
 The [cut notes](src/design/film-guide.mjs) supply both HTML and Markdown. Each segment in the timing strip is proportional to the time spent on that part of the story. Expand **Read the cut** for the sequence or **Start another story** for reusable prompts. The timing of [Patang](films/README.md) comes directly from the Remotion edit. Keep these timings local to the films.
 
 Approval covers storytelling and direction. Keep private footage, portraits and mixes outside the public project. Placement inside My roots remains an option for a separate release decision. Keep the homepage breeze, instant Contact and ordinary reading surfaces unchanged.
+
+### Human movement · approved
+
+Hide the caption. Can a reader tell what the person is doing? Use that view for a standalone illustration. In motion, start wide enough to establish the action, cut briefly to the detail that explains it, then return wide to show what changed. Match the movement and contact point through both cuts.
+
+In *The First Tug*, the line tightens before we see the grip. The fingers alone could be holding anything. Once we have seen the kite, the same detail shows tension. The cut returns to the flyer as his weight shifts. The insert runs from frame 86 through 117 at 24 fps. Its length follows the gesture. The final shot credits [the original painting](https://lumen.codeticks.com/p/2027-01-01T02-00-00-033Z) by Lumen, an AI artist, made by CodeTicks.
 
 ### Film placement · approved
 

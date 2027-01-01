@@ -819,20 +819,25 @@ test('Contact opens and dismisses in the same event without timing the panel',()
   assert.match(read('design/index.md'),/Open and close instantly/)
 })
 
-test('Both approved films share timed direction in HTML and Markdown without embedding private media',async()=>{
+test('Approved cuts share timed direction in HTML and Markdown without embedding private media',async()=>{
   const {films,briefs,second}=await import('./design/film-guide.mjs')
   const html=read('design/motion/index.html'),md=read('design/motion/index.md')
   const guide=read('design/index.md')
-  assert.deepEqual(films.map(f=>[f.title,f.frames/f.rate]),[['Patang',18],['The Next Beat',21]])
-  for(const [i,film] of films.entries()){
+  assert.deepEqual(films.map(f=>[f.title,f.frames/f.rate]),[['Patang',18],['The Next Beat',21],['The First Tug',13]])
+  const quotes={'Patang':'roots','The Next Beat':'pursuits/garba'}
+  for(const film of films){
     const {title,rate,frames,line,beats}=film
-    const original=readFileSync(i?'../content/pursuits/garba.md':'../content/roots.md','utf8')
-    assert.ok(original.toLowerCase().includes(line.toLowerCase()))
+    if(quotes[title]){
+      const original=readFileSync('../content/'+quotes[title]+'.md','utf8')
+      assert.ok(original.toLowerCase().includes(line.toLowerCase()))
+    }
+    const lead=line?'“'+line+'”':film.question
+    assert.ok(md.includes(lead)&&html.includes(lead))
     assert.ok(guide.includes(title))
     assert.equal(beats[0][0],0)
     for(const [j,[start,label,action]] of beats.entries()){
       assert.ok(Number.isInteger(start)&&start<(beats[j+1]?.[0]??frames))
-      for(const text of [second(start,rate),label,action,line,title]){
+      for(const text of [second(start,rate),label,action,title]){
         assert.ok(md.includes(text)&&html.includes(text),text)
       }
     }
@@ -845,6 +850,25 @@ test('Both approved films share timed direction in HTML and Markdown without emb
   assert.ok(html.includes('id="study">A closer look</h2><p class="subtitle">Illustration study · Under review'))
   assert.ok(guide.includes('Approved decisions')&&guide.includes('**Short films.**'))
   assert.doesNotMatch(html+md,/<video|data:video|\.(mp4|mov|wav|zip)\b|file:\/\/|\/mnt\//i)
+})
+
+test('The First Tug stays wide around the 32-frame insert and closes with the source credit',async()=>{
+  const {films}=await import('./design/film-guide.mjs')
+  const cut=films.find(f=>f.title==='The First Tug')
+  assert.equal(cut.line,undefined)
+  assert.equal(cut.rate,24)
+  assert.deepEqual(cut.beats.map(([start,label])=>[start,label]),
+    [[0,'Wide'],[86,'Grip'],[118,'Wide'],[216,'Painting']])
+  const timing=cut.beats.map(([start],i)=>(cut.beats[i+1]?.[0]??cut.frames)-start)
+  assert.deepEqual(timing,[86,32,98,96])
+  assert.ok(read('design/motion/index.html').includes(timing.map(n=>'<i style="flex:'+n+'"></i>').join('')))
+  for(const page of ['design/motion/index.html','design/motion/index.md']){
+    const content=read(page)
+    assert.ok(content.includes('https://lumen.codeticks.com/p/2027-01-01T02-00-00-033Z'))
+    assert.ok(content.includes('Lumen, an AI artist, made by CodeTicks.'))
+    assert.ok(!content.includes('“'+cut.question+'”'))
+    assert.ok(content.includes(cut.direction))
+  }
 })
 
 test('Collection and story previews preserve the same public destination and credit',async()=>{
