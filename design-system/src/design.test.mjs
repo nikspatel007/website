@@ -690,6 +690,27 @@ test('Both approved films share timed direction in HTML and Markdown without emb
   assert.doesNotMatch(html+md,/<video|data:video|\.(mp4|mov|wav|zip)\b|file:\/\/|\/mnt\//i)
 })
 
+test('Collection and story previews preserve the same public destination and credit',async()=>{
+  const {filmPreview}=await import('./design/film-preview.mjs')
+  const html=read('design/motion/index.html'),md=read('design/motion/index.md')
+  const links=Array.from(html.matchAll(/<a class="film-preview" data-context="(\w+)" href="#study">([\s\S]+?)<\/a>/g))
+  assert.deepEqual(links.map(m=>m[1]),['collection','story'])
+  assert.equal(links[0][2],links[1][2])
+  assert.match(links[0][2],/src="\/kite\.webp" alt=""/)
+  assert.match(links[0][2],/Illustration study · 19 s/)
+  assert.ok(md.includes('[A closer look](/design/motion/#study) · Illustration study · 19 s'))
+  for(const label of ['A · Compact','B · Full frame']){
+    for(const guide of [html,md,read('design/index.md')])assert.ok(guide.includes(label))
+  }
+  const source={title:'A < B',credit:'Lee & Jo',poster:'/still.jpg',href:'/writing/example/',seconds:18}
+  const cover=filmPreview(source,'story')
+  assert.ok(cover.includes('A &lt; B')&&cover.includes('Lee &amp; Jo'))
+  assert.throws(()=>filmPreview(source,'other'))
+  for(const override of [{title:''},{credit:''},{seconds:0},{href:'//example.com'},{poster:'../private.png'}]){
+    assert.throws(()=>filmPreview({...source,...override},'collection'))
+  }
+})
+
 test('The film is optional, described in Markdown and isolated from ordinary reading',async()=>{
   const page=read('design/motion/index.html'),md=read('design/motion/index.md')
   const {frameAt,shots}=await import('../public/motion-study.js')

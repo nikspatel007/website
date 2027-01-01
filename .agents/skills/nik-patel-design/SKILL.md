@@ -23,6 +23,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 | Explore story motion | Start with a question a still image leaves open. Read the motion section in the guide. Use an existing illustration or published detail. Plan what the reader sees first, what changes and what they notice at the end. Keep the experiment in the guide. |
 | Shape a story | Use the [story and direction guide](references/films.md). Start with the source and the audience. Give the reader one detail that changes meaning. Keep exact words, proposed copy and unknowns distinct. |
 | Direct a short film | Follow the [film workflow](references/films.md) and [approved cuts](../../../design-system/src/design/film-guide.mjs). Use the [Patang project](../../../design-system/films/README.md) for a working Remotion example. Check the export on a phone. Keep source media, portraits, private sound and release decisions separate from the design guide. |
+| Place a film | Use [film previews](../../../design-system/src/design/film-preview.mjs). A · Compact keeps a collection scannable. B · Full frame gives an individual story the width of the reading column. Read the [placement rules](references/films.md#placement) and check the no-script and reduced-motion paths. |
 | Design a reading pattern | Check `design-system/src/design/entry.mjs`, `design-system/src/writing.mjs`, `design-system/src/design/study.mjs` and the guide’s Reading and Humanity sections. Read `PERSONAL-SITE.md` before working on production templates or content. |
 
 ## Protect the character of the site

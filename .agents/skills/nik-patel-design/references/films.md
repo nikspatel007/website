@@ -30,6 +30,12 @@ Fill in the parts that affect the image. Keep exact text and factual screen cont
 
 Use real footage for real events. Use Remotion for timing, titles and reproducible cuts. Use 3D when light, tension or parallax carries the idea. Use a generator for an original illustrative insert when it helps. Check its output before editing it in. Keep the timeline frame-based and preserve the source. Follow the scene for color. Use upright Newsreader for personal lines and DM Sans for small credits.
 
+## Placement
+
+Use the reading context to choose the cover. A Garba entry within Pursuits gets **A · Compact**. Keep the small still beside the play mark, film title, credit and duration. A story devoted to that same lesson gets **B · Full frame**. Use the whole reading column and leave room in the poster for a legible control away from faces, hands and feet. Preserve the image ratio and choose a different still if the control would obscure a key moment.
+
+Use the same title, credit, duration and destination in both contexts. Keep one tap target and a descriptive link in Markdown. Wait for the reader to choose Play. Preserve keyboard access, focus return and a readable fallback. Keep motion off under reduced motion unless requested. Confirm the source and publication rights for each release. Photo placement is a separate decision.
+
 ## Review
 
 - Watch the first, last and fastest frames, each cut on both sides, and every point where objects touch. Inspect text over the busiest frame. Check the real crop and control area on a phone.

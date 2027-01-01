@@ -18,6 +18,8 @@ Contact opens and closes instantly. Keep the address one tap away.
 
 [Short films](/design/motion/) shows how a thread connects two places in *Patang* and why *The Next Beat* stays in the room after a Garba turn. Both are approved references for writing and direction. Read each cut by time or use the prompts to start a new story.
 
+[Film placement](/design/motion/#placement) uses A · Compact in collections and B · Full frame in individual stories. The same still waits for the reader to press Play.
+
 [A closer look](/design/motion/#study) is a separate illustration study under review.
 
 ## Icons

@@ -146,6 +146,15 @@ The [cut notes](src/design/film-guide.mjs) supply both HTML and Markdown. Each s
 
 Approval covers storytelling and direction. Keep private footage, portraits and mixes outside the public project. Placement inside My roots remains an option for a separate release decision. Keep the homepage breeze, instant Contact and ordinary reading surfaces unchanged.
 
+### Film placement · approved
+
+Open **Film placement** in the [motion guide](http://127.0.0.1:4174/design/motion/#placement). Both examples use the same public illustration and link to the same study. Compare how much room the next entry has.
+
+- **A · Compact** belongs in collections. Put a small still beside the play mark, title, credit and running time. The entire row is one link.
+- **B · Full frame** belongs in individual stories. Use the reading column at the poster’s natural ratio. Protect the subject when placing the title and play mark.
+
+The [preview component](src/design/film-preview.mjs) takes a public poster, destination, title, credit and duration. Choose the layout with `collection` or `story`. Use a cover with space along the bottom edge. The [guide styles](public/motion-study.css) and [example player](public/motion-study.js) stay out of ordinary pages. Link to a readable fallback and preserve the source link in Markdown.
+
 ### Cinematic illustration · proposal
 
 Watch [A closer look](http://127.0.0.1:4174/design/motion/#study). This 19-second study brings three examples together to review their visual language. In a story, choose the one shot that serves the subject. Leave the surrounding page still.

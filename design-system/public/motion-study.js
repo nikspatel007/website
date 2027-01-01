@@ -142,5 +142,33 @@ export function preview(root,win=window){
 
 if(typeof document!=='undefined'){
   const root=document.querySelector('.motion-study')
-  if(root)preview(root)
+  if(root){
+    preview(root)
+    const player=root.querySelector('[data-play]')
+    const slider=root.querySelector('.transport input')
+    const placement=root.querySelector('#placement')
+    function openPlacement(){
+      if(location.hash==='#placement')placement.open=true
+    }
+    openPlacement()
+    window.addEventListener('hashchange',openPlacement)
+    let origin
+    for(const link of placement.querySelectorAll('a[href="#study"]')){
+      link.addEventListener('click',event=>{
+        if(event.button!==0||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey)return
+        event.preventDefault()
+        origin=link
+        root.querySelector('#study').scrollIntoView({block:'start'})
+        const control=player.hidden?slider:player
+        control.focus({preventScroll:true})
+        if(!player.hidden&&player.dataset.running!=='true')player.click()
+      })
+    }
+    root.querySelector('[data-controls]').addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&origin){
+        origin.focus()
+        origin=null
+      }
+    })
+  }
 }
