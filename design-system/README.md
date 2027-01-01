@@ -139,6 +139,8 @@ Open and close Contact instantly. The reader can reach the email address on the 
 
 Watch [A closer look](http://127.0.0.1:4174/design/motion/). This 19-second study brings three examples together to review their visual language. In a story, choose the one shot that serves the subject. Leave the surrounding page still.
 
+[Patang](films/README.md) is a second proposal. A wooden reel turns, a knot comes into focus and the view opens to a red kite over Lake Michigan. The story comes from [My roots](../content/roots.md). The standalone Remotion project uses Three.js for the paper, bamboo, camera and water. Its timed sound is optional. The proposed home for playback is inside My roots, after the visitor chooses the picture. Keep the homepage breeze and ordinary reading surfaces unchanged.
+
 | If the reader would benefit from seeing… | Try | Example |
 | --- | --- | --- |
 | Where a detail belongs | Begin close, then widen the frame. | Chicago appears at the other end of the kite string. The homepage keeps its fixed view. |

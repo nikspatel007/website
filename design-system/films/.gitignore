@@ -1,0 +1,4 @@
+# Render outputs, local sound mix and the font copied by prepare.mjs.
+/node_modules/
+/out/
+/public/

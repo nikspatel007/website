@@ -21,6 +21,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 | Adjust type, color, spacing or component states | Use the semantic tokens, `design-system/public/style.css` and the shared component in `design-system/src/design/`. Keep guide-only layout in `public/guide.css` under the design system. Demonstrate behavior in the guide. |
 | Change the identity or motion | Check `design-system/src/identity.mjs` and `design-system/public/kite-motion.js`. Retain the original signature proportions and the connection from the pen stroke to the thread. Keep the skyline still. |
 | Explore story motion | Start with a question a still image leaves open. Read the motion section in the guide. Use an existing illustration or published detail. Plan what the reader sees first, what changes and what they notice at the end. Keep the experiment in the guide. |
+| Direct a short film | Read the [Patang study](../../../design-system/films/README.md). Name a real detail and what changes when the camera moves. Study the technique in a reference. Compose an original sequence from Nik’s published material. Time the edit in Remotion and use Three.js when depth or light carries the idea. Check the cut muted on a phone, then with sound. |
 | Design a reading pattern | Check `design-system/src/design/entry.mjs`, `design-system/src/writing.mjs`, `design-system/src/design/study.mjs` and the guide’s Reading and Humanity sections. Read `PERSONAL-SITE.md` before working on production templates or content. |
 
 ## Protect the character of the site
@@ -42,6 +43,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - Keep the guide unsigned. Check that the built homepage, reading pages and contact panel use the same approved components as the guide. Preview content and comparison controls stay out of the public build. Do not infer permission to publish drafts from a design approval.
 - Keep the existing 4.6 second homepage breeze. A cinematic study can use a wider view to establish place, follow one line between illustrations or move in to reveal a detail. At `/design/motion/`, see the three examples in “A closer look”. These are proposals. Preserve the finished diagram and one-tap Raw view outside the film.
 - For a film, keep the page usable before play and after pause. Provide intentional playback, an accessible timeline, still frames and the same meaning in Markdown. Keep motion within the illustration. Avoid flashing backgrounds, automatic replay, scroll capture and animated article text. With reduced motion offer manual frames. Test Escape, hidden tabs, script-free reading and immediate Contact focus return.
+- Keep rendered films, scores and their dependencies separate from the site build. For the Patang proposal, run `npm ci`, `npm test` and `npm run proof` from `design-system/films`. Keep My roots behind the picture. Release and placement need their own decision.
 
 ## Record a decision
 

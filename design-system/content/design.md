@@ -18,6 +18,8 @@ Contact opens and closes instantly. Keep the address one tap away.
 
 [Watch A closer look](/design/motion/), a short study in cinematic illustration. A wide view establishes place. One continuous line connects an idea to its sketch. A close-up reveals a detail in the story. These examples are under review.
 
+In a second study, *Patang*, a close view of a knot in bamboo opens into a view of Chicago across Lake Michigan. The line comes from My roots. The proposed film would play on request inside that story. The editable Remotion project lives in the repository under `design-system/films`.
+
 ## Icons
 
 The pen leaves a line. The eye picks it up as a horizon. In the mountains, it becomes a trail. The dot from the eye seals the letter.
