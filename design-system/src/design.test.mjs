@@ -370,6 +370,45 @@ test('Both Lumen sketches use the original grids from The blue loop',()=>{
   assert.match(read('design/index.md'),/!\[Sketch 1 .*Sketch 6 .*blue loop.*\]\(\/lumen-strawberry\.png\)/)
 })
 
+test('Time and change distinguishes an observed revision from two imagined outcomes',()=>{
+  const post=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(post.includes('It saw a heart in the first one. By the sixth, it saw a strawberry.'))
+  for(const page of [read('design/index.html'),read('design/index.md')]){
+    assert.ok(page.includes('Time and change.'))
+    const study=page.split('Time and change')[1].split('Components')[0]
+    const titles=[...study.matchAll(/(?:<h4>|#### )(\w+)/g)].map(m=>m[1])
+    assert.deepEqual(titles,['Iteration','Learning','Compounding'])
+    const [work,learner,teacher]=study.split(/(?:<h4>|#### )\w+/).slice(1)
+    assert.match(work,/same work.*improved/)
+    assert.match(work,/first sketch.*heart.*sixth.*strawberry/)
+    assert.doesNotMatch(work,/Imagined scene/)
+    assert.match(learner,/new problem without a prompt/)
+    assert.match(learner,/Imagined scene.*Lumen/)
+    assert.match(teacher,/Imagined scene.*red scarf.*teacher/)
+    assert.doesNotMatch(study,/<script|<button|<details/)
+  }
+})
+
+test('The three standalone Markdown illustrations match the guide views and reading order',()=>{
+  const plate='studies/time-and-change.webp'
+  const data=readFileSync('dist/'+plate)
+  assert.deepEqual(data,readFileSync('public/'+plate))
+  const html=read('design/index.html').split('id="time-and-change"')[1].split('Components')[0]
+  const md=read('design/index.md').split('### Time and change')[1].split('## Components')[0]
+  const matches=[...md.matchAll(/!\[([^\]]+)\]\(\/studies\/(\w+)\.svg\)/g)]
+  assert.deepEqual(matches.map(m=>m[2]),['iteration','learning','compounding'])
+  const views=[...html.matchAll(/<svg [^>]+>[\s\S]*?<\/svg>/g)]
+  assert.equal(views.length,3)
+  const source='data:image/webp;base64,'+data.toString('base64')
+  matches.forEach(([,alt,key],i)=>{
+    const svg=read('studies/'+key+'.svg').trim()
+    assert.ok(svg.includes('aria-label="'+alt+'"'))
+    assert.ok(svg.includes('viewBox="0 '+['500 1024 510','0 1024 486','1024 1024 512'][i]+'"'))
+    assert.ok(svg.includes('href="'+source+'"'))
+    assert.equal(svg.replace(source,'/'+plate),views[i][0])
+  })
+})
+
 test('What counts changes only the mark and preserves the ten outputs in both formats',()=>{
   const source=readFileSync('../content/lens/2026-12-23-what-counts.md','utf8')
   assert.match(source,/ten things and I throw eight away, I got two results/)

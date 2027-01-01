@@ -81,6 +81,12 @@ In [What counts](https://nik-patel.com/lens/#2026-12-23-what-counts), imagine ke
 
 <!-- specimen pen -->
 
+### Time and change
+
+Keep one detail recognizable across two moments. Choose the pair by what changes.
+
+<!-- specimen change -->
+
 ## Components
 
 <!-- specimen navigation -->

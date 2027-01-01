@@ -11,6 +11,8 @@ Use this workflow for a personal film, a spoken introduction or a short written 
 
 For an essay, let the first sentence carry the invitation. For a caption, add what a picture cannot tell. For a film, cut any line the image already says. A quiet scene can do the work of a paragraph.
 
+When the story turns on [time and change](../../../../design-system/README.md#time-and-change), carry one detail across the cut. Show a new version for iteration, a new problem solved independently for learning, or a student teaching the next group for compounding. Choose the ending the source supports. Keep imagined scenes clearly labeled.
+
 ## Direction
 
 Plan each shot around the source, what changes and where the eye goes next. Use the [approved cuts](../../../../design-system/src/design/film-guide.mjs) as editable examples.

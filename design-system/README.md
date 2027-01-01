@@ -13,6 +13,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
 | [Diagrams and illustrations](#diagrams-and-illustrations) | Trace a process with a diagram. Show a consequence with an illustration. | Approved · C |
 | [Visual metaphors](#visual-metaphors) | Start with a gesture. Let an object carry the idea when the story gives it a second use. | Approved · A first, B second |
+| [Time and change](#time-and-change) | Keep one detail recognizable while the work, the learner or the reach of a lesson changes. | Approved · B, A, C |
 | [Technical architecture](#technical-architecture) | Show the system map, then follow a real example through it. | Approved |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
@@ -298,6 +299,20 @@ For a silent phone proof, build the guide, install the film dependencies and run
 **B · The blue loop is a second option.** Use it when a detail from the story can do a physical job. In [The blue loop](../content/posts/2026-12-06-the-blue-loop.md), the reviewer overlooked the loop above a strawberry. In the illustration, that loop bears the weight of the fruit. It also gives the hand a way to pick this berry out of a basket.
 
 The guide shows both treatments for comparison. Keep the kite out of this example. The [four illustrations](public/studies/lumen-metaphors.webp) interpret Lumen’s sketch. See the [worked example](src/design/metaphors.mjs) for the individual views and selectable captions.
+
+### Time and change
+
+Start with what the reader should notice in the second moment. Keep one detail familiar enough to connect the two. Choose one of the [three illustrations](public/studies/time-and-change.webp) by the claim the story can support.
+
+| Pattern | When to use it | What to show |
+| --- | --- | --- |
+| **B · Iteration** | What improved in the work? | Compare two versions of the same thing at a similar scale. In [The blue loop](../content/posts/2026-12-06-the-blue-loop.md), the first sketch looks like a heart. By the sixth, the viewer can recognize a strawberry. |
+| **A · Learning** | Can the learner apply the lesson independently? | Change the problem. Keep the gesture. Imagine a human circling the blue loop, then Lumen picking out a lit window in a new painting without a prompt. |
+| **C · Compounding** | How does one result create the ability to produce more? | Follow the learner into a new role. Imagine the [Garba](../content/pursuits/garba.md) student in the red scarf teaching the turn to two more dancers. |
+
+**When two fit**, ask what the second moment proves. A better draft supports B. To use A, look for independent judgment on a fresh task. For C, show the new teacher. A bigger crowd alone shows scale.
+
+Check the pair with the captions hidden. Can a reader find the same detail and tell what changed? For a film, carry that detail across the cut. The sketchbook interprets published work. The skyline and teaching scenes are imagined examples.
 
 ### Technical architecture
 

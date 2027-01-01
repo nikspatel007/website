@@ -7,6 +7,7 @@ import {photoGallery} from './photography.mjs'
 import {counts} from './counts.mjs'
 import {architectureStudy,lumenMap} from './architecture.mjs'
 import {metaphorStudy} from './metaphors.mjs'
+import {changeStudy,writeChangeViews} from './time-and-change.mjs'
 import {renderWriting} from './study.mjs'
 import {renderSkyline} from '../identity.mjs'
 import {breezeMs} from '../../public/kite-motion.js'
@@ -30,6 +31,7 @@ export function writeAssets(){
   for (const {name,href} of catalog)writeFileSync('dist'+href,icon(name,{file:true})+'\n')
   mkdirSync('dist/studies',{recursive:true})
   copyFileSync('public/studies/lumen-metaphors.webp','dist/studies/lumen-metaphors.webp')
+  writeChangeViews()
   writeFileSync('dist'+lumenMap.href,lumenMap.svg+'\n')
   for (const {href,svg} of counts)writeFileSync('dist'+href,svg+'\n')
   writeFileSync('dist/studies/lens.svg',lensStudy())
@@ -65,7 +67,9 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
   }],{level:3})
   const architecture=architectureStudy()
   const metaphors=metaphorStudy()
+  const change=changeStudy()
   const specimens={
+    change:[change.html,change.md],
     metaphors:[metaphors.html,metaphors.md],
     architecture:[architecture.html,architecture.md],
     ...Object.fromEntries(counts.map(({key,href,alt})=>[key,[
