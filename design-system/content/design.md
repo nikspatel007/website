@@ -123,6 +123,24 @@ Use the heading “Through my lens”. Give each idea a title and the detail tha
 
 Show what Nik keeps working on and link to longer stories. Give each pursuit a stable address as it evolves. The dot in Flying is the propeller hub. In DJing it becomes the label at the center of the record.
 
+## Editorial voice
+
+Lead with the point. Use plain English and keep the words that make the claim precise.
+
+### Plain English
+
+> I let my AI agents book meetings with me.
+
+The opening of [Work](https://nik-patel.com/work/) tells us what the agents can do.
+
+### Precision
+
+> I do want a call before an agent makes a promise on my behalf.
+
+“On my behalf” tells us whose commitment is at stake. Cutting those words changes the meaning.
+
+Candor and quiet confidence are optional. Sometimes it helps to say who held things up. Sometimes the decision itself says enough.
+
 ## Photography
 
 **Field notes · approved.** Tell the story first. Choose one detail a reader can see or something the photographer remembers. Offer Technique underneath when a verified choice helps explain the picture.

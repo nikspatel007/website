@@ -1,6 +1,6 @@
 ---
 name: nik-patel-design
-description: Design, extend or review Nik-Patel.com and its personal design system. Use for original SVG icons, visual identity, tokens, typography, spacing, interface states, the kite, cinematic illustration, personal film storylines and direction, Blog, Lens, Pursuits, Contact, Markdown reading layouts, Polished / Raw diagrams and production checks for these components. Scope this to Nik Patel’s personal site and its reusable assets. Skip unrelated company sites, infrastructure and prose-only edits.
+description: Design, extend or review Nik-Patel.com and its personal design system. Use for site editorial voice, original SVG icons, visual identity, tokens, typography, spacing, interface states, the kite, cinematic illustration, personal film storylines and direction, Blog, Lens, Pursuits, Contact, Markdown reading layouts, Polished / Raw diagrams and production checks for these components. Scope this to Nik Patel’s personal site and its reusable assets. Skip unrelated company sites, infrastructure and off-site prose edits.
 ---
 
 # Nik Patel design
@@ -17,6 +17,7 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 
 | Task | How to proceed |
 | --- | --- |
+| Write or edit site copy | Follow [editorial voice](../../../design-system/README.md#editorial-voice). Say the point directly in plain English. Keep precise wording when it changes the meaning. Check the claim against the source and read it aloud. Use candor and understatement selectively. |
 | Draw, select or maintain icons | Follow [the icon workflow](references/icons.md). Search by meaning first. Distinguish reusable symbols, one-off illustrations, controls and service marks. Use named originals from the catalog. |
 | Adjust type, color, spacing or component states | Use the semantic tokens, `design-system/public/style.css` and the shared component in `design-system/src/design/`. Keep guide-only layout in `public/guide.css` under the design system. Demonstrate behavior in the guide. |
 | Change the identity or motion | Check `design-system/src/identity.mjs` and `design-system/public/kite-motion.js`. Retain the original signature proportions and the connection from the pen stroke to the thread. Keep the skyline still. |

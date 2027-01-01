@@ -18,6 +18,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
+| [Editorial voice](#editorial-voice) | Open directly in plain, precise English. | Opening and wording chosen |
 
 ## Run the guide
 
@@ -378,6 +379,16 @@ Use the first sentence as a preview. Each title links to its essay. The first se
 Open Work with a decision Nik made. Show why it mattered, what he weighed and what happened. When the outcome is still open, name the next question or the measure he wants to track. Keep the short professional background below the story. Put profile links in the shared Contact panel. Leave the essay list on the Blog page.
 
 **Quotation.** Use a Markdown blockquote for Nik’s exact words when they reveal his reasoning. The preview sets the quote in upright Newsreader with a 2 px neutral rule, 1.12rem of inset and 1.6rem of space above and below. It stays still and uses the same text in Copy Markdown.
+
+## Editorial voice
+
+Start with the thing Nik did, noticed or decided. Use familiar words. Keep the detail that makes the statement accurate, even if it takes a longer sentence.
+
+In [Work](../content/work.md), “I let my AI agents book meetings with me” gives the reader a concrete example of permission. Later, “before an agent makes a promise on my behalf” tells the reader exactly when Nik wants a call. Both are direct.
+
+**Editing test.** Cut the introduction and read the sentence aloud. If a shorter version changes who is responsible, how certain Nik is or when a decision applies, restore the missing words. Check any new qualifier against the source.
+
+Candor and understatement are options. Let Nik acknowledge his own part when it matters. A specific fact can carry confidence on its own. Skip the extra sentence explaining what readers should admire.
 
 ## Publishing and maintenance
 

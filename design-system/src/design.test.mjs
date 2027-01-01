@@ -712,6 +712,17 @@ test('Review sheets use the source paths at actual editorial and control sizes',
   assert.throws(()=>comparison(['missing/icon']),/existing icon keys/)
 })
 
+test('Editorial voice uses the same published Work excerpts in HTML and Markdown',()=>{
+  const work=readFileSync('../content/work.md','utf8')
+  const md=read('design/index.md').split('## Editorial voice\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<section aria-labelledby="editorial-voice">')[1].split('</section>')[0]
+  const examples=[...md.matchAll(/^> (.+)$/gm)].map(match=>match[1])
+  assert.equal(examples.length,2)
+  assert.deepEqual([...html.matchAll(/<blockquote>\s*<p>(.+?)<\/p>/g)].map(match=>match[1]),examples)
+  for(const line of examples)assert.ok(work.split('\n').includes(line),line)
+  for(const page of [md,html])assert.ok(page.includes('https://nik-patel.com/work/'))
+})
+
 test('Guide and agent use the same approved decision list',()=>{
   const rules=readFileSync('../.agents/skills/nik-patel-design/references/decisions.md','utf8').trim()
   const skill=readFileSync('../.agents/skills/nik-patel-design/SKILL.md','utf8')
