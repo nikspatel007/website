@@ -712,6 +712,21 @@ test('Review sheets use the source paths at actual editorial and control sizes',
   assert.throws(()=>comparison(['missing/icon']),/existing icon keys/)
 })
 
+test('Lens pairs conviction and reflection with the published entries in both guides',()=>{
+  const md=read('design/index.md').split('### Lens\n')[1].split('\n### Pursuits')[0]
+  const html=read('design/index.html').split('<h3 id="lens">Lens</h3>')[1].split('<h3 id="pursuits">')[0]
+  for(const [form,slug] of [
+    ['B · Conviction','2026-12-23-what-counts'],
+    ['C · Reflection','2026-12-30-care']
+  ]){
+    const [heading,body]=readFileSync('../content/lens/'+slug+'.md','utf8').trim().split('\n\n')
+    const title=heading.slice(2), href='https://nik-patel.com/lens/#'+slug
+    assert.ok(md.includes('**'+form+'** · ['+title+']('+href+')\n\n> '+body))
+    assert.ok(html.includes('<strong>'+form+'</strong> · <a href="'+href+'">'+title+'</a>'))
+    assert.ok(html.split('<strong>'+form+'</strong>')[1].split('<strong>')[0].includes('<blockquote>\n<p>'+body+'</p>'))
+  }
+})
+
 test('Editorial voice uses the same published Work excerpts in HTML and Markdown',()=>{
   const work=readFileSync('../content/work.md','utf8')
   const md=read('design/index.md').split('## Editorial voice\n')[1].split('\n## ')[0]

@@ -117,7 +117,19 @@ Open with a linked title and the first sentence of an essay. Give the reader one
 
 ### Lens
 
-Use the heading “Through my lens”. Give each idea a title and the detail that shaped it. Let people link to a single entry.
+Under “Through my lens”, give each thought a title, a concrete detail and its own link. Choose the form that matches how certain Nik is.
+
+**B · Conviction** · [What counts](https://nik-patel.com/lens/#2026-12-23-what-counts)
+
+> If an agent produces ten things and I throw eight away, I got two results. I want to know what those two cost.
+
+Nik has decided which results count. That choice tells us what he wants to measure.
+
+**C · Reflection** · [Care](https://nik-patel.com/lens/#2026-12-30-care)
+
+> I keep thinking about the difference between delivering something and making someone feel cared for. Sometimes that difference is a human connection.
+
+“Sometimes” keeps the thought open. The reader can tell what Nik is still thinking about without a question at the end.
 
 ### Pursuits
 

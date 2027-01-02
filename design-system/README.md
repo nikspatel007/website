@@ -18,6 +18,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
+| [Lens](#lens) | Let the wording reflect how sure Nik is. | B · Conviction and C · Reflection approved |
 | [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
 
 ## Run the guide
@@ -373,6 +374,15 @@ Use the first sentence as a preview. Each title links to its essay. The first se
 **Publishing.** Write the essay once in Markdown. The [opening sentence helper](src/writing.mjs) takes the opening sentence from the first paragraph of prose, skipping headings, cover images and code blocks. It keeps the words inside links and emphasis. If there is no prose, show the title alone. Copy Markdown includes the same title links and opening sentences.
 
 **Layout.** Set each opening sentence in DM Sans at 1rem with a line height of 1.55 and a maximum width of 48ch. Allow the sentence to wrap. Leave 0.45rem between the title and its opening line, and 1.65rem between entries.
+
+### Lens
+
+Ask what Nik has decided and what he is still trying to understand. Both forms belong under “Through my lens”. Choose the one that fits the source.
+
+- **B · Conviction.** State the view in the first person. Show how it guides a decision. In [What counts](../content/lens/2026-12-23-what-counts.md) Nik wants to know the cost of the two results he would keep.
+- **C · Reflection.** Name the detail that made Nik pause and leave room for what he is still working out. In [Care](../content/lens/2026-12-30-care.md) the word “sometimes” leaves room for other ways people feel cared for. A reflection can end with a statement.
+
+When a story prompts an entry, give readers enough context to understand the idea on its own. For example, [The blue loop](../content/posts/2026-12-06-the-blue-loop.md) describes what the second AI left out. A conviction could explain when Nik wants to see the original work. A reflection could explore what else he might miss by relying on summaries. Use the article link for readers who want the story. Keep B and C as editing guidance in the design system.
 
 ### Work page · approved direction
 
