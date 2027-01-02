@@ -1,9 +1,9 @@
+import {plate,sketches} from './strawberry.mjs'
 import {icon} from './icons.mjs'
 import {tokens} from './tokens.mjs'
 
 const {ink,muted,interaction:red}=tokens.colors
 const source='https://nik-patel.com/writing/2026-12-06-the-blue-loop/'
-const plate='/lumen-strawberry.png'
 const title='Lumen’s blind review'
 const alt='Lumen sends each sketch to a second AI for a description. The intended subject stays hidden.'
 const href='/studies/lumen-map.svg'
@@ -31,12 +31,6 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 126" width="
 </svg>`
 export const lumenMap={href,svg}
 
-// The two 16 × 16 grids in the published plate use 30 source pixels per cell.
-// Keep the original pixels and make the printed descriptions selectable.
-const sketches=[
-  {number:1,x:35,alt:'A red heart shape.',quote:'A red pixel heart'},
-  {number:6,x:655,alt:'A strawberry with a blue loop above its leaves.',quote:'A red strawberry with green leaves, slightly shifting.'}
-]
 const ending='It never mentioned the blue loop.'
 const arrow='<svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8H29m-7-6 7 6-7 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const pen=`<svg viewBox="0 0 100 15" aria-hidden="true"><path d="M2 12C29 7 82 17 95 4" fill="none" stroke="${red}" stroke-width="1.8" stroke-linecap="round"/><circle cx="95" cy="4" r="3.5" fill="${red}"/></svg>`

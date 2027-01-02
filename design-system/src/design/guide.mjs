@@ -9,6 +9,7 @@ import {architectureStudy,lumenMap} from './architecture.mjs'
 import {metaphorStudy} from './metaphors.mjs'
 import {changeStudy,writeChangeViews} from './time-and-change.mjs'
 import {renderWriting} from './study.mjs'
+import {plate,strawberryStudy} from './strawberry.mjs'
 import {renderSkyline} from '../identity.mjs'
 import {breezeMs} from '../../public/kite-motion.js'
 
@@ -69,6 +70,7 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
   const metaphors=metaphorStudy()
   const change=changeStudy()
   const specimens={
+    sketches:[strawberryStudy({href:plate}),'![Sketch 1 resembles a heart. In Sketch 6 a blue loop rises above the strawberry’s leaves.]('+plate+')'],
     change:[change.html,change.md],
     metaphors:[metaphors.html,metaphors.md],
     architecture:[architecture.html,architecture.md],

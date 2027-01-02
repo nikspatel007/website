@@ -45,7 +45,7 @@ The envelope opens all contact options. A smaller mail icon identifies the email
 
 The first eye looked flat. Lifting one corner gave the horizon room to cross the iris.
 
-Show the finished diagram first. Offer Raw when the draft reveals a decision. Keep real notes in the author’s hand and label any reconstruction.
+Show the finished diagram first. Offer Raw when the draft reveals a decision. On phones, tap Compare to see both drawings side by side. On a wide desktop, drag the divider or use the arrow keys. Keep real notes in the author’s hand and label any reconstruction.
 
 ## Diagrams and illustrations
 
@@ -117,7 +117,9 @@ Open with a linked title and the first sentence of an essay. Give the reader one
 
 **A · Editorial** is the current preference for [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches). Let readers get to “Look at the top of the strawberry” before they see it. **B · Visual storytelling** brings the first drawing into the opening when readers need that context.
 
-Keep the same interactive figure in either layout. Open on Sketch 6. Readers can tap Sketch 1 or use Compare to see what changed. The published slider supports a mouse and keyboard. A one-tap comparison for phones is under review.
+Keep the same interactive figure in either layout. Open on Sketch 6. Tap Sketch 1 to see where Lumen started. Compare lets you check what the second AI said about each drawing.
+
+<!-- specimen sketches -->
 
 ### Lens
 

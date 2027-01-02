@@ -10,7 +10,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
 | [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
 | [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
-| [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
+| [Humanity](#humanity) | Polished first, one-tap comparison on phones | Approved |
 | [Diagrams and illustrations](#diagrams-and-illustrations) | Trace a process with a diagram. Show a consequence with an illustration. | Approved · C |
 | [Visual metaphors](#visual-metaphors) | Start with a gesture. Let an object carry the idea when the story gives it a second use. | Approved · A first, B second |
 | [Time and change](#time-and-change) | Keep one detail recognizable while the work, the learner or the reach of a lesson changes. | Approved · B, A, C |
@@ -276,7 +276,9 @@ Write two standard Markdown images in a single paragraph. Give each local image 
 ```
 
 - Use matching proportions and align the subject in both images. Show original work with permission. Label any reconstruction. A post with no draft needs just its normal image.
-- Above the image, Polished and Raw are keyboard-accessible buttons. Wide screens with a fine pointer also get Compare. Drag the divider or use the arrow keys, Home and End. No view changes automatically.
+- Put Polished, Raw and Compare above the image. Give each button a visible label and a touch target of at least 44 pixels. Start with the finished image.
+- On a phone or touch screen, one tap on Compare shows both complete images side by side. Put the earlier image on the left and the finished one on the right. Label both. Keep normal vertical scrolling available.
+- On screens at least 48rem wide with a fine pointer and hover, Compare opens a divider. Drag it or use the arrow keys, Home and End. Keep Compare selected when the available controls change.
 - With reduced motion, switch immediately. Without JavaScript, use the Raw disclosure below the diagram. Copied Markdown keeps both files and their descriptions.
 - The guide processes pairs with [renderWriting](src/design/study.mjs). The public site still has its own publishing pipeline. Use this renderer, [styles](public/study.css) and [interaction](public/study.js) together wherever the pattern is adopted.
 
@@ -380,7 +382,7 @@ Use the first sentence as a preview. Each title links to its essay. The first se
 
 **The blue loop.** A · Editorial is the current preference for this essay. Let the opening thought develop on its own. When Nik asks the reader to look at the strawberry, show the [interactive sketches](https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches). B · Visual storytelling is an alternative when the reader needs an image to understand the opening.
 
-**Keep the viewer.** Use the same [study component](src/design/study.mjs) in either layout. Start with Sketch 6. Keep Sketch 1 one tap away. On a wide screen with a fine pointer, Compare lets readers drag the divider or use the keyboard. A touch comparison can show both complete drawings together in one tap. That variation is under review. Keep the published Markdown image and its description intact.
+**Keep the viewer.** Use the same [study component](src/design/study.mjs) in either layout. Start with Sketch 6. Keep Sketch 1 one tap away. Compare follows the [shared comparison pattern](#humanity). Put the two descriptions under the sketches as readable text. Keep the following paragraph in place when readers tap between views on a phone. Keep the published Markdown image and its description intact.
 
 ### Lens
 

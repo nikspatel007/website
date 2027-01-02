@@ -4,7 +4,7 @@ import {findIcons,indexIcons} from './design/catalog.mjs'
 import {runInNewContext} from 'node:vm'
 import {tokens} from './design/tokens.mjs'
 import {contactComponent} from './design/contact.mjs'
-import {renderWriting} from './design/study.mjs'
+import {renderWriting,study} from './design/study.mjs'
 import {photoGallery} from './design/photography.mjs'
 import {catalog,icon,names} from './design/icons.mjs'
 import assert from 'node:assert/strict'
@@ -611,13 +611,23 @@ test('An isolated Polished and Raw image pair is a progressive enhancement to Ma
   assert.match(read('study.css'),/\.study\[data-mode=split\] \.divider::after/)
 })
 
-test('Raw is one action on touch and the optional range stays in sync on desktop',()=>{
+test('Compare keeps the draft on the left and escapes labels and captions',()=>{
+  const figure=study('<img src="last.png">','<img src="first.png">',{
+    labels:['Fin<ish','D&raft'], captions:['<last>','first & early']
+  })
+  assert.match(figure,/<figcaption[^>]*>.*D&amp;raft.*first &amp; early.*Fin&lt;ish.*&lt;last&gt;/)
+  assert.doesNotMatch(figure,/<last>/)
+  assert.match(read('study.css'),/\.study\[data-mode=pair\] \.layers[^}]+grid-template-columns:/)
+  assert.match(read('study.css'),/\.study\[data-mode=pair\] \.draft\{[^}]*order:-1/)
+})
+
+test('One tap compares both images on touch while desktop keeps a keyboard-operable divider',()=>{
   const control=()=>{
     const el={listeners:{},setAttribute(key,value){this[key]=value},
       addEventListener(key,handler){this.listeners[key]=handler}}
     return el
   }
-  const buttons=['polished','raw','split'].map(view=>({...control(),dataset:{view},textContent:view}))
+  const buttons=['polished','raw','split'].map(view=>({...control(),dataset:{view},textContent:view,hidden:false}))
   const views={querySelectorAll:()=>buttons}
   const rawImage={...control(),complete:true,naturalWidth:360}
   const raw={...control(),querySelector:()=>rawImage}
@@ -629,7 +639,7 @@ test('Raw is one action on touch and the optional range stays in sync on desktop
   runInNewContext(read('study.js'),{document:{querySelectorAll:()=>[figure]},matchMedia:()=>media})
   assert.equal(figure.dataset.mode,'polished')
   assert.equal(views.hidden,false)
-  assert.equal(buttons[2].hidden,true)
+  assert.equal(buttons[2].hidden,false)
   assert.equal(range.hidden,true)
   assert.equal(raw['aria-hidden'],'true')
   buttons[1].listeners.click()
@@ -637,9 +647,26 @@ test('Raw is one action on touch and the optional range stays in sync on desktop
   assert.equal(art['aria-hidden'],'true')
   assert.equal(buttons[1]['aria-pressed'],'true')
   assert.equal(raw['aria-hidden'],'false')
+  function checkPair(){
+    assert.equal(figure.dataset.mode,'pair')
+    assert.equal(buttons[2].hidden,false)
+    assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','false','true'])
+    assert.equal(range.hidden,true)
+    assert.equal(raw['aria-hidden'],'false')
+    assert.equal(art['aria-hidden'],'false')
+  }
+  buttons[2].listeners.click()
+  checkPair()
+  assert.ok(!range.focused)
+  buttons[0].listeners.click()
+  assert.equal(figure.dataset.mode,'polished')
+  assert.equal(raw['aria-hidden'],'true')
+  buttons[2].listeners.click()
+  checkPair()
   media.matches=true
   media.listeners.change()
-  assert.equal(buttons[2].hidden,false)
+  assert.equal(figure.dataset.mode,'split')
+  assert.equal(range.hidden,false)
   buttons[2].listeners.click()
   assert.equal(range.focused,true)
   assert.equal(range.hidden,false)
@@ -648,7 +675,15 @@ test('Raw is one action on touch and the optional range stays in sync on desktop
   range.listeners.input()
   assert.equal(figure.style['--reveal'],'73%')
   assert.equal(range['aria-valuetext'],'73% raw, 27% polished')
+  range.value=100
+  range.listeners.input()
+  assert.equal(art['aria-hidden'],'true')
   media.matches=false
+  media.listeners.change()
+  checkPair()
+  buttons[1].listeners.click()
+  assert.equal(figure.dataset.mode,'raw')
+  media.matches=true
   media.listeners.change()
   assert.equal(figure.dataset.mode,'raw')
   assert.equal(range.hidden,true)
@@ -713,6 +748,12 @@ test('Review sheets use the source paths at actual editorial and control sizes',
 })
 
 test('The composition notes in HTML and Markdown point to the working sketch viewer',()=>{
+  const sketch=read('design/index.html').split('id="sketches">')[1].split('</figure>')[0]
+  assert.match(sketch,/data-view="polished" aria-pressed="true">Sketch 6/)
+  assert.match(sketch,/data-view="raw" aria-pressed="false">Sketch 1/)
+  assert.match(sketch,/data-view="split" aria-pressed="false">Compare/)
+  assert.match(sketch,/<figcaption.*“A red pixel heart”.*“A red strawberry with green leaves, slightly shifting.”/)
+  assert.equal(sketch.match(/src="\/lumen-strawberry.png"/g).length,2)
   for(const page of [read('design/index.html'),read('design/index.md')]){
     const blog=page.split(/<h3 id="blog">Blog<\/h3>|### Blog\n/)[1].split(/<h3 id="lens">|### Lens\n/)[0]
     assert.ok(blog.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches'))

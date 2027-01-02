@@ -1,5 +1,5 @@
-// Every figure starts polished. A reader can always use the two buttons
-// instead of dragging. Compare adds a keyboard-operable native range.
+// Compare is always available. Only a wide screen with a precise pointer
+// gets a draggable boundary. A touch reader sees both complete images.
 function enableStudy(figure){
   const views=figure.querySelector('.views')
   const buttons=views.querySelectorAll('button')
@@ -17,12 +17,12 @@ function enableStudy(figure){
     raw.setAttribute('aria-hidden',String(amount===0))
     polished.setAttribute('aria-hidden',String(amount===100))
   }
-  function show(mode){
-    const compare=mode==='split'
+  function show(view){
+    const mode=view==='split'&&!fine.matches?'pair':view
     figure.dataset.mode=mode
-    for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.view===mode))
-    range.hidden=!compare
-    if(compare){
+    for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.view===view))
+    range.hidden=mode!=='split'
+    if(mode==='split'){
       range.value=50
       position()
     }else{
@@ -31,14 +31,15 @@ function enableStudy(figure){
       raw.setAttribute('aria-hidden',String(mode==='polished'))
     }
   }
-  function adjust(){
-    if(!fine.matches&&figure.dataset.mode==='split')show(range.valueAsNumber>50?'raw':'polished')
-    buttons[2].hidden=!fine.matches
-  }
   raw.open=true
   show('polished')
-  adjust()
-  fine.addEventListener('change',adjust)
+  fine.addEventListener('change',()=>{
+    // A change of input device or orientation should keep Compare selected.
+    if(!['pair','split'].includes(figure.dataset.mode))return
+    const focused=figure.ownerDocument?.activeElement===range
+    show('split')
+    if(focused&&range.hidden)buttons[2].focus({preventScroll:true})
+  })
   for(const button of buttons)button.addEventListener('click',()=>{
     show(button.dataset.view)
     if(!range.hidden)range.focus({preventScroll:true})

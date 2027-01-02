@@ -210,6 +210,8 @@ test('The blue loop keeps its viewer between the invitation and the second AI’
   assert.deepEqual(buttons.map(m => m.slice(1)), [['true','Sketch 6'],['false','Sketch 1'],['false','Compare']])
   assert.match(viewer[1], /<summary>Sketch 1<\/summary>/)
   assert.match(viewer[1], /type="range"/)
+  assert.match(viewer[1], /<figcaption[^>]*>.*Sketch 1.*“A red pixel heart”.*Sketch 6.*“A red strawberry with green leaves, slightly shifting.”/)
+  assert.doesNotMatch(markdown, /<figcaption|<button/)
   assert.match(markdown, /!\[.+\]\(\/lumen-strawberry\.png\)/)
 })
 

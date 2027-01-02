@@ -4,9 +4,13 @@ const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 
 // Without enhancement the first image is still primary. The second opens
 // natively in place. All three controls and the range belong to this figure.
-export function study(polished,raw,{labels=['Polished','Raw'],name='Diagram view'}={}){
+export function study(polished,raw,{labels=['Polished','Raw'],name='Diagram view',captions=[]}={}){
   const buttons=[...labels,'Compare'].map((label,i)=>
     '<button type="button" data-view="'+['polished','raw','split'][i]+'" aria-pressed="'+(i===0)+'">'+escape(label)+'</button>'
+  ).join('')
+  // The earlier image appears at the left edge of both comparison views.
+  const caption=[1,0].map(i=>
+    '<span class="'+(i?'earlier':'finished')+'"><span>'+escape(labels[i])+'</span>'+escape(captions[i]??'')+'</span>'
   ).join('')
   return '<figure class="study">'+
     '<div class="views" role="group" aria-label="'+escape(name)+'" hidden>'+buttons+'</div>'+
@@ -14,7 +18,7 @@ export function study(polished,raw,{labels=['Polished','Raw'],name='Diagram view
     '<details class="draft"><summary>'+escape(labels[1])+'</summary>'+raw+'</details>'+
     '<span class="divider" aria-hidden="true"></span>'+
     '<input type="range" min="0" max="100" value="50" step="1" aria-label="Amount of '+escape(labels[1].toLowerCase())+' visible" hidden></div>'+
-    '</figure>'
+    '<figcaption aria-live="polite">'+caption+'</figcaption></figure>'
 }
 
 // Only an isolated pair of local Markdown images opts in. Ordinary Markdown
