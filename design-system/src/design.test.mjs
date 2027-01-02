@@ -764,6 +764,22 @@ test('Connected sentences are editing examples in both guides and preserve the s
   }
 })
 
+test('The Lumen callback returns to the opening and stays distinct from the published quotations',()=>{
+  const story=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(story.includes('a strawberry was a good place to put a strand of DNA.'))
+  assert.ok(story.includes('16 × 16 pixels'))
+  assert.ok(story.includes('It never mentioned the blue loop.'))
+  const ending='It never mentioned the blue loop above the leaves. Lumen had 256 pixels to work with and still found room for a strand of DNA.'
+  const md=read('design/index.md').split('### Callback endings\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<h3>Callback endings</h3>')[1].split('</section>')[0]
+  assert.ok(md.split('\n\n').includes(ending))
+  assert.ok(html.includes('<p>'+ending+'</p>'))
+  for(const guide of [md,html]){
+    assert.ok(guide.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/'))
+    assert.doesNotMatch(guide,/^> |<blockquote>/m)
+  }
+})
+
 test('Guide and agent use the same approved decision list',()=>{
   const rules=readFileSync('../.agents/skills/nik-patel-design/references/decisions.md','utf8').trim()
   const skill=readFileSync('../.agents/skills/nik-patel-design/SKILL.md','utf8')

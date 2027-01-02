@@ -181,6 +181,14 @@ It never mentioned the blue loop above the leaves. Nik would have missed his fav
 
 Both observations in [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/) share the verb “saw.” The paragraph breaks when the story moves from what the AI recognized to what it missed.
 
+### Callback endings
+
+**C · Chosen for [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/).** The story opens with the idea of fitting a strand of DNA into a strawberry. Here is the closing edit.
+
+It never mentioned the blue loop above the leaves. Lumen had 256 pixels to work with and still found room for a strand of DNA.
+
+Nik named the story after the detail the second AI never mentioned. The words “still found room” let us hear his delight in what Lumen did with so little space.
+
 ## Photography
 
 **Field notes · approved.** Tell the story first. Choose one detail a reader can see or something the photographer remembers. Offer Technique underneath when a verified choice helps explain the picture.

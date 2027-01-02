@@ -18,7 +18,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
-| [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B approved for paragraphs. |
+| [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
 
 ## Run the guide
 
@@ -409,6 +409,12 @@ When a sentence feels crowded, move a condition or give it a sentence of its own
 - **Parallel observations.** Let the same subject and verb carry both details when a reader can easily compare them.
 
 Start the next paragraph when the focus changes. In Work the explanation gives way to the cost of waiting. In Lumen the reader moves from what the AI saw to what it missed. Let the thought determine the length. Keep a comma when it helps the reader.
+
+### Callback endings
+
+Nik chose [ending C for The blue loop](content/design.md#callback-endings). He named the story after the detail the second AI never mentioned. That choice shows what he valued in Lumen’s drawing.
+
+Start by asking what mattered to Nik. If a detail from the opening now answers that question, bring it back and stop there. Keep the claim as narrow as the evidence. The description tells us what the second AI mentioned. Whether it could recognize the loop is an open question.
 
 ## Publishing and maintenance
 
