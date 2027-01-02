@@ -4,9 +4,9 @@ const existing='Current site'
 const study='Guide study'
 const both='Site and study'
 const families=[
-  ['layout','Layout','diagram',study,
+  ['layout','Layout','diagram',both,
     'Measure, stack, cluster, pair, grid, divider',
-    'Let related items share a line until the labels start competing for space. Then stack them in reading order.',
+    'Center the homepage under the kite. Let related items share a line until the labels start competing for space. Then stack them in reading order.',
     'shell','blocks','Check a long label in one column at phone width.'],
   ['type','Typography','blog',both,
     'Title, heading, paragraph, byline, caption, label',
@@ -18,7 +18,7 @@ const families=[
     'entry','entry','Cancel the share. Deny clipboard access and recover the selected text.'],
   ['navigation','Navigation','pursuits',both,
     'Destinations, breadcrumb, tabs, page contents, pagination',
-    'Use a trail for depth and tabs to compare views of the same subject. Let an article open on the text.',
+    'Keep the four destination icons at every width. Use a trail for depth and tabs to compare views of the same subject. Let an article open on the text.',
     'blocks','blocks','Try arrow keys, Home and End. Without scripts both panels remain readable.'],
   ['inputs','Inputs','note',study,
     'Text input, textarea, radio group, checkbox, select, validation',
@@ -54,18 +54,18 @@ const families=[
     'blocks','blocks','Check attribution in plain text and inspect the still with reduced motion.']
 ]
 const sources={
-  layout:['blocks','layout','navigation','../identity'],type:['shell'],actions:['icons'],navigation:['navigation','discovery','prose'],inputs:['blocks','discovery'],
+  layout:['blocks','layout','navigation','../identity','review'],type:['shell','typography','review','prose','strawberry'],actions:['icons'],navigation:['navigation','discovery','prose'],inputs:['blocks','discovery'],
   feedback:['entry'],overlays:['contact','entry','photography'],editorial:['blocks'],media:['film-preview','study','stories'],
   discovery:['entry','stories'],identity:['icons','../identity']
 }
 const browser={
-  layout:['layout'],
+  layout:['layout'],type:['layout'],
   actions:['entry'],navigation:['blocks','discovery'],inputs:['library'],feedback:['library','entry'],overlays:['blocks','contact','photography','entry'],
   editorial:['prose'],data:['blocks'],media:['film','photography','study'],discovery:['discovery']
 }
 export const inventory=families.map(([key,name,mark,status,parts,rule,component,style,check])=>({
   key,name,mark,status,components:parts.split(', '),example:libraryRoot+'#'+key,rule,check,
   sources:[component,...(sources[key]??[])].map(file=>file==='../identity'?'src/identity.mjs':'src/design/'+file+'.mjs'),
-  styles:[style,...({layout:['navigation','layout'],inputs:['blocks','discovery'],media:['film','study'],overlays:['entry','photography'],navigation:['discovery','prose'],editorial:['blocks'],feedback:['entry'],discovery:['film','entry']}[key]??[])].map(file=>'public/'+file+'.css'),
+  styles:[style,...({layout:['navigation','layout'],type:['layout','typography'],inputs:['blocks','discovery'],media:['film','study'],overlays:['entry','photography'],navigation:['discovery','prose'],editorial:['blocks'],feedback:['entry'],discovery:['film','entry']}[key]??[])].map(file=>'public/'+file+'.css'),
   modules:(browser[key]??[]).map(file=>'public/'+file+'.js')
 }))

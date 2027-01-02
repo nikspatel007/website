@@ -1,3 +1,5 @@
+import {writeReviewAssets} from './design/review.mjs'
+import {writeTypography} from './design/typography.mjs'
 import {writeLayout} from './design/layout.mjs'
 import {writeLibrary} from './design/library.mjs'
 import {writeReference} from './design/reference.mjs'
@@ -77,12 +79,14 @@ render('design','Design system',system.html,system.md)
 const navDir='dist'+navigationRoute
 mkdirSync(navDir,{recursive:true})
 const guideLinks=links.map(([text,path])=>[text,path.startsWith('#')?'/design/'+path:path])
+writeReviewAssets()
+writeTypography()
 writeLayout(guideLinks,read('../content/profile.md'))
 writeFileSync(navDir+'index.md','# Nik Patel\n\n'+guideLinks.map(([name,path])=>'['+name+']('+path+')').join(' · ')+'\n')
 writeFileSync(navDir+'index.html',[
   '<!doctype html><html lang="en"><head><meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">',
-  '<title>Mobile navigation · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">',
+  '<title>Navigation · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">',
   '<link rel="stylesheet" href="/design/tokens.css"><link rel="stylesheet" href="/style.css">',
   '<link rel="stylesheet" href="/navigation.css"></head><body class="landing nav-study">',
   '<main class="home"><div class="portrait">'+renderSkyline()+'</div><div class="intro"><h1>Nik Patel</h1></div>',

@@ -448,3 +448,31 @@ test('A short Blog stays quiet and 41 posts remain readable and searchable in th
     }
   }finally{rmSync(temp,{recursive:true,force:true})}
 })
+
+test('The four destination drawings persist at every width, including on reading pages',()=>{
+  const outDir = mkdtempSync(join(tmpdir(), 'nik-navigation-'))
+  const read = path => readFileSync(join(outDir,path),'utf8')
+  try {
+    const {catalog}=buildPersonal({outDir})
+    const home=read('index.html')
+    assert.ok(home.indexOf('class="portrait"')<home.indexOf('class="intro"'))
+    assert.ok(home.indexOf('class="intro"')<home.indexOf('class="destinations"'))
+    for(const [url,label] of [['writing','Blog'],['lens','Lens'],['pursuits','Pursuits'],['contact','Contact']]){
+      const link=home.split('<a href="/'+url+'/">')[1].split('</a>')[0]
+      assert.ok(link.includes('icon-'+label.toLowerCase()+'"')&&link.endsWith('<span>'+label+'</span>'))
+      assert.ok(read('index.md').includes('['+label+']('+ORIGIN+'/'+url+'/)'))
+    }
+    for(const item of [...catalog.articles,...catalog.sections]){
+      const path=new URL(item.url).pathname
+      const html=read(path+'index.html')
+      if(path==='/contact/')continue
+      assert.ok(html.includes('href="/navigation.css"'),path)
+      assert.match(html,/<footer>.*<a class="destination" href="\/contact\/"><svg[^>]+icon-contact".*?<span>Contact<\/span><\/a><\/footer>/s)
+      assert.doesNotMatch(html,/nav-choices/)
+    }
+    const essay=read('writing/2026-12-06-the-blue-loop/index.html')
+    assert.match(essay,/<header>.*icon-blog".*<span>Blog<\/span><\/a><\/header>/)
+    assert.match(read('photography/index.html'),/icon-pursuits".*<span>Pursuits<\/span><\/a><\/header>/)
+    assert.ok(read('pursuits/flying/three-clicks/index.html').includes('href="/pursuits/flying/">Pilot</a>'))
+  }finally{rmSync(outDir,{recursive:true,force:true})}
+})

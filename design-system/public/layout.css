@@ -62,16 +62,14 @@
 .review:has([value="c"]:checked) .plan:not([data-plan="c"]){display:none}
 .review:has([name="view"]:not([value="all"]):checked) .plan{border:0;padding-top:0}
 
-/* Force the existing narrow navigation for the two drawing previews. Auto is untouched. */
-.review:has(:is([value="icons"],[value="both"]):checked) .destinations{max-width:40rem;margin-inline:auto}
-.review:has(:is([value="icons"],[value="both"]):checked) [data-plan="b"] .destinations{--edge:max(0px,50% - 10rem)}
+/* The approved row is shared with the site. Only historical alternatives need overrides. */
 .review:has([value="both"]:checked) .destinations nav a span{position:static;opacity:1;pointer-events:auto}
 .review:has([value="words"]:checked) .destinations nav{gap:.4rem 1.25rem;width:fit-content;max-width:100%;justify-content:center}
 .review:has([value="words"]:checked) .destinations nav a{font-size:1rem;flex:none;text-decoration:underline 1px var(--underline);text-underline-offset:.27em}
 .review:has([value="words"]:checked) .destinations nav .icon{display:none}
 .review:has([value="words"]:checked) .destinations nav span{position:static;opacity:1;pointer-events:auto}
 .review:has([value="words"]:checked) [data-plan="b"] nav{max-width:calc(100% - var(--edge));justify-content:flex-start}
-@container destinations (max-width:40rem){
+@container plan (max-width:40rem){
   .plan[data-plan="b"] nav{gap:0;justify-content:space-between;max-width:calc(100% - var(--edge) - .5rem)}
   .plan[data-plan="b"] .destinations nav a{flex:0 0 auto}
   .review:not(:has([value="words"]:checked)) [data-plan="b"] nav a:first-child{margin-left:-.4rem}

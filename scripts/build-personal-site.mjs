@@ -1,7 +1,7 @@
 import { artwork, signoff } from '../design-system/src/identity.mjs'
 import { contactMarkdown } from '../design-system/src/design/profile.mjs'
 import { contactComponent, contactTextLabel } from '../design-system/src/design/contact.mjs'
-import { destinationLinks } from '../design-system/src/design/navigation.mjs'
+import { destinationLinks, readingDestination } from '../design-system/src/design/navigation.mjs'
 import { actions, pageActions, readingList } from '../design-system/src/design/entry.mjs'
 import { linkPreviews } from './previews.mjs'
 import { pageSize } from '../design-system/src/design/discovery.mjs'
@@ -118,7 +118,8 @@ function legacyLoader(legacyShell) {
 function page({ title, description, canonical, markdownPath, markup, schema, legacyShell, kind = 'website', home = false }) {
   const styles = ['tokens', 'style']
   const scripts = ['contact']
-  if (home) { styles.push('navigation'); scripts.push('kite-motion') }
+  if (home || markup.includes('class="destination"')) styles.push('navigation')
+  if (home) scripts.push('kite-motion')
   else if (markup.includes('class="copy"')) scripts.push('copy')
   if (markup.includes('class="reading-list"') || markup.includes('class="page-actions"')) { styles.push('entry'); scripts.push('entry') }
   if (markup.includes('class="film-preview"')) { styles.push('film'); scripts.push('film') }
@@ -149,13 +150,13 @@ function readingPage({ body, route, dialog = '', article = false, back, actionTi
   const gallery = route === '/photography/'
   if (article) back = {route:'/writing/',title:'Blog'}
   if (route === '/work/' || gallery) back = {route:'/pursuits/',title:'Pursuits'}
-  const parent = back ? '<a href="' + H(back.route) + '">' + H(back.title) + '</a>' : ''
+  const parent = back ? readingDestination(back.title,back.route) : ''
   const tools = actionTitle ? pageActions(actionTitle,route) :
     '<a class="copy" href="' + route + 'index.md" aria-live="polite">' + (route === '/contact/' ? contactTextLabel : 'Markdown') + '</a>'
   return '<main class="reading' + (gallery ? ' photography' : '') + '"><header><a class="return" href="/">Nik Patel</a>' + parent + '</header>' +
     '<article>' + body + (article ? signoff : '') + '</article>' +
     '<footer>' + tools +
-    (dialog ? '<a href="/contact/">Contact</a>' : '') + '</footer></main>' + dialog
+    (dialog ? readingDestination('Contact','/contact/') : '') + '</footer></main>' + dialog
 }
 function write(path, content) {
   mkdirSync(dirname(path), { recursive: true })

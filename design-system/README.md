@@ -9,7 +9,8 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | In use. Review new patterns individually. |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
-| [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
+| [Homepage layout](#homepage-spacing--approved) | Center the kite, name, introduction and destinations | Approved · A |
+| [Navigation](#navigation) | Four ink drawings with red details at every width | Approved · Icons |
 | [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
 | [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
 | [Humanity](#humanity) | Polished first, one-tap comparison on phones | Approved |
@@ -79,7 +80,7 @@ The guide builds separately from the website. The [production generator](../scri
 | Reading actions | [Renderer](src/design/entry.mjs), [behavior](public/entry.js) and [styles](public/entry.css) |
 | Guide wording and working examples | [Guide text](content/design.md) and [renderer](src/design/guide.mjs) |
 | Values for CSS and automation | [JSON tokens](tokens.json) and [CSS generator](src/design/tokens.mjs) |
-| Mobile navigation | [Destinations](src/design/navigation.mjs), [styles](public/navigation.css) and [comparison links](public/navigation.js) |
+| Navigation | [Destinations](src/design/navigation.mjs), [styles](public/navigation.css) and [comparison links](public/navigation.js) |
 | Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
 | Diagram reveal | [Markup and Markdown](src/design/study.mjs), [behavior](public/study.js) and [styles](public/study.css) |
 | Contact | [Markup](src/design/contact.mjs), [behavior](public/contact.js) and [published links](../content/profile.md) |
@@ -126,6 +127,8 @@ Use the whole illustration as a native disclosure. Its accessible name is “My 
 
 ### Typography
 
+[Compare the three reading treatments](http://127.0.0.1:4174/design/typography/). A uses the current pairing. B changes paragraph type and C changes heading type. These studies leave the homepage name and shared tokens intact.
+
 Set “Nik Patel” in upright Newsreader as selectable text. Keep both words in the same style.
 
 - Homepage name uses weight 455, optical size 66 and letter spacing of −0.048 em.
@@ -150,7 +153,7 @@ On touchscreens use the press state. Limit hover color to devices with a fine po
 
 ### Homepage spacing · approved
 
-Use balanced spacing. Keep the name and introduction close together. Leave the largest gap below the illustration and a smaller break above the links. Each navigation link has a minimum height of 44 px.
+[A · Centered](http://127.0.0.1:4174/design/layout/?view=a) is the homepage layout. Center the skyline, name, introduction and one row of links in that order. Keep reading pages left aligned. Use balanced spacing. Keep the name and introduction close together. Leave the largest gap below the illustration and a smaller break above the links. Each navigation link has a minimum height of 44 px.
 
 Use the default spacing scale of 1. Values come from the home group in [tokens.json](tokens.json).
 
@@ -222,15 +225,15 @@ Watch [A closer look](http://127.0.0.1:4174/design/motion/#study). This 19-secon
 
 **Review.** Check an ordinary phone first. Start only on Play. Pause on Escape or when the document is hidden. Keep the reader in control of scrolling. No automatic loop, full-screen flash or delay before reading. With reduced motion, offer chapter stills and manual seeking only. Without scripts, show the opening image, shot descriptions and source link in the normal page flow. Keep films outside the production build until approved individually.
 
-## Mobile navigation
+## Navigation
 
-[Compare the phone layouts](http://127.0.0.1:4174/design/navigation/). The homepage uses A with Red detail for navigation up to 40rem wide. A single set of links keeps the same order and names at every width.
+[Compare the navigation treatments](http://127.0.0.1:4174/design/navigation/). The homepage uses A with Red detail at every width. A single set of links keeps the same order and names at every width.
 
 - **A · Icons (approved).** The nib, eye, trail and sealed letter lead to Blog, Lens, Pursuits and Contact. Each link has a text name. Keyboard focus, pointer hover and a press reveal that name. One tap opens the destination. Keep the link names in the HTML and Markdown.
-- **B · Labeled.** Keep the same four drawings with a 14 px label beneath each. Consider this when a visitor could mistake the mountains for a travel section.
-- **C · Words.** Use underlined links. Compare readability at 320 and 390 px, keeping the same destinations.
+- **B · Labeled (study only).** Keep the same four drawings with a 14 px label beneath each. Consider this when a visitor could mistake the mountains for a travel section.
+- **C · Words (study only).** Use underlined links. Compare readability at 320 and 390 px, keeping the same destinations.
 
-The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. A container wider than 40 rem shows words. The study stays at phone width for review on a desktop. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
+The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. Use `readingDestination` for matching header and footer links. Keep a more specific return destination like Pilot in words. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
 
 **Contact and Email.** The editorial envelope has a rising fold and a dot at the seal. It stands for the whole Contact panel. Keep the simpler 24-unit `mail` control inside the panel beside the email address. The square and upward arrow open Share.
 
@@ -240,7 +243,7 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 
 ![Editorial drawings, controls and service links with red details](drawings.svg)
 
-**Placement.** Use the four drawings for mobile navigation. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
+**Placement.** Use the four drawings for navigation at every width. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
 
 | Family | Drawing rules | Example sizes |
 | --- | --- | --- |

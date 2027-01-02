@@ -24,9 +24,10 @@ const demos=()=>{
   return {
     layout:`<div class="pair">${metric('Body width','38 rem')}${metric('Page edge','22 px')}</div>
       <hr class="rule"><div class="cluster">${icon('diagram')}<span>A pair stacks when the labels need room.</span></div>
-      <a href="/design/layout/">Compare three homepage layouts</a>`,
+      <a href="/design/layout/">A · Centered homepage · Approved</a>`,
     type:`<h3>The blue loop</h3><p class="byline">By Nik Patel · December 6, 2026</p>
-      <p>Lumen decided a strawberry was a good place to put a strand of DNA.</p>`,
+      <p>Lumen decided a strawberry was a good place to put a strand of DNA.</p>
+      <a href="/design/typography/">Compare three reading styles</a>`,
     actions:readingExample({title:title.slice(2),body:lines.join('\n').trim(),mark:'lens',slug:'horizon'}),
     navigation:trail([['Design system','/design/'],['Library',root],['Navigation']])+
       switcher('Choose a view',[['Collection','<p>Start with the subject and a compact cover.</p>'],
@@ -93,7 +94,8 @@ export function writeLibrary(){
     </div></div>`
   const html=page({title:heading,home:true,body,styles:['entry','controls','photography','blocks','library'],
     scripts:['blocks','entry','photography','library']})
-  const md=['# '+heading,version+' · Under review','[Compare three homepage layouts](/design/layout/)',
+  const md=['# '+heading,version+' · Under review','[A · Centered homepage · Approved](/design/layout/)',
+    '[Compare three reading styles](/design/typography/)',
     ...trials.map(([slug,,name,hint])=>'['+name+']('+root+slug+'/) · '+hint),
     ...inventory.map(f=>['## ['+f.name+']('+f.example+')',f.status+' · '+f.components.join(', '),f.rule,f.check,
       'Source · '+[...f.sources,...f.styles,...f.modules].map(x=>'`'+x+'`').join(', ')].join('\n\n')),

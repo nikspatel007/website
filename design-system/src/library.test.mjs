@@ -170,7 +170,27 @@ test('Layout compares the same profile, artwork and destinations in three readin
     assert.deepEqual([...sample.matchAll(/<a href="(.*?)"/g)].map(m=>m[1]),
       ['/design/#blog','/design/#lens','/design/#pursuits','/contact/'])
   }
+  assert.ok(html.includes('name="view" value="a" checked')&&html.includes('name="nav" value="icons" checked'))
+  assert.ok(samples[0].includes('Centered<small>Approved</small>'))
+  assert.doesNotMatch(html,/value="auto"|above 40 rem/)
   for(const name of ['view','nav'])assert.equal(html.match(new RegExp('name="'+name+'" value="[^"]+" checked','g')).length,1)
   for(const key of ['measure','flow','cluster','pair','grid','rule'])assert.ok(html.includes(key+'"'))
   assert.doesNotMatch(html,/nik-signature|data-breeze|<iframe|<style>/)
+})
+
+test('The type review keeps the Blue Loop excerpt, caption and six roles identical',()=>{
+  const html=read('dist/design/typography/index.html')
+  const md=read('dist/design/typography/index.md')
+  const opening=read('../content/posts/2026-12-06-the-blue-loop.md').trim().split(/\r?\n\r?\n/).slice(1,4).join('\n\n')
+  assert.ok(guide().includes('href="/design/typography/"')&&guide('','md').includes('(/design/typography/)'))
+  assert.ok(md.includes(opening)&&md.includes('In review'))
+  assert.match(html,/02 of 12/)
+  assert.ok(html.includes('name="view" value="all" checked')&&html.includes('name="sample" value="essay" checked'))
+  const versions=html.split('<section class="plan"').slice(1).map(part=>part.split('<article>')[1].split('</section>')[0])
+  assert.equal(versions.length,3)
+  assert.equal(new Set(versions).size,1)
+  assert.ok(versions[0].includes(renderMarkdown(opening))&&versions[0].includes('href="/lumen-strawberry.png"'))
+  const roles=[...versions[0].matchAll(/<dt>([^<]*)<\/dt>/g)].map(m=>m[1].toLowerCase())
+  assert.deepEqual(roles,inventory.find(f=>f.key==='type').components.map(name=>name.toLowerCase()))
+  assert.doesNotMatch(html,/<style|autoplay|id="sketches"/)
 })

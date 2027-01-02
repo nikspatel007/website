@@ -6,6 +6,8 @@ One handwritten mark, one accent, one moving element. The kite catches the breez
 
 <!-- specimen type -->
 
+[Compare the reading styles](/design/typography/) with the same passage from *The blue loop*.
+
 <!-- specimen colors -->
 
 In the signed edition, the handwritten name forms part of the kite string. The mark also closes each essay. This guide uses the unsigned illustration.
@@ -95,7 +97,7 @@ Keep one detail recognizable across two moments. Choose the pair by what changes
 
 [Compare navigation layouts](/design/navigation/)
 
-The homepage shows four drawings on phones and words on wider screens. A red line trails the pen, a red dot sits in the eye, a red path crosses the mountains and a red seal closes the envelope. Press or focus an icon to see its name. One tap opens its destination.
+Center the skyline, name, introduction and navigation in a single column. [Layout A](/design/layout/) shows the approved order. Use the same four drawings at every width and on matching navigation links inside stories. A red line trails the pen, a red dot sits in the eye, a red path crosses the mountains and a red seal closes the envelope. Hover, press or focus an icon to see its name. One tap opens its destination.
 
 Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. Without JavaScript, Contact opens the [full contact page](/contact/). Its plain text link shows the address even if the host masks it in HTML.
 

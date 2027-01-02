@@ -9,7 +9,7 @@ import {breezeMs} from '../../public/kite-motion.js'
 
 const root='/design/reference/'
 const parts=[
-  ['Homepage','kite','/design/navigation/','identity.mjs','Start with the skyline and one moving kite. Keep the four destinations together. Open My roots from the picture.'],
+  ['Homepage','kite','/design/navigation/','identity.mjs','Center the skyline and one moving kite above the name, introduction and four icons. Open My roots from the picture.'],
   ['Blog','blog','/design/#blog','design/entry.mjs','Use the smaller section title. Show one linked title and the opening sentence for each published essay.'],
   ['Essay','note','/design/#sketches','design/study.mjs','Place the figure beside the sentence that asks the reader to look. Keep the original image in Markdown. Sign once.'],
   ['Lens','lens','/design/#lens','design/entry.mjs','Use an observation to support a conviction or a reflection. Let Share and Copy act on that one entry.'],
@@ -101,7 +101,7 @@ export function writeReference(dialog){
     <nav class="jump" aria-label="Reference sections"><a href="/design/library/">Library</a><a href="#controls">Controls</a><a href="#foundations">Foundations</a><a href="#templates">Templates</a><a href="#checks">Checks</a></nav>
     <section id="controls"><h2>Controls</h2><div>
       <h3>Navigation</h3>
-      <p>Try the four links. When the navigation has 40rem or less, the icons take the place of the words.</p>
+      <p>The same four icons appear at every width. Hover, press or use Tab to reveal each name.</p>
       <div class="nav-demo">${nav}</div>
       <div class="reading"><article>${sample}</article></div>
       <p>Share sends the link to this entry. Copy takes its title and text as Markdown.</p>

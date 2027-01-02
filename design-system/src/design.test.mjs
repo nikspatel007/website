@@ -291,7 +291,7 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
   assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html',
-    'design/layout/index.html','design/library/index.html',...['a-closer-look','archive','canvas-sizes','checks','essay','flight-studies','pilot','pilot-drawing','three-clicks','usage'].map(key=>'design/library/'+key+'/index.html'),
+    'design/layout/index.html','design/typography/index.html','design/library/index.html',...['a-closer-look','archive','canvas-sizes','checks','essay','flight-studies','pilot','pilot-drawing','three-clicks','usage'].map(key=>'design/library/'+key+'/index.html'),
     'design/motion/index.html','design/navigation/index.html','design/reader/index.html','design/reading/index.html','design/reference/index.html'].sort())
   for(const path of paths){
     const html=read(path)
@@ -1007,7 +1007,7 @@ test('Copy writes only source Markdown, starts in the tap and keeps a manual fal
 })
 
 test('Navigation uses four named links in the same order with optional visible labels',async()=>{
-  const {destinationLinks}=await import('./design/navigation.mjs')
+  const {destinationLinks,readingDestination}=await import('./design/navigation.mjs')
   const study=read('design/navigation/index.html')
   const md=read('design/navigation/index.md')
   const nav=study.match(/<nav aria-label="Explore">(.+?)<\/nav>/)[1]
@@ -1026,13 +1026,18 @@ test('Navigation uses four named links in the same order with optional visible l
   assert.throws(()=>destinationLinks([['Blog','#lens']]),/navigation/)
   assert.doesNotMatch(read('design/index.html'),/class="nav-choices"/)
   assert.throws(()=>destinationLinks([['Contact','//example.test']]),/navigation/)
+  assert.throws(()=>readingDestination('Lens','//example.test'),/return link/)
+  assert.ok(readingDestination('Lens','/lens/').includes('icon-lens'))
+  assert.equal(readingDestination('Pilot','/pursuits/flying/'),'<a href="/pursuits/flying/">Pilot</a>')
   assert.ok(read('design/index.html').includes('href="/design/navigation/"'))
   const style=read('navigation.css')
-  assert.match(style,/@container destinations \(max-width:40rem\)\{\s*\.destinations nav\{--nav-detail:var\(--interaction\);/)
-  assert.ok(style.includes('.destinations nav .icon{display:none}'))
-  assert.ok(style.includes('a:active span')&&style.includes('a:hover span{opacity:1}'))
-  assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
-  assert.ok(style.includes('a:focus-visible span{opacity:1}'))
+  const base=style.split('/* Alternatives')[0]
+  assert.doesNotMatch(base,/@container|(?:min|max)-width:\s*\d+rem\)|\.icon\s*\{display:none/)
+  assert.match(base,/\.destinations nav \.icon,\.reading a\.destination \.icon\{\s*display:block;width:var\(--nav-drawing\)/)
+  assert.ok(base.includes('a:hover span')&&base.includes('a.destination:is(:active,:focus-visible) span{opacity:1}'))
+  assert.ok(base.includes('min-width:var(--target);min-height:var(--target)'))
+  assert.ok(style.includes('.nav-study .destinations:has([value="words"]:checked) nav .icon{display:none}'))
+  assert.ok(read('design/index.md').includes('at every width'))
 })
 test('Every drawing, control and service link has one red signature dot on the page, sheet and file',()=>{
   const plate=readFileSync('drawings.svg','utf8')

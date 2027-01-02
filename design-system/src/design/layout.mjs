@@ -1,23 +1,17 @@
-import {mkdirSync,readFileSync,writeFileSync,copyFileSync} from 'node:fs'
+import {readFileSync} from 'node:fs'
 import {renderSkyline} from '../identity.mjs'
 import {firstLine,htmlText} from '../writing.mjs'
 import {destinationLinks} from './navigation.mjs'
-import {inventory} from './inventory.mjs'
+import {writeReview} from './review.mjs'
 import {icon} from './icons.mjs'
 
 const layouts=[
-  ['a','Centered','Current','The kite leads the eye down to your name.'],
+  ['a','Centered','Approved','The kite leads the eye down to your name.'],
   ['b','Left aligned','','Your name and introduction share a left edge.'],
   ['c','Name first','','Your name comes first. The kite gives it room.']
 ]
-const display=[['all','Compare'],...layouts.map(([key])=>[key,key.toUpperCase()])]
-const nav=[['auto','Auto'],['icons','Icons'],['both','Icons + names'],['words','Words']]
-
-function switcher(name,label,values){
-  return '<fieldset><legend>'+label+'</legend>'+values.map(([value,text],index)=>
-    '<label><input type="radio" name="'+name+'" value="'+value+'"'+(index?'':' checked')+'><span>'+text+'</span></label>'
-  ).join('')+'</fieldset>'
-}
+const display=[...layouts.map(([key])=>[key,key.toUpperCase()]),['all','Compare']]
+const nav=[['icons','Icons'],['both','Icons + names'],['words','Words']]
 
 function study([key,title,status,caption],bio,links){
   // Each instance owns its clip paths, including when a sibling is hidden.
@@ -58,29 +52,15 @@ function anatomy(){
 }
 
 export function writeLayout(links,profile){
-  const folder='dist/design/layout/'
-  const family=inventory.find(row=>row.key==='layout')
   const bio=firstLine(profile)
-  const count=String(inventory.indexOf(family)+1).padStart(2,'0')+' of '+inventory.length
-  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-    <title>Layout · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">
-    ${['design/tokens','style','blocks','navigation','layout'].map(name=>'<link rel="stylesheet" href="/'+name+'.css">').join('')}
-    </head><body><main class="review">
-    <header><a href="/design/library/#layout">Component library</a><span>${count}</span></header>
-    <div class="tools"><h1>Layout</h1>
-      ${switcher('view','Layout',display)}${switcher('nav','Navigation',nav)}
-    </div>
-    <div class="plans">${layouts.map(row=>study(row,bio,links)).join('')}</div>
-    <p class="hint-line">Auto shows icons up to 640 px at the default text size. Choose A, B or C to see a single layout.</p>
-    ${anatomy()}
-    </main><script type="module" src="/layout.js"></script></body></html>\n`
-  const md=['# Layout',count+' · In review',family.components.join(' · '),family.rule,
-    '## Homepage',bio,...layouts.map(([key,title,status,caption])=>key.toUpperCase()+' · '+title+(status?' (current)':'')+' — '+caption),
-    'Navigation follows the width of its container. The overrides on this page are for comparison only.',
-    '## On a reading page',...rules.map(row=>row.join(' — ')),'[Component library]('+family.example+')']
-  mkdirSync(folder,{recursive:true})
-  for(const ext of ['css','js'])copyFileSync('public/layout.'+ext,'dist/layout.'+ext)
-  writeFileSync(folder+'index.html',html)
-  writeFileSync(folder+'index.md',md.join('\n\n')+'\n')
+  writeReview('layout',{
+    status:'A approved',styles:['blocks','navigation'],
+    controls:[['view','Layout',display],['nav','Navigation',nav]],
+    plans:layouts.map(row=>study(row,bio,links)).join(''),
+    after:'<p class="hint-line">A is approved with icons at every width. Compare shows the earlier alternatives.</p>'+anatomy(),
+    notes:['## Homepage',bio,...layouts.map(([key,title,status,caption])=>
+      key.toUpperCase()+' · '+title+(status?' (approved)':'')+' — '+caption),
+      'Keep the four icons visible at every width. Other treatments on this page are for comparison only.',
+      '## On a reading page',...rules.map(row=>row.join(' — '))]
+  })
 }
