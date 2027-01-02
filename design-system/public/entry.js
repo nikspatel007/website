@@ -129,7 +129,7 @@ export function enableEntryTools(list,sheet){
 }
 
 if(typeof document!=='undefined'){
-  enableEntryTools(document.querySelector('.reading-list'),document.querySelector('.entry-sheet'))
+  enableEntryTools(document.querySelector('.reading-list, .page-actions'),document.querySelector('.entry-sheet'))
   const picker=document.querySelector('.mark-study')
   if(picker){
     const url=new URL(location.href)

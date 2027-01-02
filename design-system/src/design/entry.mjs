@@ -33,7 +33,14 @@ export function actions(title,link,file){
     action('share','Link',link)+action('copy','Markdown',file)+'<span class="entry-status" role="status"></span></div>'
 }
 
-// One fallback for the entire collection, opened only when the platform needs it.
+// A standalone story has one destination. Leave the heading clear and
+// offer the same actions where the reader finishes the story.
+export function pageActions(title,route){
+  checkDirectory(route)
+  return '<div class="page-actions">'+actions(title,route,route+'index.md')+'</div>'+fallback()
+}
+
+// One fallback for the entire page, opened only when the platform needs it.
 function fallback(){
   return '<dialog class="entry-sheet" aria-labelledby="entry-sheet-title">'+
     '<form method="dialog"><button aria-label="Close" autofocus>'+icon('close')+'</button></form>'+

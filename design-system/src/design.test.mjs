@@ -619,7 +619,7 @@ test('Compare keeps the draft on the left and escapes labels and captions',()=>{
   assert.match(figure,/<figcaption[^>]*>.*D&amp;raft.*first &amp; early.*Fin&lt;ish.*&lt;last&gt;/)
   assert.doesNotMatch(figure,/<last>/)
   assert.match(read('study.css'),/\.study\[data-mode=pair\] \.layers[^}]+grid-template-columns:/)
-  assert.match(read('study.css'),/\.study\[data-mode=pair\] \.draft\{[^}]*order:-1/)
+  assert.ok(figure.indexOf('class="finish"')<figure.indexOf('class="draft"'),'no-script fallback opens on the finished image')
 })
 
 test('One tap compares both images on touch while desktop keeps a keyboard-operable divider',()=>{
@@ -635,6 +635,8 @@ test('One tap compares both images on touch while desktop keeps a keyboard-opera
   const media={...control(),matches:false}
   const range={...control(),get valueAsNumber(){return Number(this.value)},focus(){this.focused=true}}
   const art=control()
+  const order=[art,raw]
+  art.before=el=>{order.splice(order.indexOf(el),1);order.unshift(el)}
   const figure={dataset:{},style:{setProperty(key,val){this[key]=val}},
     querySelector:selector=>({'.views':views,'.finish':art,'.draft':raw,'input':range})[selector]}
   runInNewContext(read('study.js'),{document:{querySelectorAll:()=>[figure]},matchMedia:()=>media})
@@ -649,6 +651,8 @@ test('One tap compares both images on touch while desktop keeps a keyboard-opera
   assert.equal(buttons[1]['aria-pressed'],'true')
   assert.equal(raw['aria-hidden'],'false')
   function checkPair(){
+    assert.equal(order[0],raw,'the earlier drawing comes first in reading order')
+    assert.equal(order[1],art)
     assert.equal(figure.dataset.mode,'pair')
     assert.equal(buttons[2].hidden,false)
     assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','false','true'])

@@ -9,15 +9,15 @@
 .views button:active,.study summary:active{color:var(--interaction)}
 .layers{position:relative;isolation:isolate}
 .reading article .layers img,.layers svg{width:100%;height:auto;display:block;margin:0}
-.study[data-mode] .draft{background:var(--paper);position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal,0%)) 0 0);overflow:hidden}
+.study[data-mode] .draft{z-index:1;background:var(--paper);position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal,0%)) 0 0);overflow:hidden}
 .study[data-mode] .draft summary{display:none}
 .study[data-mode] .draft img,.study[data-mode] .draft svg{position:absolute;inset:0;height:100%;object-fit:contain}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .study:is([data-mode=polished],[data-mode=raw]) .draft{transition:clip-path .24s cubic-bezier(.2,.6,.25,1)}
 }
-.layers input[type=range]{cursor:ew-resize;position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0}
+.layers input[type=range]{z-index:2;cursor:ew-resize;position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0}
 .layers:has(input:focus-visible){outline:var(--focus-width) solid var(--interaction);outline-offset:4px}
-.study[data-mode=split] .divider{position:absolute;top:0;bottom:0;left:var(--reveal);width:1px;background:var(--ink);box-shadow:1px 0 0 var(--paper);pointer-events:none}
+.study[data-mode=split] .divider{z-index:2;position:absolute;top:0;bottom:0;left:var(--reveal);width:1px;background:var(--ink);box-shadow:1px 0 0 var(--paper);pointer-events:none}
 .study[data-mode=split] .divider::after{content:"";position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);width:2rem;height:2rem;border-radius:50%;border:1px solid var(--ink);background:linear-gradient(to right,var(--ink) 1px,transparent 1px 3px,var(--ink) 3px 4px,transparent 4px 6px,var(--ink) 6px) center/7px 12px no-repeat,var(--paper)}
 .study figcaption{display:none}
 #sketches{max-width:22rem;margin:1.8rem auto;scroll-margin-top:1rem}
@@ -28,7 +28,7 @@
   /* Both views use the same source images and text alternatives as the single views. */
   .study[data-mode=pair] .layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
   .study[data-mode=pair] .divider{display:none}
-  .study[data-mode=pair] .draft{order:-1;position:static;clip-path:none}
+  .study[data-mode=pair] .draft{position:static;clip-path:none}
   .study[data-mode=pair] .draft :is(img,svg){position:static;height:auto}
   .study figcaption{font:430 .95rem/1.42 var(--sans);color:var(--muted);margin-top:.85rem;text-wrap:pretty}
   .study:is([data-mode=split],[data-mode=pair]) figcaption{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;font-size:.9rem}

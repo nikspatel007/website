@@ -113,7 +113,7 @@ Copying the email address shows a check and announces “Email address copied”
 
 [Link previews](/design/reader/#link) show what opens. Pilot uses the plane drawing. *Three clicks* uses a frame from the night flight. *The blue loop* uses the strawberry from Sketch 6. The site keeps the full sketch and the signed ending. A [close-up](/design/reader/#detail) and a [link after the signature](/design/reader/#ending) are optional studies under review.
 
-Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. Keep section titles in type. Pair an entry with its subject drawing when one fits. Leave a clear left edge for the text.
+Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. In a collection, place the actions beside each title. On an essay, pursuit or film page, put them together at the end. Keep section titles in type. Pair an entry with its subject drawing when one fits. Leave a clear left edge for the text.
 
 ### Blog
 

@@ -73,8 +73,9 @@ test('one Markdown file generates HTML, Markdown, feeds, sitemap, catalog and ag
     assert.match(html, /<h1>Reliable agents: what I learned<\/h1>/)
     assert.match(html, /"@type":"BlogPosting"/)
     assert.match(html, /"datePublished":"2026-12-30"/)
-    assert.ok(html.includes('<a class="copy" href="/writing/reliable-agents/index.md"'))
-    assert.ok(html.includes('src="/copy.js"'))
+    assert.ok(html.includes('data-action="copy" href="/writing/reliable-agents/index.md"'))
+    assert.ok(html.includes('data-action="share" href="/writing/reliable-agents/"'))
+    assert.ok(html.includes('src="/entry.js"'))
     assert.equal(md,result.posts[0].markdown)
     const indexHtml = readFileSync(join(outDir, 'index.html'), 'utf8')
     assert.match(indexHtml, /<h1 id="nik-patel">Nik Patel<\/h1>/)
@@ -328,4 +329,41 @@ test('Unpublishing a story removes its preview without losing the collection or 
     writeFileSync(config,JSON.stringify({'/pursuits/':{src:'/previews/../private.png',alt:'Example'}}))
     assert.throws(()=>buildPersonal({contentDir,outDir}),/Check the link preview/)
   } finally {rmSync(tmp,{recursive:true,force:true})}
+})
+
+test('Standalone reading tools share and copy the open destination once, after the story', () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'nik-page-actions-'))
+  const read = path => readFileSync(join(outDir, path),'utf8')
+  try {
+    const {catalog}=buildPersonal({outDir})
+    const topic='/pursuits/flying/',story=topic+'three-clicks/'
+    const sources=[topic, story, ...catalog.articles.map(post=>new URL(post.url).pathname)]
+    for(const route of sources){
+      const html=read(route+'index.html'), footer=html.split('<footer>')[1].split('</footer>')[0]
+      assert.equal((html.match(/data-action="share"/g)??[]).length,1,route)
+      assert.equal((html.match(/data-action="copy"/g)??[]).length,1,route)
+      assert.equal((html.match(/class="entry-sheet"/g)??[]).length,1,route)
+      assert.ok(footer.includes('data-action="share" href="'+route+'"'))
+      assert.ok(footer.includes('data-action="copy" href="'+route+'index.md"'))
+      assert.ok(footer.includes('href="/contact/"'))
+      assert.ok(html.includes('src="/entry.js"')&&html.includes('href="/entry.css"'))
+      assert.doesNotMatch(html, /class="copy"|src="\/copy.js"/)
+      assert.ok(html.indexOf('</article>')<html.indexOf('<footer>'))
+      assert.ok(read(route+'index.md').startsWith('# '))
+    }
+    for(const path of ['writing/','pursuits/','lens/']){
+      const html=read(path+'index.html')
+      assert.ok(html.includes('<a class="copy" href="/'+path+'index.md"'))
+      assert.ok(html.includes('src="/copy.js"'))
+    }
+    const films=JSON.parse(readFileSync(join(root,'content/films.json'),'utf8'))
+    const lead=readFileSync(join(root,'content/pursuits/flying.md'),'utf8').trim().split('\n\n')[1]
+    for(const ext of ['html','md']){
+      const pilot=read(topic+'index.'+ext)
+      assert.ok(pilot.includes(films.flying.topicDescription))
+      assert.ok(!pilot.includes(lead))
+      assert.ok(read(story+'index.'+ext).includes(lead))
+      assert.ok(read('pursuits/index.'+ext).includes(lead))
+    }
+  } finally {rmSync(outDir,{recursive:true,force:true})}
 })

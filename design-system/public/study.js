@@ -31,6 +31,9 @@ function enableStudy(figure){
       raw.setAttribute('aria-hidden',String(mode==='polished'))
     }
   }
+  // The draft appears on the left in both comparison modes. Align the
+  // reading order with that view while keeping the no-script version finished first.
+  polished.before(raw)
   raw.open=true
   show('polished')
   fine.addEventListener('change',()=>{

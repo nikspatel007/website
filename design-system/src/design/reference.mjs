@@ -91,6 +91,8 @@ export function writeReference(dialog){
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>Component reference · Nik Patel</title>
   <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="preload" as="font" crossorigin type="font/woff2" href="/news.woff2">
+  <link rel="preload" as="font" crossorigin type="font/woff2" href="/sans.woff2">
   ${['design/tokens','style','entry','navigation','controls','reference'].map(name=>'<link rel="stylesheet" href="/'+name+'.css">').join('')}
   </head><body class="interior">
   <main class="reference" id="top">

@@ -389,6 +389,8 @@ Use separate **Share** and **Copy Markdown** controls at the end of each entry t
 - **Share** opens the platform share sheet with the original address. An essay has its own URL. Share a dedicated page when one exists. Other entries keep a stable fragment on the collection page. If sharing is unavailable, offer Copy link and Email. Respect cancellation and let Escape return focus. The Link drawing represents a connection. The smaller Share control signals sending the entry.
 - **Copy Markdown** copies the full essay or the individual title and body directly. Show a check and announce success after the write. If copying fails, select the source for manual copying. If the source fails to load, offer the Markdown link. Without scripts, both controls are links. The footer still covers the whole page.
 
+On a standalone essay, pursuit or film, put one pair of actions in the footer after the work. Share the page that is open and copy its own Markdown. On an essay the signature stays with the writing. In a collection the actions remain beside each entry title. A pursuit with its own summary uses that summary on the dedicated page and introduces the film beside its player.
+
 ### Entry drawings · approved
 
 [Compare the same writing three ways](http://127.0.0.1:4174/design/reading/). A uses type alone. B adds a section drawing. C is the chosen layout. Pair each entry with its subject drawing where one fits. Keep the section heading in words. The smaller Blog heading uses `--blog-title`, from 1.875rem to 2.25rem. Preserve the reading measure and align the tools with the first line of longer titles.

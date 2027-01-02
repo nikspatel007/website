@@ -2,7 +2,7 @@ import { artwork, signoff } from '../design-system/src/identity.mjs'
 import { contactMarkdown } from '../design-system/src/design/profile.mjs'
 import { contactComponent, contactTextLabel } from '../design-system/src/design/contact.mjs'
 import { destinationLinks } from '../design-system/src/design/navigation.mjs'
-import { actions, readingList } from '../design-system/src/design/entry.mjs'
+import { actions, pageActions, readingList } from '../design-system/src/design/entry.mjs'
 import { linkPreviews } from './previews.mjs'
 import { collectionFilm, filmPreview } from '../design-system/src/design/film-preview.mjs'
 import { photoGallery } from '../design-system/src/design/photography.mjs'
@@ -148,8 +148,8 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
   const styles = ['tokens', 'style']
   const scripts = ['contact']
   if (home) { styles.push('navigation'); scripts.push('kite-motion') }
-  else scripts.push('copy')
-  if (markup.includes('class="reading-list"')) { styles.push('entry'); scripts.push('entry') }
+  else if (markup.includes('class="copy"')) scripts.push('copy')
+  if (markup.includes('class="reading-list"') || markup.includes('class="page-actions"')) { styles.push('entry'); scripts.push('entry') }
   if (markup.includes('class="film-preview"')) { styles.push('film'); scripts.push('film') }
   if (markup.includes('class="study"')) { styles.push('study'); scripts.push('study') }
   const gallery = schema['@type'] === 'ImageGallery'
@@ -171,14 +171,16 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
     scripts.map(file => '<script type="module" src="/' + file + '.js"></script>').join('') + '</body></html>\n'
 }
 
-function readingPage({ body, route, dialog = '', article = false, back }) {
+function readingPage({ body, route, dialog = '', article = false, back, actionTitle }) {
   const gallery = route === '/photography/'
   if (article) back = {route:'/writing/',title:'Blog'}
   if (route === '/work/' || gallery) back = {route:'/pursuits/',title:'Pursuits'}
   const parent = back ? '<a href="' + H(back.route) + '">' + H(back.title) + '</a>' : ''
+  const tools = actionTitle ? pageActions(actionTitle,route) :
+    '<a class="copy" href="' + route + 'index.md" aria-live="polite">' + (route === '/contact/' ? contactTextLabel : 'Markdown') + '</a>'
   return '<main class="reading' + (gallery ? ' photography' : '') + '"><header><a class="return" href="/">Nik Patel</a>' + parent + '</header>' +
     '<article>' + body + (article ? signoff : '') + '</article>' +
-    '<footer><a class="copy" href="' + route + 'index.md" aria-live="polite">' + (route === '/contact/' ? contactTextLabel : 'Markdown') + '</a>' +
+    '<footer>' + tools +
     (dialog ? '<a href="/contact/">Contact</a>' : '') + '</footer></main>' + dialog
 }
 function write(path, content) {
@@ -213,10 +215,10 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
   const sections = []
   const collected = new Set()
   const previewFor = linkPreviews(contentDir,outDir)
-  function publish({ route, title, description, body, md, type = 'WebPage', data = {}, back }) {
+  function publish({ route, title, description, body, md, type = 'WebPage', data = {}, back, standalone = false }) {
     const canonical = ORIGIN + route
     const article = type === 'BlogPosting'
-    const markup = readingPage({body,route,dialog:route === '/contact/' ? '' : dialog,article,back})
+    const markup = readingPage({body,route,dialog:route === '/contact/' ? '' : dialog,article,back,actionTitle:article || standalone ? title : ''})
     const schema = {'@context':'https://schema.org','@type':type,name:title,url:canonical,author:person,...data}
     const preview = type === 'ImageGallery' ? null : previewFor(route)
     if (preview) {
@@ -279,11 +281,15 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
         // The collection already carries the lead-in and the complete transcript.
         collected.add(ORIGIN+topic)
         collected.add(clip.url)
-        publish({route:topic,title:item.title,description:film.topicDescription || firstLine(item.body),type:'CollectionPage',
-          body:'<h1>'+H(item.title)+'</h1>'+lead+filmPreview({...film,href:story},'collection'),
-          md:item.md+'\n\n'+link,data:{mainEntity:itemList([{title:film.title,url:clip.url}])},back:{route,title}})
+        // Introduce the pursuit in its own words. Reserve the film opening for the player.
+        const topicIntro = film.topicDescription?.trim()
+        const overview = topicIntro ? '<p>'+H(topicIntro)+'</p>' : lead
+        const topicMd = topicIntro ? '# '+MD(item.title)+'\n\n'+MD(topicIntro) : item.md
+        publish({route:topic,title:item.title,description:topicIntro || firstLine(item.body),type:'CollectionPage',standalone:true,
+          body:'<h1>'+H(item.title)+'</h1>'+overview+filmPreview({...film,href:story},'collection'),
+          md:topicMd+'\n\n'+link,data:{mainEntity:itemList([{title:film.title,url:clip.url}])},back:{route,title}})
         const full = collectionFilm(film,ORIGIN,{context:'story'})
-        publish({route:story,title:film.title,description:firstLine(item.body),
+        publish({route:story,title:film.title,description:firstLine(item.body),standalone:true,
           body:'<h1>'+H(film.title)+'</h1>'+lead+full.html,
           md:'# '+MD(film.title)+'\n\n'+item.body+'\n\n'+full.md,
           data:{mainEntity:clip},back:{route:topic,title:item.title}})

@@ -109,3 +109,12 @@ test('No semantic token is shadowed and all sample spacings resolve',()=>{
     for(const [,name] of read('dist/'+path).matchAll(/var\(--([\w-]+)\)/g))assert.ok(names.has(name),name)
   }
 })
+
+test('Template links reserve the scrollbar gutter and load both typefaces early',()=>{
+  assert.match(read('dist/reference.css'),/:root\{scrollbar-gutter:stable\}/)
+  for(const font of ['news','sans']){
+    assert.ok(html.includes('rel="preload" as="font" crossorigin type="font/woff2" href="/'+font+'.woff2"'))
+  }
+  assert.ok(html.includes('href="#templates"'))
+  assert.ok(html.includes('id="templates"'))
+})
