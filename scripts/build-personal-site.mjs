@@ -3,6 +3,7 @@ import { contactMarkdown } from '../design-system/src/design/profile.mjs'
 import { contactComponent } from '../design-system/src/design/contact.mjs'
 import { destinationLinks } from '../design-system/src/design/navigation.mjs'
 import { readingList } from '../design-system/src/design/entry.mjs'
+import { collectionFilm } from '../design-system/src/design/film-preview.mjs'
 import { photoGallery } from '../design-system/src/design/photography.mjs'
 import { study, studyRenderer } from '../design-system/src/design/study.mjs'
 import { tokenCSS } from '../design-system/src/design/tokens.mjs'
@@ -129,7 +130,7 @@ function articleList(posts, archive, limit = posts.length) {
 function publishAssets(outDir) {
   const source = join(ROOT, 'design-system/public')
   for (const name of ['kite.webp','style.css','entry.css','navigation.css','study.css',
-    'copy.js','contact.js','entry.js','study.js','kite-motion.js','photography.css','photography.js']) {
+    'film.css','film.js','copy.js','contact.js','entry.js','study.js','kite-motion.js','photography.css','photography.js']) {
     copyFileSync(join(source, name), join(outDir, name))
   }
   const credits = [readFileSync(join(source, 'credits.txt'), 'utf8')]
@@ -158,6 +159,7 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
   if (home) { styles.push('navigation'); scripts.push('kite-motion') }
   else scripts.push('copy')
   if (markup.includes('class="reading-list"')) { styles.push('entry'); scripts.push('entry') }
+  if (markup.includes('class="film-preview"')) { styles.push('film'); scripts.push('film') }
   if (markup.includes('class="study"')) { styles.push('study'); scripts.push('study') }
   const cover = schema['@type'] === 'ImageGallery' ? schema.image[0] : null
   if (cover) { styles.push('photography'); scripts.push('photography') }
@@ -241,18 +243,30 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
       body:'<h1>' + H(p.title) + '</h1><p class="byline">By Nik Patel · ' + date + '</p>' + p.html,
       data:{headline:p.title,description:p.description,datePublished:p.date,dateModified:p.updated,mainEntityOfPage:p.canonical,keywords:p.tags}})
   }
+  const films = JSON.parse(readFileSync(join(contentDir,'films.json'),'utf8'))
   for (const [folder,title,description] of [
     ['lens','Through my lens','How Nik Patel thinks about care, leadership, simplicity and the results of AI work.'],
     ['pursuits','Pursuits','Nik Patel’s work, tinkering, Lumen, Garba, running, photography, flying as a private pilot and DJing.']
   ]) {
     const route = '/' + folder + '/'
+    const video = []
     const entries = entriesFrom(folder,contentDir).map(item => {
       renderMarkdown(item.body,{maxH1:0})
-      return {...item,mark:subject(folder,item.slug)}
+      const entry = {...item,mark:subject(folder,item.slug)}
+      const film = folder === 'pursuits' && Object.hasOwn(films,item.slug) && films[item.slug]
+      if (film) {
+        entry.film = collectionFilm(film,ORIGIN)
+        for (const path of [film.href,film.poster]) {
+          if (!existsSync(join(ROOT,'public',path))) throw Error('Missing film asset '+path)
+        }
+        video.push({'@type':'VideoObject',name:film.title,description:film.description,author:person,
+          contentUrl:ORIGIN+film.href,thumbnailUrl:ORIGIN+film.poster,duration:'PT'+film.seconds+'S'})
+      }
+      return entry
     })
     const result = readingList({title,items:entries,collection:route,outDir})
     publish({route,title,description,md:result.md,body:result.html,type:'CollectionPage',
-      data:{mainEntity:itemList(entries.map(item => ({title:item.title,url:ORIGIN + route + '#' + item.slug})))}})
+      data:{...(video.length ? {video} : {}),mainEntity:itemList(entries.map(item => ({title:item.title,url:ORIGIN + route + '#' + item.slug})))}})
   }
   const studies = JSON.parse(readFileSync(join(contentDir,'photography.json'),'utf8'))
   const gallery = photoGallery(studies)

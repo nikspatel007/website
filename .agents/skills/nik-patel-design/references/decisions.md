@@ -1,6 +1,7 @@
 # Approved decisions
 
 - **Identity.** Join the handwritten name to the kite string. Keep the skyline still. Use the small web signature on the homepage and at the end of essays. Keep the original private. Let the picture reveal My roots so visitors can choose when to read the story.
+- **Film signature.** When Nik signs a film by hand, let that signature stand alone. Keep his name in the credits and accessible metadata without printing it again next to the signature.
 - **Foundations.** Use upright Newsreader for names and headings, DM Sans for text and balanced spacing. Use red for the kite and one detail in each icon. Keep resting text neutral. Respect reduced motion. The existing kite breeze lasts 4.6 seconds. Keep the rest of the page still.
 - **Short films.** Use *Patang* and *The Next Beat* as references for writing and direction. Start with one true detail. Let a change in the picture reveal what Nik notices. Stay for the consequence. Check the cut muted on a phone, then with sound. Get separate approval for publication and placement.
 - **Film placement.** Use A · Compact in collections and B · Full frame in individual stories. Keep the poster still until the reader chooses Play. Preserve the film title, credit and duration in both layouts.

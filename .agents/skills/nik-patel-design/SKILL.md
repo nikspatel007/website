@@ -50,6 +50,8 @@ For a critique, show the tradeoff using the actual page or artwork. For a design
 - Keep rendered films, scores and their dependencies separate from the site build. For the Patang proposal, run `npm ci`, `npm test` and `npm run proof` from `design-system/films`. Keep My roots behind the picture. Release and placement need their own decision.
 - When movement itself is the subject, start with supplied footage and time the edit to the person’s real movement. Preserve the landing or reaction that explains the action. Inspect the start and end of each animated path at full resolution. A line should lead to a physical anchor or taper deliberately. Keep personal media, private previews and tracking data out of Git.
 
+For a signed film, use the small handwritten signature alone for Nik’s closing credit. Keep the title, attribution in metadata and any collaborator credits. Check the poster and lead-in together so neither gives away the discovery.
+
 ## Record a decision
 
 When Nik approves a choice, edit the relevant bullet in [approved decisions](references/decisions.md) in the same change as the implementation. State the rule, its scope and why it helps. The guide renders that file directly in HTML and Markdown. Keep it a short list of current defaults. Git records the history. Update the relevant skill instructions, guide rationale, working example and checks together. Retire superseded advice.

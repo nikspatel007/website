@@ -24,7 +24,7 @@ rmSync('dist',{recursive:true,force:true})
 writeAssets()
 writeDecisionStudy()
 for (const file of ['decision.css','decision.js']) copyFileSync('public/'+file,'dist/'+file)
-for (const asset of ['motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['film.css','motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
 copyFileSync('../public/lumen-strawberry.png','dist/lumen-strawberry.png')

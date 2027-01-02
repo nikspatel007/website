@@ -30,6 +30,12 @@ Fill in the parts that affect the image. Keep exact text and factual screen cont
 
 Use real footage for real events. Use Remotion for timing, titles and reproducible cuts. Use 3D when light, tension or parallax carries the idea. Use a generator for an original illustrative insert when it helps. Check its output before editing it in. Keep the timeline frame-based and preserve the source. Follow the scene for color. Use upright Newsreader for personal lines and DM Sans for small credits.
 
+## Signing a film
+
+When a personal film ends with the handwritten signature, it carries the credit on screen. Leave the typed name off that frame. Keep collaborators’ credits and machine-readable authorship intact. Check the last frame at phone size.
+
+In *Three clicks*, use the dark view from the plane as the cover. The lead-in explains why the instructor chose that hour. Leave the runway lights for the viewer to discover. Let the title and signature settle above the aircraft.
+
 ## Placement
 
 Use the reading context to choose the cover. A Garba entry within Pursuits gets **A · Compact**. Keep the small still beside the play mark, film title, credit and duration. A story devoted to that same lesson gets **B · Full frame**. Use the whole reading column and leave room in the poster for a legible control away from faces, hands and feet. Preserve the image ratio and choose a different still if the control would obscure a key moment.

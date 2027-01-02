@@ -936,3 +936,20 @@ test('The reader controls play, pause, stills, reduced motion and replay',async(
   bar.pointerdown()
   assert.equal(tick,null)
 })
+
+test('Signed films keep the name off the closing artwork and have a direct text alternative',async()=>{
+  const {collectionFilm}=await import('./design/film-preview.mjs')
+  for(const file of ['design/motion/index.html','design/motion/index.md']){
+    assert.ok(read(file).includes('The signature takes the place of a typed name.'))
+  }
+  assert.ok(read('design/index.md').includes('**Film signature.**'))
+  const film={title:'An "evening" flight',poster:'/films/plane.webp',seconds:21.5,
+    credit:'Illustrated film',href:'/films/flight.mp4',description:'A plane crosses a runway.'}
+  const {html,md}=collectionFilm(film,'https://nik-patel.com')
+  assert.ok(html.includes('data-title="An &quot;evening&quot; flight"'))
+  assert.ok(html.includes('<details')&&html.includes(film.description))
+  assert.ok(md.includes('https://nik-patel.com/films/flight.mp4')&&md.includes(film.description))
+  for(const change of [{href:'//host/movie.mp4'},{href:'/films/../bad.mp4'},{href:'/films/movie.exe'},{description:''}]){
+    assert.throws(()=>collectionFilm({...film,...change},'https://nik-patel.com'))
+  }
+})

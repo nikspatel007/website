@@ -11,7 +11,7 @@ function personalContentPreview(): Plugin {
   const endpoints = new Set([
     '/', '/index.html', '/index.md', '/llms.txt', '/llms-full.txt', '/content.json', '/feed.xml', '/sitemap.xml', '/robots.txt',
     '/kite.webp', '/news.woff2', '/sans.woff2', '/credits.txt', '/tokens.css', '/style.css', '/navigation.css',
-    '/entry.css', '/study.css', '/study.js', '/kite-motion.js', '/entry.js', '/copy.js', '/contact.js',
+    '/film.css', '/film.js', '/entry.css', '/study.css', '/study.js', '/kite-motion.js', '/entry.js', '/copy.js', '/contact.js',
   ])
   const types: Record<string, string> = {
     '.html': 'text/html; charset=utf-8',
