@@ -115,6 +115,10 @@ Share opens the device’s share sheet or offers a link and email. Copy takes th
 
 Open with a linked title and the first sentence of an essay. Give the reader one reason to keep reading. End the essay with the signature, then the reading tools.
 
+**A · Editorial** is the current preference for [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches). Let readers get to “Look at the top of the strawberry” before they see it. **B · Visual storytelling** brings the first drawing into the opening when readers need that context.
+
+Keep the same interactive figure in either layout. Open on Sketch 6. Readers can tap Sketch 1 or use Compare to see what changed. The published slider supports a mouse and keyboard. A one-tap comparison for phones is under review.
+
 ### Lens
 
 Under “Through my lens”, give each thought a title, a concrete detail and its own link. Choose the form that matches how certain Nik is.

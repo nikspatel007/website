@@ -376,6 +376,12 @@ Use the first sentence as a preview. Each title links to its essay. The first se
 
 **Layout.** Set each opening sentence in DM Sans at 1rem with a line height of 1.55 and a maximum width of 48ch. Allow the sentence to wrap. Leave 0.45rem between the title and its opening line, and 1.65rem between entries.
 
+### Essay composition
+
+**The blue loop.** A · Editorial is the current preference for this essay. Let the opening thought develop on its own. When Nik asks the reader to look at the strawberry, show the [interactive sketches](https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches). B · Visual storytelling is an alternative when the reader needs an image to understand the opening.
+
+**Keep the viewer.** Use the same [study component](src/design/study.mjs) in either layout. Start with Sketch 6. Keep Sketch 1 one tap away. On a wide screen with a fine pointer, Compare lets readers drag the divider or use the keyboard. A touch comparison can show both complete drawings together in one tap. That variation is under review. Keep the published Markdown image and its description intact.
+
 ### Lens
 
 Ask what Nik has decided and what he is still trying to understand. Both forms belong under “Through my lens”. Choose the one that fits the source.

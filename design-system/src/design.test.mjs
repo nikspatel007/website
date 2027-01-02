@@ -712,6 +712,14 @@ test('Review sheets use the source paths at actual editorial and control sizes',
   assert.throws(()=>comparison(['missing/icon']),/existing icon keys/)
 })
 
+test('The composition notes in HTML and Markdown point to the working sketch viewer',()=>{
+  for(const page of [read('design/index.html'),read('design/index.md')]){
+    const blog=page.split(/<h3 id="blog">Blog<\/h3>|### Blog\n/)[1].split(/<h3 id="lens">|### Lens\n/)[0]
+    assert.ok(blog.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches'))
+    for(const label of ['Sketch 6','Sketch 1','Compare'])assert.ok(blog.includes(label))
+  }
+})
+
 test('Lens pairs conviction and reflection with the published entries in both guides',()=>{
   const md=read('design/index.md').split('### Lens\n')[1].split('\n### Pursuits')[0]
   const html=read('design/index.html').split('<h3 id="lens">Lens</h3>')[1].split('<h3 id="pursuits">')[0]
