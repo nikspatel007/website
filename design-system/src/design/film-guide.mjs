@@ -18,14 +18,13 @@ export const films=[
   },
   {
     title:'The Next Beat',rate:24,frames:504,
-    question:'What does a teacher see after the turn?',
-    line:'When I’m teaching a turn, I watch what happens on the next beat.',
-    direction:'Let the viewer watch a turn before finishing the sentence. Stay for the landing and the next beat.',
+    question:'What happens on the beat after a spin?',
+    direction:'Let the viewer follow the spin. Keep the dancers in frame through the landing and the next beat.',
     beats:[
       [0,'Mirror','Start with a small mirror in the embroidery. Use its reflection to enter the room.'],
-      [72,'Room','Establish the class at ordinary speed. Give the viewer the first half of the sentence.'],
+      [72,'Room','Establish the class at ordinary speed. Let the viewer see the whole group.'],
       [162,'Hands','Slow the real frames. Trace the hands briefly so the path becomes visible.'],
-      [252,'Landing','Let the marks disappear. Watch the faster turns, then stay with the teacher and the class.'],
+      [252,'Landing','Let the marks disappear. Watch the faster spins, then stay with the group.'],
       [412,'Return','Pull back through the mirror. Give the portrait and credit a quiet hold.']
     ]
   },
@@ -58,7 +57,7 @@ export function filmNotes(){
   const status='Approved direction'
   const guide=films.map(({title,rate,frames,line,question,direction,beats,source})=>{
     const length=second(frames,rate)
-    // A silent study gets an editorial question, never a fabricated quote.
+    // When no quotation is supplied, let the editorial question introduce the cut.
     const lead=line?'“'+line+'”':question
     const steps=beats.map(([frame,label,action])=>[second(frame,rate),label,action])
     // Segment widths reflect the real time each moment occupies in the cut.

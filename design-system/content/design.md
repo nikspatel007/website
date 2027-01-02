@@ -16,7 +16,7 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 Contact opens and closes instantly. Keep the address one tap away.
 
-[Short films](/design/motion/) shows how a thread connects two places in *Patang*, why *The Next Beat* stays in the room after a Garba turn and how *The First Tug* makes the pull of a kite visible.
+[Short films](/design/motion/) shows how a thread connects two places in *Patang*, why *The Next Beat* stays in the room after a Garba spin and how *The First Tug* makes the pull of a kite visible.
 
 **Human movement.** Start wide so the action reads without a caption. Cut briefly to the fingers, then return wide as the flyer shifts his weight. Use the wide view for a standalone illustration.
 
@@ -133,7 +133,17 @@ Nik has decided which results count. That choice tells us what he wants to measu
 
 ### Pursuits
 
-Show what Nik keeps working on and link to longer stories. Give each pursuit a stable address as it evolves. The dot in Flying is the propeller hub. In DJing it becomes the label at the center of the record.
+Start with what Nik has already told you. Ask one question at a time if something important is missing.
+
+**Credit.** What did the team make possible that you couldn’t have done on your own?
+
+**Values.** What do other people notice about the group?
+
+**Experience.** Which moment do you look forward to?
+
+**Garba example.** A founder can use “I” for starting the group and “we” for what the team built. If the answer is a night of dancing, ask “What happens to the rest of your day once the music starts?” One memory can explain why they keep coming back.
+
+Keep the entry brief. Give each pursuit a stable address and link to longer stories. The dot in Flying is the propeller hub. In DJing it becomes the label at the center of the record.
 
 ## Editorial voice
 
@@ -157,19 +167,19 @@ Candor and quiet confidence are optional. Sometimes it helps to say who held thi
 
 Find the point Nik reached while thinking aloud. Keep the details that explain his reasoning. Write complete sentences that build on each other.
 
-Compare two ways to describe what Nik notices when he teaches [Garba](https://nik-patel.com/pursuits/#garba).
+Compare two ways to describe the same shot in the Garba film [The Next Beat](/design/motion/).
 
 **Context first**
 
-When Nik teaches Garba, he pays close attention to the first beat after a turn.
+When the spin ends, the camera stays with the dancers for one more beat.
 
 The opening clause tells the reader when this happens. The comma gives the reader a natural pause.
 
 **Context woven in**
 
-One thing Nik pays close attention to when teaching Garba is the first beat after a turn.
+The camera stays with the dancers for one more beat after the spin.
 
-Here the focus is on what Nik notices. The phrase ending in “Garba” leads straight into the verb “is.”
+Here the camera leads the sentence. The last three words tell us when to watch.
 
 Both versions fit. Choose the one that follows most naturally from the sentence before it.
 

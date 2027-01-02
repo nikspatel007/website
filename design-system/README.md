@@ -19,6 +19,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 | [Lens](#lens) | Let the wording reflect how sure Nik is. | B · Conviction and C · Reflection approved |
+| [Pursuits](#pursuits) | Ask what brings Nik back and who shares the experience. | Interview approach approved. Review each entry separately. |
 | [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
 
 ## Run the guide
@@ -146,7 +147,7 @@ Open and close Contact instantly. The reader can reach the email address on the 
 
 ### Short films · approved direction
 
-[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, a teacher lets us watch the turn before telling us what he watches next. In *The First Tug*, a brief view of the fingers reveals where a kite flyer feels the pull.
+[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, the camera stays with the dancers for the beat after a spin. In *The First Tug*, a brief view of the fingers reveals where a kite flyer feels the pull.
 
 Use the [story and direction guide](../.agents/skills/nik-patel-design/references/films.md) to carry this approach into an essay, a technical demonstration or another film. In each case, begin with the evidence. What changes for the viewer if the shot lasts another second?
 
@@ -310,7 +311,7 @@ Start with what the reader should notice in the second moment. Keep one detail f
 | --- | --- | --- |
 | **B · Iteration** | What improved in the work? | Compare two versions of the same thing at a similar scale. In [The blue loop](../content/posts/2026-12-06-the-blue-loop.md), the first sketch looks like a heart. By the sixth, the viewer can recognize a strawberry. |
 | **A · Learning** | Can the learner apply the lesson independently? | Change the problem. Keep the gesture. Imagine a human circling the blue loop, then Lumen picking out a lit window in a new painting without a prompt. |
-| **C · Compounding** | How does one result create the ability to produce more? | Follow the learner into a new role. Imagine the [Garba](../content/pursuits/garba.md) student in the red scarf teaching the turn to two more dancers. |
+| **C · Compounding** | How does one result create the ability to produce more? | Follow the learner into a new role. Imagine the [Garba](../content/pursuits/garba.md) student in the red scarf teaching the spin to two more dancers. |
 
 **When two fit**, ask what the second moment proves. A better draft supports B. To use A, look for independent judgment on a fresh task. For C, show the new teacher. A bigger crowd alone shows scale.
 
@@ -384,6 +385,22 @@ Ask what Nik has decided and what he is still trying to understand. Both forms b
 
 When a story prompts an entry, give readers enough context to understand the idea on its own. For example, [The blue loop](../content/posts/2026-12-06-the-blue-loop.md) describes what the second AI left out. A conviction could explain when Nik wants to see the original work. A reflection could explore what else he might miss by relying on summaries. Use the article link for readers who want the story. Keep B and C as editing guidance in the design system.
 
+### Pursuits
+
+Start with Nik’s account. If you already know what draws him back and who shares the work, try a short draft. Otherwise choose one question that could change the writing and follow his answer.
+
+| When you know… | Ask |
+| --- | --- |
+| His title | Who helped make this possible? |
+| What he does | Which part do you find yourself looking forward to? |
+| What happened | How did you feel when you arrived and when you went home? |
+| What the group cares about | What have people noticed about you as a group that you rarely say out loud? |
+| An unfamiliar term | What do you call that movement or technique? |
+
+For shared work, check each “I” and “we”. Someone can start a group and depend on the team to make it what it is. Credit both contributions in the space they deserve. For a solo pursuit, stay with the person’s own experience.
+
+Use the answers to choose a moment that explains why the pursuit matters. A night of dancing might tell the reader more about a group than a list of values would. Keep the entry short enough to read in the collection. Check names and terminology against Nik’s corrections. Keep interview notes and proposed copy private until the wording is approved for publication.
+
 ### Work page · approved direction
 
 Open Work with a decision Nik made. Show why it mattered, what he weighed and what happened. When the outcome is still open, name the next question or the measure he wants to track. Keep the short professional background below the story. Put profile links in the shared Contact panel. Leave the essay list on the Blog page.
@@ -404,10 +421,10 @@ Candor and understatement are options. Let Nik acknowledge his own part when it 
 
 Nik often thinks aloud. Give the reader the considered version of his thought. Keep what he noticed, the reasons behind his decision and any uncertainty that still matters. Remove false starts and repeated explanations. Read each sentence with the one before it to check that the connection is clear.
 
-Both [Garba examples](content/design.md#sentence-flow) fit his voice. Choose by what the reader needs first.
+The [Garba examples](content/design.md#sentence-flow) describe a shot in *The Next Beat*. Choose by what the reader needs first.
 
-- **Context first.** A short opening clause such as “When Nik teaches Garba” sets the scene. Keep the comma that closes it.
-- **Context woven in.** Lead with what Nik pays attention to when the reader already knows the setting. Let the observation unfold in one continuous sentence.
+- **Context first.** A short opening clause such as “When the spin ends” sets the scene. Keep the comma that closes it.
+- **Context woven in.** Lead with the action when the reader already knows the setting. Let the observation unfold in one continuous sentence.
 
 When a sentence feels crowded, move a condition or give it a sentence of its own. Keep punctuation that helps the reader follow the thought.
 

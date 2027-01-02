@@ -51,7 +51,7 @@ export const drawings = {
       detail(ink('M10 17h5v5h-5zM19 25h4v4h-4z')+dot(39,28,2.4)), ['pixel art','strawberry','ai art']],
     garba: ['Garba',
       line('M12 5Q11 16 23 16Q33 16 39 7M20 16Q26 22 21 26Q17 31 6 34Q24 42 42 31Q26 30 26 16M23 37l-3 7M27 37l5 4')+
-      detail(dot(25,8,3.45)+fine('M8 23C-2 30 14 34 31 29C41 26 48 19 38 18M17 38Q28 43 42 35')), ['dance','dancer','turn']],
+      detail(dot(25,8,3.45)+fine('M8 23C-2 30 14 34 31 29C41 26 48 19 38 18M17 38Q28 43 42 35')), ['dance','dancer','spin','spins','turn']],
     running: ['Running',
       line('M7 26 13 13Q20 20 24 9Q27 22 39 26Q44 27 44 33C26 37 20 28 7 26ZM6 30C16 31 31 42 44 36')+
       fine('M22 19l6-3M25 23l6-3M29 26l6-3')+detail(dot(15,22,2.25)+line('M3 35h9M6 40h11')), ['run','runner','shoe','jogging','5k','10k']],

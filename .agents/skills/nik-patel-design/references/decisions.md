@@ -17,6 +17,7 @@
 - **Paragraphs.** Use Revised B for written prose. Join short sentences that express one thought. Keep a decision with its reason and let related observations share a verb. Start a new paragraph when the focus changes.
 - **Endings.** C is the callback chosen for *The blue loop*. Return to an earlier detail when readers can now see why it matters to Nik. Let that detail carry the ending.
 - **Lens.** Use B · Conviction when Nik knows where he stands and C · Reflection when he is still thinking something through. Ground either in a specific detail. The thought should make sense on its own.
+- **Pursuits.** Start with what Nik has already shared. Ask one missing question at a time about who made the pursuit possible, what others notice or which moment he looks forward to. Give shared work its proper credit. Let one detail show why he comes back.
 - **Writing.** Let the first sentence introduce an essay. Sign it once at the end. Keep the words easy to copy as Markdown.
 - **Entry headings.** Keep the section heading in words and the Blog heading smaller. Draw beside individual entries in Blog, Lens and Pursuits when a drawing helps readers recognize the subject. Leave text in place.
 - **Reading actions.** Give Share and Copy separate icons beside each entry title so either takes one tap. Use a square with an arrow pointing up for Share and overlapping sheets for Copy. Share the original link and copy the entry as Markdown.

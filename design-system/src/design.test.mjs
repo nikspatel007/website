@@ -738,17 +738,28 @@ test('Editorial voice uses the same published Work excerpts in HTML and Markdown
   for(const page of [md,html])assert.ok(page.includes('https://nik-patel.com/work/'))
 })
 
-test('The voice guide keeps both Garba sentence structures intact in HTML and Markdown',()=>{
-  const source=readFileSync('../content/pursuits/garba.md','utf8')
-  assert.ok(source.includes('When I’m teaching a turn, I watch what happens on the next beat.'))
+test('Pursuits shows how to ask about credit, values and experience in both guides',()=>{
+  const patterns=read('design/index.md').split('## Patterns\n')[1].split('\n## ')[0]
+  const md=patterns.split('### Pursuits\n')[1]
+  const html=read('design/index.html').split('<h3 id="pursuits">')[1].split('</section>')[0]
+  const prompts=[...md.matchAll(/^\*\*(Credit|Values|Experience)\.\*\* (.+\?)$/gm)]
+  assert.deepEqual(prompts.map(([,topic])=>topic),['Credit','Values','Experience'])
+  for(const [,topic,question] of prompts)assert.ok(html.includes('<strong>'+topic+'.</strong> '+question))
+  for(const example of [md,html]){
+    assert.match(example,/“I” for starting the group and “we” for what the team built/)
+    assert.match(example,/What happens to the rest of your day once the music starts\?/)
+  }
+})
+
+test('The voice guide teaches both sentence structures from the Garba film in HTML and Markdown',()=>{
   const md=read('design/index.md').split('### Sentence flow\n')[1].split('\n## ')[0]
   const html=read('design/index.html').split('<h3>Sentence flow</h3>')[1].split('</section>')[0]
   for(const example of [md,html]){
-    assert.ok(example.includes('https://nik-patel.com/pursuits/#garba'))
+    assert.ok(example.includes('/design/motion/')&&example.includes('The Next Beat'))
     assert.match(example,/Context first[\s\S]*Context woven in/)
     assert.doesNotMatch(example,/Preferred phrasing/i)
-    assert.match(example,/When Nik teaches Garba, he pays close attention to the first beat after a turn[.]/)
-    assert.match(example,/One thing Nik pays close attention to when teaching Garba is the first beat after a turn[.]/)
+    assert.match(example,/When the spin ends, the camera stays with the dancers for one more beat[.]/)
+    assert.match(example,/The camera stays with the dancers for one more beat after the spin[.]/)
   }
 })
 
@@ -819,6 +830,7 @@ test('Icon search shares the command-line lookup and preserves the unfiltered fa
   assert.deepEqual(search('camera lens'),['photography'])
   assert.deepEqual(search('find'),['search'])
   assert.ok(search('danc').includes('garba'))
+  for(const word of ['spin','spins'])assert.deepEqual(search(word),['garba'])
   assert.ok(search('photogra').includes('photography'))
   assert.deepEqual(search('zzzzzzzz'),[])
   assert.ok(!read('contact/index.html').includes('gallery.js'))
@@ -1009,7 +1021,10 @@ test('Approved cuts share timed direction in HTML and Markdown without embedding
   const html=read('design/motion/index.html'),md=read('design/motion/index.md')
   const guide=read('design/index.md')
   assert.deepEqual(films.map(f=>[f.title,f.frames/f.rate]),[['Patang',18],['The Next Beat',21],['The First Tug',13]])
-  const quotes={'Patang':'roots','The Next Beat':'pursuits/garba'}
+  const quotes={'Patang':'roots'}
+  const dance=films.find(f=>f.title==='The Next Beat')
+  assert.equal(dance.line,undefined)
+  assert.match(dance.question,/after a spin/)
   for(const film of films){
     const {title,rate,frames,line,beats}=film
     if(quotes[title]){

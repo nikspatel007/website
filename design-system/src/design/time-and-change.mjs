@@ -18,7 +18,7 @@ const cases=[
   {
     name:'Compounding',y:1024,height:512,
     use:'Show how one result can produce more results of its own.',
-    alt:'A Garba student in a red scarf follows a turn, then leads two new dancers through it.',
+    alt:'A Garba student in a red scarf learns a spin, then leads two new dancers through it.',
     note:'Imagined scene. Follow the red scarf. The student is now the teacher.'
   }
 ]

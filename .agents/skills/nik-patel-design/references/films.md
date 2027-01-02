@@ -20,7 +20,7 @@ Plan each shot around the source, what changes and where the eye goes next. Use 
 | Work | What carries the story | What to check |
 | --- | --- | --- |
 | *Patang* | Follow thread, bamboo and paper out to the lake. Reveal the places with one line from [My roots](../../../../content/roots.md). | Does the thread stay connected when the reel turns? Does the view have time to register before the words arrive? |
-| *The Next Beat* | Begin the line from [Garba](../../../../content/pursuits/garba.md). Let the audience watch the turn before the teacher tells them where to look. | Can viewers follow the hands at slower speed and see what happens after the landing? Do the marks disappear in time? |
+| *The Next Beat* | Follow the Garba spin and stay with the group for the next beat. | Can viewers follow the hands at slower speed and see what happens after the landing? Do the marks disappear in time? |
 | *The First Tug* | Show the flyer and kite together. Cut to the fingers as the line tightens, then go wide as the flyer leans back and the kite climbs. Close on [Lumen’s original painting](https://lumen.codeticks.com/p/2027-01-01T02-00-00-033Z). | Can the wide shot stand alone without text? Does the line stay connected? The close-up lasts 32 frames here. Let the next gesture set its own timing. |
 
 Choose a new visual idea for each subject. For a demonstration, an uninterrupted recording of the decision and its result may be enough. For a person, preserve movement, identity and credit. Use real frames to slow down a gesture. Label an illustration or reconstruction when its status could be mistaken. A composed sound is separate from a room recording.
