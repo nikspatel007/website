@@ -1,6 +1,6 @@
 import { artwork, signoff } from '../design-system/src/identity.mjs'
 import { contactMarkdown } from '../design-system/src/design/profile.mjs'
-import { contactComponent } from '../design-system/src/design/contact.mjs'
+import { contactComponent, contactTextLabel } from '../design-system/src/design/contact.mjs'
 import { destinationLinks } from '../design-system/src/design/navigation.mjs'
 import { readingList } from '../design-system/src/design/entry.mjs'
 import { collectionFilm } from '../design-system/src/design/film-preview.mjs'
@@ -172,7 +172,7 @@ function readingPage({ body, route, dialog = '', article = false }) {
   const parent = article ? '<a href="/writing/">Blog</a>' : route === '/work/' || gallery ? '<a href="/pursuits/">Pursuits</a>' : ''
   return '<main class="reading' + (gallery ? ' photography' : '') + '"><header><a class="return" href="/">Nik Patel</a>' + parent + '</header>' +
     '<article>' + body + (article ? signoff : '') + '</article>' +
-    '<footer><a class="copy" href="' + route + 'index.md" aria-live="polite">Markdown</a>' +
+    '<footer><a class="copy" href="' + route + 'index.md" aria-live="polite">' + (route === '/contact/' ? contactTextLabel : 'Markdown') + '</a>' +
     (dialog ? '<a href="/contact/">Contact</a>' : '') + '</footer></main>' + dialog
 }
 function write(path, content) {

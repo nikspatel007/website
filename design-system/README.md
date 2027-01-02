@@ -349,7 +349,7 @@ Keep **Contact** last on the homepage and beside Copy Markdown on reading pages.
 | Clipboard access fails | Select the address and offer manual copying. Hide the copy control when the browser has no clipboard support. |
 | Press Escape, use Close or click outside | Return focus to the control that opened the panel. |
 
-The [site profile](../content/profile.md) supplies each destination once. The panel, examples and standalone page read those same links. Links and the visible address work without JavaScript. An unfamiliar service keeps a text label until a mark is available.
+The [site profile](../content/profile.md) supplies each destination once. The panel, examples and standalone page read those same links. On the standalone page keep one clear link to the address and profiles in plain text. Some hosts mask the HTML address until JavaScript runs. Verify the actual link and its response on the public host. Only show Copy Markdown when the browser offers clipboard access. An unfamiliar service keeps a text label until a mark is available.
 
 ## Reading actions
 

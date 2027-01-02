@@ -195,6 +195,8 @@ test('signed homepage, four destinations, entry links and discovery ship without
       assert.ok(read('llms-full.txt').includes(post.url))
     }
     assert.ok(home.includes(read('contact/index.html').match(/<div class="contact-details">.*?<\/div>/s)[0]))
+    assert.match(read('contact/index.html'), /href="\/contact\/index.md" aria-live="polite">Email and profiles in plain text<\/a>/)
+    assert.match(read('contact/index.md'), /\[([^\]]+@[^\]]+)\]\(mailto:\1\)/)
     assert.ok(!existsSync(join(outDir,'design')))
   } finally {rmSync(outDir,{recursive:true,force:true})}
 })

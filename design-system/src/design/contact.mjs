@@ -1,6 +1,8 @@
 import {marked} from 'marked'
 import {icon} from './icons.mjs'
 
+// When a host masks the address, the standalone Markdown still has the exact text.
+export const contactTextLabel='Email and profiles in plain text'
 const services = new Map([['linkedin.com','linkedin'],['x.com','x'],['github.com','github']])
 const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 

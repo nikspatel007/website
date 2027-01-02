@@ -6,7 +6,7 @@ import {renderSkyline} from './identity.mjs'
 import {readingList,reviewRoute} from './design/entry.mjs'
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {contactComponent} from './design/contact.mjs'
+import {contactComponent,contactTextLabel} from './design/contact.mjs'
 import {guide, writeAssets} from './design/guide.mjs'
 
 // Never write into the site's production output, even when invoked from its root.
@@ -57,7 +57,7 @@ function render(folder,title,body,md) {
     '<header><a class="return" href="/design/">Nik Patel</a>'+
     (isStudy?'<a href="/design/#patterns">Design system</a>':'<a href="index.md">View Markdown</a>')+'</header>',
     '<article>'+body+'</article>',
-    '<footer><a class="copy" aria-live="polite" href="index.md">Markdown</a>',
+    '<footer><a class="copy" aria-live="polite" href="index.md">'+(folder==='contact'?contactTextLabel:'Markdown')+'</a>',
     isGuide||isStudy?'<a href="/contact/">Contact</a>':'<a href="/design/">Design system</a>',
     '</footer></main>', isGuide?dialog:'',
     '<script src="/copy.js" defer></script><script src="/contact.js" type="module"></script>',

@@ -477,6 +477,7 @@ test('The ink stays on the nib and clear of the paper even when seeking to the c
 
 test('Contact has a plain Markdown fallback and uses the published profile',()=>{
   const page=read('contact/index.html')
+  assert.match(page,/href="index.md">Email and profiles in plain text<\/a>/)
   const fragment=page.match(/<div class="contact-details">.*?<\/div>/s)[0]
   const md=read('contact/index.md')
   const profile=readFileSync('../content/profile.md','utf8')

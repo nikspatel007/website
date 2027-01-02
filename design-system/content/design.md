@@ -95,7 +95,7 @@ Keep one detail recognizable across two moments. Choose the pair by what changes
 
 The homepage shows four drawings on phones and words on wider screens. A red line trails the pen, a red dot sits in the eye, a red path crosses the mountains and a red seal closes the envelope. Press or focus an icon to see its name. One tap opens its destination.
 
-Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. The [full contact page](/contact/) works without JavaScript.
+Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. Without JavaScript, Contact opens the [full contact page](/contact/). Its plain text link shows the address even if the host masks it in HTML.
 
 Keep the email address visible. Show LinkedIn, X and GitHub as icons alone on every screen. Reveal each name on hover or keyboard focus and keep it available to screen readers.
 
