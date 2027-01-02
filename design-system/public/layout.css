@@ -1,0 +1,86 @@
+.review{max-width:80rem;margin:auto;padding:1rem var(--page-gutter) 4rem}
+.review header,.review footer,.tools,.plan h2{display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--control-gap)}
+.review header,.review footer{justify-content:space-between;color:var(--muted);font-size:.94rem}
+.review header a,.review footer a{display:inline-flex;min-height:var(--target);align-items:center}
+.tools{justify-content:space-between;gap:1rem 2rem;margin-block:2.25rem}
+.tools h1{font-size:clamp(2.65rem,5.5vw,3.35rem);margin-right:auto}
+.tools fieldset{min-width:0;display:flex;flex-wrap:wrap;gap:0 .35rem;padding:0;border:0;margin:0}
+.tools legend,.plan small,.key,.caption,.hint-line{color:var(--muted);font:440 .91rem/1.5 var(--sans);letter-spacing:-.01em}
+.tools legend{padding:0;font-size:.875rem}
+.tools label{position:relative;display:grid;place-items:center;cursor:pointer;min-width:var(--target);min-height:var(--target);font-size:.98rem}
+.tools input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.tools label span{padding:.27rem .12rem;border-bottom:2px solid transparent}
+.tools :checked+span{border-color:var(--interaction);font-weight:580}
+.tools :focus-visible+span{outline:var(--focus-width) solid var(--interaction);outline-offset:2px}
+.tools label:hover span{color:var(--interaction)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan{min-width:0;display:grid;grid-template-rows:auto 1fr auto;container:plan / inline-size}
+.plan h2{font:520 1.1rem/1.35 var(--sans);letter-spacing:-.025em;margin:0 var(--page-gutter)}
+.plan h2 span{font-weight:650;color:var(--interaction)}
+.plan h2 small{margin-left:auto}
+.plan .home{align-self:center;margin-block:1rem;padding:clamp(1.2rem,5svh,3.75rem) 0}
+.sky{width:min(43rem,94cqi,86svh);margin:0 auto var(--art-gap)}
+.sky svg{display:block;width:100%}
+.name{font:var(--name-weight) var(--name-size)/1.06 var(--serif);letter-spacing:var(--name-tracking);font-variation-settings:"opsz" 66}
+.plan .intro p{font-size:clamp(1.12rem,1.5cqi,1.31rem)}
+[data-plan="c"] .sky{margin-block:calc(var(--art-gap)*.7)}
+[data-plan="b"]{--edge:max(var(--page-gutter),50cqi - 10rem)}
+[data-plan="b"] .home{text-align:left}
+[data-plan="b"] .intro,[data-plan="b"] .name{padding-inline:var(--edge) var(--page-gutter)}
+[data-plan="b"] .intro p{margin-inline:0;text-wrap:pretty}
+[data-plan="b"] nav{margin-inline:var(--edge) 0;justify-content:flex-start;max-width:calc(100% - var(--edge) - 1rem)}
+.caption{margin:0 var(--page-gutter);text-wrap:pretty}
+.hint-line{text-align:center;margin:2.25rem auto 0;text-wrap:balance}
+@container plan (max-width:40rem){
+  .plan .home{--art-gap:2.4rem;--bio-gap:.3rem;--nav-gap:1.1rem;--name-size:3.25rem}
+  .sky{width:98%}
+}
+@media(min-width:64rem){
+  .review:has([value="all"]:checked) .plan+.plan{border-left:1px solid var(--rule)}
+}
+@media(max-width:63.99rem){
+  .plans{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+  .plan+.plan{border-top:1px solid var(--rule);padding-top:2rem}
+  .plan h2,.caption{margin-inline:0}
+  .tools{margin-block:1rem 2.25rem}
+}
+@media(max-width:45rem){
+  .tools h1{width:100%}
+  .tools fieldset{justify-content:space-between;width:100%}
+  .tools label{font-size:.92rem}
+  .tools{gap:.7rem}
+  .plan .home{padding-block:1rem}
+  .plan .intro{padding-inline:0}
+  [data-plan="b"]{--edge:max(0px,50cqi - 9.5rem)}
+  [data-plan="b"] .intro{padding-inline:var(--edge) 0}
+  [data-plan="b"] .name{padding-right:0}
+  .hint-line{text-align:left}
+}
+.review:has([name="view"]:not([value="all"]):checked) .plans{grid-template-columns:minmax(0,1fr)}
+.review:has([value="a"]:checked) .plan:not([data-plan="a"]),
+.review:has([value="b"]:checked) .plan:not([data-plan="b"]),
+.review:has([value="c"]:checked) .plan:not([data-plan="c"]){display:none}
+.review:has([name="view"]:not([value="all"]):checked) .plan{border:0;padding-top:0}
+
+/* Force the existing narrow navigation for the two drawing previews. Auto is untouched. */
+.review:has(:is([value="icons"],[value="both"]):checked) .destinations{max-width:40rem;margin-inline:auto}
+.review:has(:is([value="icons"],[value="both"]):checked) [data-plan="b"] .destinations{--edge:max(0px,50% - 10rem)}
+.review:has([value="both"]:checked) .destinations nav a span{position:static;opacity:1;pointer-events:auto}
+.review:has([value="words"]:checked) .destinations nav{gap:.4rem 1.25rem;width:fit-content;max-width:100%;justify-content:center}
+.review:has([value="words"]:checked) .destinations nav a{font-size:1rem;flex:none;text-decoration:underline 1px var(--underline);text-underline-offset:.27em}
+.review:has([value="words"]:checked) .destinations nav .icon{display:none}
+.review:has([value="words"]:checked) .destinations nav span{position:static;opacity:1;pointer-events:auto}
+.review:has([value="words"]:checked) [data-plan="b"] nav{max-width:calc(100% - var(--edge));justify-content:flex-start}
+@container destinations (max-width:40rem){
+  .plan[data-plan="b"] nav{gap:0;justify-content:space-between;max-width:calc(100% - var(--edge) - .5rem)}
+  .plan[data-plan="b"] .destinations nav a{flex:0 0 auto}
+  .review:not(:has([value="words"]:checked)) [data-plan="b"] nav a:first-child{margin-left:-.4rem}
+}
+.anatomy{border-top:1px solid var(--rule);margin-top:4rem;padding-top:3rem}
+.anatomy h2{font-size:2.15rem}
+.anatomy h3{font:480 1.9rem/1.12 var(--serif);letter-spacing:-.035em;margin:0}
+.anatomy .flow{font-size:1.125rem;line-height:1.6}
+.key{margin:2.75rem 0 1.25rem}
+.key strong{display:block;margin-bottom:.25rem;color:var(--ink);font-weight:550}
+.anatomy .drawing{width:var(--drawing-size);height:var(--drawing-size)}
+.anatomy footer{margin-top:3.25rem}

@@ -54,17 +54,18 @@ const families=[
     'blocks','blocks','Check attribution in plain text and inspect the still with reduced motion.']
 ]
 const sources={
-  layout:['blocks'],type:['shell'],actions:['icons'],navigation:['navigation','discovery','prose'],inputs:['blocks','discovery'],
+  layout:['blocks','layout','navigation','../identity'],type:['shell'],actions:['icons'],navigation:['navigation','discovery','prose'],inputs:['blocks','discovery'],
   feedback:['entry'],overlays:['contact','entry','photography'],editorial:['blocks'],media:['film-preview','study','stories'],
   discovery:['entry','stories'],identity:['icons','../identity']
 }
 const browser={
+  layout:['layout'],
   actions:['entry'],navigation:['blocks','discovery'],inputs:['library'],feedback:['library','entry'],overlays:['blocks','contact','photography','entry'],
   editorial:['prose'],data:['blocks'],media:['film','photography','study'],discovery:['discovery']
 }
 export const inventory=families.map(([key,name,mark,status,parts,rule,component,style,check])=>({
   key,name,mark,status,components:parts.split(', '),example:libraryRoot+'#'+key,rule,check,
   sources:[component,...(sources[key]??[])].map(file=>file==='../identity'?'src/identity.mjs':'src/design/'+file+'.mjs'),
-  styles:[style,...({inputs:['blocks','discovery'],media:['film','study'],overlays:['entry','photography'],navigation:['discovery','prose'],editorial:['blocks'],feedback:['entry'],discovery:['film','entry']}[key]??[])].map(file=>'public/'+file+'.css'),
+  styles:[style,...({layout:['navigation','layout'],inputs:['blocks','discovery'],media:['film','study'],overlays:['entry','photography'],navigation:['discovery','prose'],editorial:['blocks'],feedback:['entry'],discovery:['film','entry']}[key]??[])].map(file=>'public/'+file+'.css'),
   modules:(browser[key]??[]).map(file=>'public/'+file+'.js')
 }))

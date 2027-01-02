@@ -1,3 +1,4 @@
+import {writeLayout} from './design/layout.mjs'
 import {writeLibrary} from './design/library.mjs'
 import {writeReference} from './design/reference.mjs'
 import {writeReaderStudy} from './design/reader.mjs'
@@ -76,6 +77,7 @@ render('design','Design system',system.html,system.md)
 const navDir='dist'+navigationRoute
 mkdirSync(navDir,{recursive:true})
 const guideLinks=links.map(([text,path])=>[text,path.startsWith('#')?'/design/'+path:path])
+writeLayout(guideLinks,read('../content/profile.md'))
 writeFileSync(navDir+'index.md','# Nik Patel\n\n'+guideLinks.map(([name,path])=>'['+name+']('+path+')').join(' · ')+'\n')
 writeFileSync(navDir+'index.html',[
   '<!doctype html><html lang="en"><head><meta charset="utf-8">',

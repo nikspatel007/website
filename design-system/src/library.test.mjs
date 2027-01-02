@@ -153,3 +153,24 @@ test('Code copy falls back to the exact selection on clipboard denial',async()=>
   assert.match(await copyCode(node,{writeText:async()=>{throw Error()}},el=>{selected=el}),/selected/)
   assert.equal(selected,node)
 })
+
+test('Layout compares the same profile, artwork and destinations in three reading orders',()=>{
+  const html=read('dist/design/layout/index.html')
+  const bio=firstLine(read('../content/profile.md'))
+  assert.ok(guide().includes('href="/design/layout/"')&&guide('','md').includes('(/design/layout/)'))
+  assert.ok(read('dist/design/layout/index.md').includes(bio))
+  const samples=html.split('<section class="plan"').slice(1).map(part=>part.split('</section>')[0])
+  assert.equal(samples.length,3)
+  for(const [index,sample] of samples.entries()){
+    assert.ok(sample.includes(bio))
+    assert.equal(sample.indexOf('class="name"')<sample.indexOf('class="sky"'),index===2)
+    assert.equal(sample.match(/data-kite/g).length,1)
+    for(const [,id] of sample.matchAll(/url\(#(.*?)\)/g))assert.ok(sample.includes('id="'+id+'"'))
+    for(const key of ['blog','lens','pursuits','contact'])assert.ok(sample.includes('icon-'+key+'"'))
+    assert.deepEqual([...sample.matchAll(/<a href="(.*?)"/g)].map(m=>m[1]),
+      ['/design/#blog','/design/#lens','/design/#pursuits','/contact/'])
+  }
+  for(const name of ['view','nav'])assert.equal(html.match(new RegExp('name="'+name+'" value="[^"]+" checked','g')).length,1)
+  for(const key of ['measure','flow','cluster','pair','grid','rule'])assert.ok(html.includes(key+'"'))
+  assert.doesNotMatch(html,/nik-signature|data-breeze|<iframe|<style>/)
+})
