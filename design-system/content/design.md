@@ -141,7 +141,11 @@ Start with what Nik has already told you. Ask one question at a time if somethin
 
 **Experience.** Which moment do you look forward to?
 
-**Garba example.** A founder can use “I” for starting the group and “we” for what the team built. If the answer is a night of dancing, ask “What happens to the rest of your day once the music starts?” One memory can explain why they keep coming back.
+**Garba · B · Personal and reflective**
+
+The opening uses “I” for starting the group and “we” for what the team built. What others notice about the group helps the reader understand its values.
+
+One useful follow-up is “What happens to the rest of your day once the music starts?” The closing paragraph answers it with a night of dancing the group waits all year for.
 
 Keep the entry brief. Give each pursuit a stable address and link to longer stories. The dot in Flying is the propeller hub. In DJing it becomes the label at the center of the record.
 

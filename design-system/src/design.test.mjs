@@ -746,9 +746,28 @@ test('Pursuits shows how to ask about credit, values and experience in both guid
   assert.deepEqual(prompts.map(([,topic])=>topic),['Credit','Values','Experience'])
   for(const [,topic,question] of prompts)assert.ok(html.includes('<strong>'+topic+'.</strong> '+question))
   for(const example of [md,html]){
+    assert.ok(example.includes('Garba · B · Personal and reflective'))
     assert.match(example,/“I” for starting the group and “we” for what the team built/)
     assert.match(example,/What happens to the rest of your day once the music starts\?/)
   }
+})
+
+test('A multi-paragraph pursuit keeps the same wording and breaks in HTML and copied Markdown',async()=>{
+  const {entry}=await import('./design/entry.mjs')
+  const {copyEntry}=await import('../public/entry.js')
+  const paragraphs=['One person starts a group.','The group grows together.','They look forward to the next dance.']
+  const body=paragraphs.join('\n\n')
+  const {html,markdown}=entry({title:'Garba',slug:'garba',body,mark:'garba'},{collection:'/pursuits/'})
+  assert.deepEqual([...html.matchAll(/<p>(.*?)<\/p>/g)].map(([,text])=>text),paragraphs)
+  const url='/pursuits/garba.md'
+  assert.ok(html.includes('data-action="copy" href="'+url+'"'))
+  const writes=[]
+  const result=await copyEntry(url,{
+    load:async path=>({ok:path===url,text:async()=>markdown}),
+    clipboard:{writeText:async value=>writes.push(value)}
+  })
+  assert.equal(result.state,'copied')
+  assert.deepEqual(writes,['# Garba\n\n'+body+'\n'])
 })
 
 test('The voice guide teaches both sentence structures from the Garba film in HTML and Markdown',()=>{

@@ -19,7 +19,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 | [Lens](#lens) | Let the wording reflect how sure Nik is. | B · Conviction and C · Reflection approved |
-| [Pursuits](#pursuits) | Ask what brings Nik back and who shares the experience. | Interview approach approved. Review each entry separately. |
+| [Pursuits](#pursuits) | Ask what brings Nik back and who shares the experience. | Garba approved · B, personal and reflective. Review each entry separately. |
 | [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
 
 ## Run the guide
@@ -397,9 +397,9 @@ Start with Nik’s account. If you already know what draws him back and who shar
 | What the group cares about | What have people noticed about you as a group that you rarely say out loud? |
 | An unfamiliar term | What do you call that movement or technique? |
 
-For shared work, check each “I” and “we”. Someone can start a group and depend on the team to make it what it is. Credit both contributions in the space they deserve. For a solo pursuit, stay with the person’s own experience.
+**B · Personal and reflective** is the approved approach for Garba. The opening credits the founder and the team in the same thought. The middle describes what others notice about the group. The last paragraph returns to the nights the group looks forward to all year. The time spent dancing gives the reader a way to understand what the group feels.
 
-Use the answers to choose a moment that explains why the pursuit matters. A night of dancing might tell the reader more about a group than a list of values would. Keep the entry short enough to read in the collection. Check names and terminology against Nik’s corrections. Keep interview notes and proposed copy private until the wording is approved for publication.
+Let each pursuit find its own length. A solo pursuit might need just one remembered moment. Check names, terminology and credit against Nik’s account. Compare the short bio with the full entry so a shorter sentence still gives credit to the right people. Preserve approved wording and paragraph breaks in the collection and copied Markdown. Keep interview notes private and handle publication separately.
 
 ### Work page · approved direction
 
