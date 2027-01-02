@@ -199,6 +199,22 @@ test('signed homepage, four destinations, entry links and discovery ship without
   } finally {rmSync(outDir,{recursive:true,force:true})}
 })
 
+test('The blue loop keeps its viewer between the invitation and the second AI’s answer', () => {
+  const filename = '2026-12-06-the-blue-loop.md'
+  const { html, markdown } = parsePost(filename, readFileSync(join(root, 'content/posts', filename), 'utf8'))
+  const viewer = html.match(/<div id="sketches"><figure class="study">([\s\S]*?)<\/figure>/)
+  assert.ok(viewer)
+  assert.ok(html.slice(0,viewer.index).includes('Look at the top of the strawberry'))
+  assert.ok(html.slice(viewer.index + viewer[0].length).includes('I asked a second AI'))
+  const buttons = [...viewer[1].matchAll(/aria-pressed="(true|false)">([^<]+)<\/button>/g)]
+  assert.deepEqual(buttons.map(m => m.slice(1)), [['true','Sketch 6'],['false','Sketch 1'],['false','Compare']])
+  assert.match(viewer[1], /<summary>Sketch 1<\/summary>/)
+  assert.match(viewer[1], /type="range"/)
+  assert.match(viewer[1], /<figcaption[^>]*>.*Sketch 1.*“A red pixel heart”.*Sketch 6.*“A red strawberry with green leaves, slightly shifting.”/)
+  assert.doesNotMatch(markdown, /<figcaption|<button/)
+  assert.match(markdown, /!\[.+\]\(\/lumen-strawberry\.png\)/)
+})
+
 test('a local Polished and Raw image pair gets one keyboard-friendly comparison', () => {
   const markup = renderMarkdown('![Drawing](/drawing.svg "Polished")\n![Notes](/notes.svg "Raw")')
   assert.ok(markup.includes('<details class="draft">'))

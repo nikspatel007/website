@@ -1,8 +1,7 @@
 .study{margin:1.65rem 0;max-width:100%;font:460 1rem/1.4 var(--sans);color:var(--ink);letter-spacing:-.012em}
-.study .views:not([hidden]){display:flex;justify-content:flex-end;gap:1.25rem;align-items:center;margin-bottom:.4rem}
-.views button,.study summary{font:inherit;color:var(--muted);padding:0;cursor:pointer;min-width:var(--target);min-height:var(--target);border:0;background:none}
+.study .views:not([hidden]){display:flex;justify-content:space-between;gap:.25rem 1rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.views button,.study summary{font:inherit;color:var(--muted);padding:0;cursor:pointer;min-width:var(--target);min-height:var(--target);border:0;background:none;touch-action:manipulation}
 .study summary{line-height:var(--target)}
-.views [hidden]{display:none}
 .views button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.42em;text-decoration-thickness:1px}
 @media (hover:hover) and (pointer:fine){
   .views button:hover,.study summary:hover{color:var(--interaction)}
@@ -13,17 +12,48 @@
 .study[data-mode] .draft{background:var(--paper);position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal,0%)) 0 0);overflow:hidden}
 .study[data-mode] .draft summary{display:none}
 .study[data-mode] .draft img,.study[data-mode] .draft svg{position:absolute;inset:0;height:100%;object-fit:contain}
-@media(prefers-reduced-motion:no-preference){
-  .study[data-mode]:not([data-mode=split]) .draft{transition:clip-path .24s cubic-bezier(.2,.6,.25,1)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .study:is([data-mode=polished],[data-mode=raw]) .draft{transition:clip-path .24s cubic-bezier(.2,.6,.25,1)}
 }
 .layers input[type=range]{cursor:ew-resize;position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0}
 .layers:has(input:focus-visible){outline:var(--focus-width) solid var(--interaction);outline-offset:4px}
 .study[data-mode=split] .divider{position:absolute;top:0;bottom:0;left:var(--reveal);width:1px;background:var(--ink);box-shadow:1px 0 0 var(--paper);pointer-events:none}
 .study[data-mode=split] .divider::after{content:"";position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);width:2rem;height:2rem;border-radius:50%;border:1px solid var(--ink);background:linear-gradient(to right,var(--ink) 1px,transparent 1px 3px,var(--ink) 3px 4px,transparent 4px 6px,var(--ink) 6px) center/7px 12px no-repeat,var(--paper)}
+.study figcaption{display:none}
+#sketches{max-width:22rem;margin:1.8rem auto;scroll-margin-top:1rem}
+.strawberry{overflow:hidden;aspect-ratio:600/674}
+.reading article .layers .strawberry img{width:200%;max-width:none;height:auto;position:static;image-rendering:pixelated}
+.strawberry.last img{transform:translateX(-50%)}
+@media screen{
+  /* Both views use the same source images and text alternatives as the single views. */
+  .study[data-mode=pair] .layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .study[data-mode=pair] .divider{display:none}
+  .study[data-mode=pair] .draft{order:-1;position:static;clip-path:none}
+  .study[data-mode=pair] .draft :is(img,svg){position:static;height:auto}
+  .study figcaption{font:430 .95rem/1.42 var(--sans);color:var(--muted);margin-top:.85rem;text-wrap:pretty}
+  .study:is([data-mode=split],[data-mode=pair]) figcaption{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;font-size:.9rem}
+  .study figcaption>span>span{display:block;font-weight:540;margin-bottom:.22rem;color:var(--ink)}
+
+  /* Without the controls, keep each printed quote available to screen readers. */
+  #sketches .study:not([data-mode]) figcaption{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #sketches .study:not([data-mode]):has(details:not([open])) .earlier{display:none}
+
+  /* The original bitmap includes the quotes. Typeset them once outside the crop. */
+  #sketches .study[data-mode] .layers{background:#12141b}
+  #sketches .study[data-mode] .strawberry{aspect-ratio:600/534}
+  #sketches .study[data-mode] .draft{transition:none}
+  #sketches [data-mode=raw] .finish,#sketches [data-mode=polished] .draft{visibility:hidden}
+  #sketches :is([data-mode=raw],[data-mode=polished]) figcaption{display:block;min-height:2lh}
+  #sketches [data-mode=raw] .finished,#sketches [data-mode=polished] .earlier,
+  #sketches :is([data-mode=raw],[data-mode=polished]) figcaption>span>span{display:none}
+
+  /* Reserve the single image and two caption lines so the next paragraph stays put.
+     The two smaller sketches share the space left by the side-by-side captions. */
+  #sketches [data-mode=pair]{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  #sketches [data-mode=pair]::before{content:"";grid-area:2/1/4;width:100%;aspect-ratio:600/534;box-sizing:content-box;font:.95rem/1.42 var(--sans);padding-bottom:calc(.85rem + 2lh)}
+  #sketches [data-mode=pair] .layers{grid-area:2/1}
+  #sketches [data-mode=pair] figcaption{grid-area:3/1}
+}
 @media print{
   .study .views:not([hidden]),.study .divider,.study .draft,.study input{display:none}
 }
-#sketches{max-width:24rem;margin:1.8rem auto;scroll-margin-top:1rem}
-.strawberry{overflow:hidden;aspect-ratio:600/674}
-.reading article .layers .strawberry img{width:200%;max-width:none;height:auto;position:static}
-.strawberry.last img{transform:translateX(-50%)}

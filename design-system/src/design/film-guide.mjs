@@ -18,15 +18,26 @@ export const films=[
   },
   {
     title:'The Next Beat',rate:24,frames:504,
-    question:'What does a teacher see after the turn?',
-    line:'When I’m teaching a turn, I watch what happens on the next beat.',
-    direction:'Let the viewer watch a turn before finishing the sentence. Stay for the landing and the next beat.',
+    question:'What happens on the beat after a spin?',
+    direction:'Let the viewer follow the spin. Keep the dancers in frame through the landing and the next beat.',
     beats:[
       [0,'Mirror','Start with a small mirror in the embroidery. Use its reflection to enter the room.'],
-      [72,'Room','Establish the class at ordinary speed. Give the viewer the first half of the sentence.'],
+      [72,'Room','Establish the class at ordinary speed. Let the viewer see the whole group.'],
       [162,'Hands','Slow the real frames. Trace the hands briefly so the path becomes visible.'],
-      [252,'Landing','Let the marks disappear. Watch the faster turns, then stay with the teacher and the class.'],
+      [252,'Landing','Let the marks disappear. Watch the faster spins, then stay with the group.'],
       [412,'Return','Pull back through the mirror. Give the portrait and credit a quiet hold.']
+    ]
+  },
+  {
+    title:'The First Tug',rate:24,frames:312,
+    question:'Where does the flyer feel the pull?',
+    direction:'Establish the action without words. Cut briefly to the grip, then go wide again to show what the pull does. The wide view works alone as a still.',
+    source:'[Original painting](https://lumen.codeticks.com/p/2027-01-01T02-00-00-033Z) by Lumen, an AI artist, made by CodeTicks.',
+    beats:[
+      [0,'Wide','Show the illustrated flyer, the line and the kite together. Watch the slack disappear.'],
+      [86,'Grip','Keep the red dot where the fingers pinch the line. Hold just long enough to see the pull begin.'],
+      [118,'Wide','Return during the pull. The flyer leans back, his feet stay planted and the kite climbs.'],
+      [216,'Painting','Hold on the original painting, its title and credit. The entire cut is silent.']
     ]
   }
 ]
@@ -44,8 +55,10 @@ export function filmNotes(){
   const opening='Start with something Nik notices. Give the viewer time to discover it too.'
   const heading='Short films'
   const status='Approved direction'
-  const guide=films.map(({title,rate,frames,line,direction,beats})=>{
+  const guide=films.map(({title,rate,frames,line,question,direction,beats,source})=>{
     const length=second(frames,rate)
+    // When no quotation is supplied, let the editorial question introduce the cut.
+    const lead=line?'“'+line+'”':question
     const steps=beats.map(([frame,label,action])=>[second(frame,rate),label,action])
     // Segment widths reflect the real time each moment occupies in the cut.
     const rail=beats.map(([frame],i)=>{
@@ -57,12 +70,13 @@ export function filmNotes(){
     return {
       html:`<section class="cut">
         <h2>${title} <small>${length}</small></h2>
-        <p>“${line}”</p>
+        <p>${lead}</p>
         <p>${direction}</p>
         <details><summary>Read the cut<span aria-hidden="true" class="rail">${rail}</span><span class="cut-name"> for ${title}</span></summary>
-        <ol>${rows}</ol></details></section>`,
-      md:['## '+title+' · '+length,'“'+line+'”',direction,
-        steps.map(([start,label,action])=>'- '+start+' · **'+label+'** '+action).join('\n')].join('\n\n')
+        <ol>${rows}</ol>${source?marked.parse(source):''}</details></section>`,
+      md:['## '+title+' · '+length,lead,direction,
+        steps.map(([start,label,action])=>'- '+start+' · **'+label+'** '+action).join('\n'),
+        source].filter(Boolean).join('\n\n')
     }
   })
   const next=briefs.map(([label,copy])=>'### '+label+'\n\n'+copy).join('\n\n')

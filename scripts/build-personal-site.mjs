@@ -5,7 +5,8 @@ import { destinationLinks } from '../design-system/src/design/navigation.mjs'
 import { readingList } from '../design-system/src/design/entry.mjs'
 import { collectionFilm } from '../design-system/src/design/film-preview.mjs'
 import { photoGallery } from '../design-system/src/design/photography.mjs'
-import { study, studyRenderer } from '../design-system/src/design/study.mjs'
+import { studyRenderer } from '../design-system/src/design/study.mjs'
+import { strawberryStudy } from '../design-system/src/design/strawberry.mjs'
 import { tokenCSS } from '../design-system/src/design/tokens.mjs'
 import { firstLine } from '../design-system/src/writing.mjs'
 import { entriesFrom, subject } from './collections.mjs'
@@ -42,17 +43,6 @@ function safeHref(href) {
   }
   return /^\/(?!\/)/.test(href) || /^#[\w-]+$/.test(href) || /^mailto:[^@/?#]+@[^@/?#]+$/i.test(href)
 }
-// The source is one unedited pair, with original captions. The author can
-// continue to use it as a single ordinary image in Markdown.
-function imageExample({href}){
-  if(href!=='/lumen-strawberry.png')return
-  const frame=(which,alt)=>'<div class="strawberry '+which+'"><img src="/lumen-strawberry.png" alt="'+alt+'"></div>'
-  return '<div id="sketches">'+study(
-    frame('last','Sketch 6. A blue loop rises above the leaves. The second AI described a red strawberry with green leaves.'),
-    frame('first','Sketch 1. A red shape that the second AI described as a pixel heart.'),
-    {labels:['Sketch 6','Sketch 1'],name:'Lumen’s strawberry sketches'}
-  )+'</div>'
-}
 export function renderMarkdown(markdown, { maxH1 = 1 } = {}) {
   const usedIds = new Set()
   let h1 = 0
@@ -64,7 +54,7 @@ export function renderMarkdown(markdown, { maxH1 = 1 } = {}) {
       if (['link', 'image'].includes(token.type) && !safeHref(token.href)) throw new Error('Unsafe or unsupported Markdown URL: ' + token.href)
     },
     renderer: {
-      paragraph: studyRenderer({imageExample}).paragraph,
+      paragraph: studyRenderer({imageExample:strawberryStudy}).paragraph,
       heading({ tokens, depth, text }) {
         const base = text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
         let id = base

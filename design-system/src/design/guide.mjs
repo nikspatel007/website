@@ -4,7 +4,12 @@ import {tokens,tokenCSS} from './tokens.mjs'
 import {catalog,icon} from './icons.mjs'
 import {gallery,lensStudy} from './gallery.mjs'
 import {photoGallery} from './photography.mjs'
+import {counts} from './counts.mjs'
+import {architectureStudy,lumenMap} from './architecture.mjs'
+import {metaphorStudy} from './metaphors.mjs'
+import {changeStudy,writeChangeViews} from './time-and-change.mjs'
 import {renderWriting} from './study.mjs'
+import {plate,strawberryStudy} from './strawberry.mjs'
 import {renderSkyline} from '../identity.mjs'
 import {breezeMs} from '../../public/kite-motion.js'
 
@@ -26,6 +31,10 @@ export function writeAssets(){
   writeFileSync('dist/design/icons/index.json',JSON.stringify(catalog,null,2)+'\n')
   for (const {name,href} of catalog)writeFileSync('dist'+href,icon(name,{file:true})+'\n')
   mkdirSync('dist/studies',{recursive:true})
+  copyFileSync('public/studies/lumen-metaphors.webp','dist/studies/lumen-metaphors.webp')
+  writeChangeViews()
+  writeFileSync('dist'+lumenMap.href,lumenMap.svg+'\n')
+  for (const {href,svg} of counts)writeFileSync('dist'+href,svg+'\n')
   writeFileSync('dist/studies/lens.svg',lensStudy())
   // The public example shows the construction of an existing illustration.
   // Keep the detail local so its Markdown image works outside the guide.
@@ -57,7 +66,18 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     note:'From the city, the kite looks like a red diamond. Up close, you can see the bow that holds the paper taut.',
     technique:'Both views come from one illustration. The second frames a 375 × 250 area around the curved spar.'
   }],{level:3})
+  const architecture=architectureStudy()
+  const metaphors=metaphorStudy()
+  const change=changeStudy()
   const specimens={
+    sketches:[strawberryStudy({href:plate}),'![Sketch 1 resembles a heart. In Sketch 6 a blue loop rises above the strawberry’s leaves.]('+plate+')'],
+    change:[change.html,change.md],
+    metaphors:[metaphors.html,metaphors.md],
+    architecture:[architecture.html,architecture.md],
+    ...Object.fromEntries(counts.map(({key,href,alt})=>[key,[
+      '<img src="'+href+'" alt="'+alt+'" width="464" height="133">',
+      '!['+alt+']('+href+')'
+    ]])),
     photography:[photography.html,photography.md],
     decisions:['<details id="decisions" class="assets specs"><summary>'+decisionTitle.slice(2)+'</summary>'+marked.parse(rules.join('\n'))+'</details>', '##'+decisions],
     type:[typeSample,'Newsreader for names and headings. DM Sans for navigation and body text.'],

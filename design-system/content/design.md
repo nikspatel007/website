@@ -16,7 +16,9 @@ Keep the name and introduction close. Leave a larger gap below the illustration.
 
 Contact opens and closes instantly. Keep the address one tap away.
 
-[Short films](/design/motion/) shows how a thread connects two places in *Patang* and why *The Next Beat* stays in the room after a Garba turn. Both are approved references for writing and direction. Read each cut by time or use the prompts to start a new story.
+[Short films](/design/motion/) shows how a thread connects two places in *Patang*, why *The Next Beat* stays in the room after a Garba spin and how *The First Tug* makes the pull of a kite visible.
+
+**Human movement.** Start wide so the action reads without a caption. Cut briefly to the fingers, then return wide as the flyer shifts his weight. Use the wide view for a standalone illustration.
 
 [Film placement](/design/motion/#placement) uses A · Compact in collections and B · Full frame in individual stories. The same still waits for the reader to press Play.
 
@@ -43,7 +45,7 @@ The envelope opens all contact options. A smaller mail icon identifies the email
 
 The first eye looked flat. Lifting one corner gave the horizon room to cross the iris.
 
-Show the finished diagram first. Offer Raw when the draft reveals a decision. Keep real notes in the author’s hand and label any reconstruction.
+Show the finished diagram first. Offer Raw when the draft reveals a decision. On phones, tap Compare to see both drawings side by side. On a wide desktop, drag the divider or use the arrow keys. Keep real notes in the author’s hand and label any reconstruction.
 
 ## Diagrams and illustrations
 
@@ -54,6 +56,36 @@ Show the finished diagram first. Offer Raw when the draft reveals a decision. Ke
 **Illustration.** Make a conviction visible through one consequence. A pen comes close to the page. The signature line stays empty.
 
 Use both when they answer different questions. Both start still. Play once on request. The words come from [Work](https://nik-patel.com/work/).
+
+### Visual metaphors
+
+Start with a gesture you can recognize without a caption. A second option is to give a detail from the story a physical job. In these illustrations, [the loop the reviewer missed](https://nik-patel.com/writing/2026-12-06-the-blue-loop/) becomes a handle.
+
+<!-- specimen metaphors -->
+
+### Technical architecture
+
+Show the system map first. Then follow a real input through to its result.
+
+<!-- specimen architecture -->
+
+### Numbers and data
+
+In [What counts](https://nik-patel.com/lens/#2026-12-23-what-counts), imagine keeping two of ten outputs. The numbers stay put. Only the reason for looking changes.
+
+**Measurement.** A bracket answers “How many?”
+
+<!-- specimen bracket -->
+
+**Personal observation.** One red pen stroke answers “Which ones would I keep?”
+
+<!-- specimen pen -->
+
+### Time and change
+
+Keep one detail recognizable across two moments. Choose the pair by what changes.
+
+<!-- specimen change -->
 
 ## Components
 
@@ -83,13 +115,111 @@ Share opens the device’s share sheet or offers a link and email. Copy takes th
 
 Open with a linked title and the first sentence of an essay. Give the reader one reason to keep reading. End the essay with the signature, then the reading tools.
 
+**A · Editorial** is the current preference for [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches). Let readers get to “Look at the top of the strawberry” before they see it. **B · Visual storytelling** brings the first drawing into the opening when readers need that context.
+
+Keep the same interactive figure in either layout. Open on Sketch 6. Tap Sketch 1 to see where Lumen started. Compare lets you check what the second AI said about each drawing.
+
+<!-- specimen sketches -->
+
 ### Lens
 
-Use the heading “Through my lens”. Give each idea a title and the detail that shaped it. Let people link to a single entry.
+Under “Through my lens”, give each thought a title, a concrete detail and its own link. Choose the form that matches how certain Nik is.
+
+**B · Conviction** · [What counts](https://nik-patel.com/lens/#2026-12-23-what-counts)
+
+> If an agent produces ten things and I throw eight away, I got two results. I want to know what those two cost.
+
+Nik has decided which results count. That choice tells us what he wants to measure.
+
+**C · Reflection** · [Care](https://nik-patel.com/lens/#2026-12-30-care)
+
+> I keep thinking about the difference between delivering something and making someone feel cared for. Sometimes that difference is a human connection.
+
+“Sometimes” keeps the thought open. The reader can tell what Nik is still thinking about without a question at the end.
 
 ### Pursuits
 
-Show what Nik keeps working on and link to longer stories. Give each pursuit a stable address as it evolves. The dot in Flying is the propeller hub. In DJing it becomes the label at the center of the record.
+Start with what Nik has already told you. Ask one question at a time if something important is missing.
+
+**Credit.** What did the team make possible that you couldn’t have done on your own?
+
+**Values.** What do other people notice about the group?
+
+**Experience.** Which moment do you look forward to?
+
+**Garba · B · Personal and reflective**
+
+The opening uses “I” for starting the group and “we” for what the team built. What others notice about the group helps the reader understand its values.
+
+One useful follow-up is “What happens to the rest of your day once the music starts?” The closing paragraph answers it with a night of dancing the group waits all year for.
+
+Keep the entry brief. Give each pursuit a stable address and link to longer stories. The dot in Flying is the propeller hub. In DJing it becomes the label at the center of the record.
+
+## Editorial voice
+
+Lead with the point. Use plain English and keep the words that make the claim precise.
+
+### Plain English
+
+> I let my AI agents book meetings with me.
+
+The opening of [Work](https://nik-patel.com/work/) tells us what the agents can do.
+
+### Precision
+
+> I do want a call before an agent makes a promise on my behalf.
+
+“On my behalf” tells us whose commitment is at stake. Cutting those words changes the meaning.
+
+Candor and quiet confidence are optional. Sometimes it helps to say who held things up. Sometimes the decision itself says enough.
+
+### Sentence flow
+
+Find the point Nik reached while thinking aloud. Keep the details that explain his reasoning. Write complete sentences that build on each other.
+
+Compare two ways to describe the same shot in the Garba film [The Next Beat](/design/motion/).
+
+**Context first**
+
+When the spin ends, the camera stays with the dancers for one more beat.
+
+The opening clause tells the reader when this happens. The comma gives the reader a natural pause.
+
+**Context woven in**
+
+The camera stays with the dancers for one more beat after the spin.
+
+Here the camera leads the sentence. The last three words tell us when to watch.
+
+Both versions fit. Choose the one that follows most naturally from the sentence before it.
+
+### Connecting sentences
+
+**Revised B · Approved for written paragraphs.** Keep a thought together until the reader has a reason to pause. These examples adapt two published passages.
+
+**A decision and its reason**
+
+Nik lets his AI agents book time with him because sometimes he’s the one holding things up.
+
+A decision they can talk through in ten or fifteen minutes shouldn’t have to wait until he remembers to check in.
+
+This edit of [Work](https://nik-patel.com/work/) keeps the decision and its reason together. The word “sometimes” keeps the claim precise. The next paragraph explains why the wait matters.
+
+**Two observations with one verb**
+
+The second AI saw a heart in the first sketch and a strawberry by the sixth.
+
+It never mentioned the blue loop above the leaves. Nik would have missed his favorite part if he’d only asked whether the drawing looked like a strawberry.
+
+Both observations in [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/) share the verb “saw.” The paragraph breaks when the story moves from what the AI recognized to what it missed.
+
+### Callback endings
+
+**C · Chosen for [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/).** The story opens with the idea of fitting a strand of DNA into a strawberry. Here is the closing edit.
+
+It never mentioned the blue loop above the leaves. Lumen had 256 pixels to work with and still found room for a strand of DNA.
+
+Nik named the story after the detail the second AI never mentioned. The words “still found room” let us hear his delight in what Lumen did with so little space.
 
 ## Photography
 

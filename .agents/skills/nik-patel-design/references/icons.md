@@ -27,7 +27,7 @@ Treat the second use as a review prompt. Grow with the work and avoid quotas. Fo
 
 ## Compose the mark
 
-1. Choose two neighbors from the same family. Identify a silhouette a reader can recognize at the smallest intended size. For a Garba turn, follow the sweep of the skirt. For an idea like a decision, follow the fork in the path.
+1. Choose two neighbors from the same family. Identify a silhouette a reader can recognize at the smallest intended size. For a Garba spin, follow the sweep of the skirt. For an idea like a decision, follow the fork in the path.
 2. Draw one dominant contour. Add a lighter detail only if it explains something. The rising line in Nik’s signature can become a trail or horizon. Use the red dot from the handwritten i exactly once. It can become a pupil, a dancer’s head or the end of a path. Adjust the contour until the dot belongs. Keep the rising stroke optional and avoid a repeated corner badge.
 3. Use original paths in `design-system/src/design/drawings.mjs`. Use the existing `line`, `fine`, `ink`, `circle` and `dot` helpers. Use `detail(dot(x,y,r))` or include that same dot with a related stroke in one `detail()` group. Let `icon()` supply the round joins, caps and color. Keep open counters, clear edges and comparable visual weight. Avoid filters, extra colors, stock sets and embedded images.
 4. Register one entry in the closest existing group as `key: [label, paths, aliases]`. Use a short lowercase key with hyphens, a readable label and distinct search phrases. Keep the keys stable. Look up an alias before assigning it. Add a group only when readers would browse it as a separate subject.

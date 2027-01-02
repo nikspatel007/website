@@ -10,11 +10,17 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
 | [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
 | [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
-| [Humanity](#humanity) | Polished first, raw notes in one tap | Working example |
+| [Humanity](#humanity) | Polished first, one-tap comparison on phones | Approved |
 | [Diagrams and illustrations](#diagrams-and-illustrations) | Trace a process with a diagram. Show a consequence with an illustration. | Approved · C |
+| [Visual metaphors](#visual-metaphors) | Start with a gesture. Let an object carry the idea when the story gives it a second use. | Approved · A first, B second |
+| [Time and change](#time-and-change) | Keep one detail recognizable while the work, the learner or the reach of a lesson changes. | Approved · B, A, C |
+| [Technical architecture](#technical-architecture) | Show the system map, then follow a real example through it. | Approved |
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
+| [Lens](#lens) | Let the wording reflect how sure Nik is. | B · Conviction and C · Reflection approved |
+| [Pursuits](#pursuits) | Ask what brings Nik back and who shares the experience. | Garba approved · B, personal and reflective. Review each entry separately. |
+| [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
 
 ## Run the guide
 
@@ -141,13 +147,19 @@ Open and close Contact instantly. The reader can reach the email address on the 
 
 ### Short films · approved direction
 
-[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, a teacher lets us watch the turn before telling us what he watches next. The two films share a way of looking. Each finds its own image, rhythm and ending.
+[Read the cuts](http://127.0.0.1:4174/design/motion/). In *Patang*, a line of thread leads from the winding on a wooden reel to a kite over Lake Michigan. In *The Next Beat*, the camera stays with the dancers for the beat after a spin. In *The First Tug*, a brief view of the fingers reveals where a kite flyer feels the pull.
 
 Use the [story and direction guide](../.agents/skills/nik-patel-design/references/films.md) to carry this approach into an essay, a technical demonstration or another film. In each case, begin with the evidence. What changes for the viewer if the shot lasts another second?
 
 The [cut notes](src/design/film-guide.mjs) supply both HTML and Markdown. Each segment in the timing strip is proportional to the time spent on that part of the story. Expand **Read the cut** for the sequence or **Start another story** for reusable prompts. The timing of [Patang](films/README.md) comes directly from the Remotion edit. Keep these timings local to the films.
 
 Approval covers storytelling and direction. Keep private footage, portraits and mixes outside the public project. Placement inside My roots remains an option for a separate release decision. Keep the homepage breeze, instant Contact and ordinary reading surfaces unchanged.
+
+### Human movement · approved
+
+Hide the caption. Can a reader tell what the person is doing? Use that view for a standalone illustration. In motion, start wide enough to establish the action, cut briefly to the detail that explains it, then return wide to show what changed. Match the movement and contact point through both cuts.
+
+In *The First Tug*, the line tightens before we see the grip. The fingers alone could be holding anything. Once we have seen the kite, the same detail shows tension. The cut returns to the flyer as his weight shifts. The insert runs from frame 86 through 117 at 24 fps. Its length follows the gesture. The final shot credits [the original painting](https://lumen.codeticks.com/p/2027-01-01T02-00-00-033Z) by Lumen, an AI artist, made by CodeTicks.
 
 ### Film placement · approved
 
@@ -266,7 +278,9 @@ Write two standard Markdown images in a single paragraph. Give each local image 
 ```
 
 - Use matching proportions and align the subject in both images. Show original work with permission. Label any reconstruction. A post with no draft needs just its normal image.
-- Above the image, Polished and Raw are keyboard-accessible buttons. Wide screens with a fine pointer also get Compare. Drag the divider or use the arrow keys, Home and End. No view changes automatically.
+- Put Polished, Raw and Compare above the image. Give each button a visible label and a touch target of at least 44 pixels. Start with the finished image.
+- On a phone or touch screen, one tap on Compare shows both complete images side by side. Put the earlier image on the left and the finished one on the right. Label both. Keep normal vertical scrolling available.
+- On screens at least 48rem wide with a fine pointer and hover, Compare opens a divider. Drag it or use the arrow keys, Home and End. Keep Compare selected when the available controls change.
 - With reduced motion, switch immediately. Without JavaScript, use the Raw disclosure below the diagram. Copied Markdown keeps both files and their descriptions.
 - The guide processes pairs with [renderWriting](src/design/study.mjs). The public site still has its own publishing pipeline. Use this renderer, [styles](public/study.css) and [interaction](public/study.js) together wherever the pattern is adopted.
 
@@ -284,6 +298,44 @@ Write two standard Markdown images in a single paragraph. Give each local image 
 Use the [source drawings](src/design/decision.mjs) and [frame clock](public/decision.js) together. One tap starts a single pass. Changing examples pauses the first. Escape or leaving the page pauses playback. With reduced motion or scripts off, the finished drawings and the two exact quotes remain. Include a Raw view only with a real source draft that explains a choice.
 
 For a silent phone proof, build the guide, install the film dependencies and run `npm run render:decisions --prefix design-system/films` from the repository root. The export uses the same paths and clock. The first 156 frames follow both routes, then 132 frames hold on the decision to leave the line blank. Check the cut at frame 156 and the nib at its lowest point. The guide and film demonstrate the pattern. Publish an example on the site only when it serves a particular story.
+
+### Visual metaphors
+
+**A · The handoff is the default.** Find the verb behind the idea. For trust, a human hand lets go once Lumen has the brush. For judgment, the hand comes back with a pen to circle what the second AI missed. Hide the captions and ask what changed hands and who made the choice.
+
+**B · The blue loop is a second option.** Use it when a detail from the story can do a physical job. In [The blue loop](../content/posts/2026-12-06-the-blue-loop.md), the reviewer overlooked the loop above a strawberry. In the illustration, that loop bears the weight of the fruit. It also gives the hand a way to pick this berry out of a basket.
+
+The guide shows both treatments for comparison. Keep the kite out of this example. The [four illustrations](public/studies/lumen-metaphors.webp) interpret Lumen’s sketch. See the [worked example](src/design/metaphors.mjs) for the individual views and selectable captions.
+
+### Time and change
+
+Start with what the reader should notice in the second moment. Keep one detail familiar enough to connect the two. Choose one of the [three illustrations](public/studies/time-and-change.webp) by the claim the story can support.
+
+| Pattern | When to use it | What to show |
+| --- | --- | --- |
+| **B · Iteration** | What improved in the work? | Compare two versions of the same thing at a similar scale. In [The blue loop](../content/posts/2026-12-06-the-blue-loop.md), the first sketch looks like a heart. By the sixth, the viewer can recognize a strawberry. |
+| **A · Learning** | Can the learner apply the lesson independently? | Change the problem. Keep the gesture. Imagine a human circling the blue loop, then Lumen picking out a lit window in a new painting without a prompt. |
+| **C · Compounding** | How does one result create the ability to produce more? | Follow the learner into a new role. Imagine the [Garba](../content/pursuits/garba.md) student in the red scarf teaching the spin to two more dancers. |
+
+**When two fit**, ask what the second moment proves. A better draft supports B. To use A, look for independent judgment on a fresh task. For C, show the new teacher. A bigger crowd alone shows scale.
+
+Check the pair with the captions hidden. Can a reader find the same detail and tell what changed? For a film, carry that detail across the cut. The sketchbook interprets published work. The skyline and teaching scenes are imagined examples.
+
+### Technical architecture
+
+**Map first, then example.** Give the reader a way to place the details. Show the parts of the system, what they exchange and any boundary that matters. Follow the map immediately with a real input and its result. Keep the names and reading order consistent, including on phones and in Markdown.
+
+In [Lumen’s blind review](src/design/architecture.mjs), the map shows what reached the second AI. It received the sketch. The intended subject stayed hidden. The example pairs the first and sixth sketches with the descriptions printed in [The blue loop](../content/posts/2026-12-06-the-blue-loop.md). Once the reader understands what the reviewer knew, the missing blue loop means something.
+
+Keep the example in the reading flow. Test with scripts off and make sure someone reading the text alone can still follow the handoff and the outcome.
+
+### Numbers and data
+
+**Approved · C.** Use a bracket when the reader needs to see how many belong together. Use one kite-red pen stroke when Nik makes a judgment about what matters. Give the stroke a dot and room to clear its subject. Leave the numbers, scale and positions alone.
+
+In [What counts](../content/lens/2026-12-23-what-counts.md), Nik imagines keeping two of ten outputs. The bracket groups two sheets. The pen circles the same pair as if he just chose them. This is a hypothetical example. Label the groups directly so the comparison survives in grayscale, at phone size and in Markdown.
+
+The [example](src/design/counts.mjs) draws one row twice and changes only the annotation. Check the underlying quantity before adapting the drawing. A mark is optional when a sentence already makes the point.
 
 ## Contact
 
@@ -328,11 +380,78 @@ Use the first sentence as a preview. Each title links to its essay. The first se
 
 **Layout.** Set each opening sentence in DM Sans at 1rem with a line height of 1.55 and a maximum width of 48ch. Allow the sentence to wrap. Leave 0.45rem between the title and its opening line, and 1.65rem between entries.
 
+### Essay composition
+
+**The blue loop.** A · Editorial is the current preference for this essay. Let the opening thought develop on its own. When Nik asks the reader to look at the strawberry, show the [interactive sketches](https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches). B · Visual storytelling is an alternative when the reader needs an image to understand the opening.
+
+**Keep the viewer.** Use the same [study component](src/design/study.mjs) in either layout. Start with Sketch 6. Keep Sketch 1 one tap away. Compare follows the [shared comparison pattern](#humanity). Put the two descriptions under the sketches as readable text. Keep the following paragraph in place when readers tap between views on a phone. Keep the published Markdown image and its description intact.
+
+### Lens
+
+Ask what Nik has decided and what he is still trying to understand. Both forms belong under “Through my lens”. Choose the one that fits the source.
+
+- **B · Conviction.** State the view in the first person. Show how it guides a decision. In [What counts](../content/lens/2026-12-23-what-counts.md) Nik wants to know the cost of the two results he would keep.
+- **C · Reflection.** Name the detail that made Nik pause and leave room for what he is still working out. In [Care](../content/lens/2026-12-30-care.md) the word “sometimes” leaves room for other ways people feel cared for. A reflection can end with a statement.
+
+When a story prompts an entry, give readers enough context to understand the idea on its own. For example, [The blue loop](../content/posts/2026-12-06-the-blue-loop.md) describes what the second AI left out. A conviction could explain when Nik wants to see the original work. A reflection could explore what else he might miss by relying on summaries. Use the article link for readers who want the story. Keep B and C as editing guidance in the design system.
+
+### Pursuits
+
+Start with Nik’s account. If you already know what draws him back and who shares the work, try a short draft. Otherwise choose one question that could change the writing and follow his answer.
+
+| When you know… | Ask |
+| --- | --- |
+| His title | Who helped make this possible? |
+| What he does | Which part do you find yourself looking forward to? |
+| What happened | How did you feel when you arrived and when you went home? |
+| What the group cares about | What have people noticed about you as a group that you rarely say out loud? |
+| An unfamiliar term | What do you call that movement or technique? |
+
+**B · Personal and reflective** is the approved approach for Garba. The opening credits the founder and the team in the same thought. The middle describes what others notice about the group. The last paragraph returns to the nights the group looks forward to all year. The time spent dancing gives the reader a way to understand what the group feels.
+
+Let each pursuit find its own length. A solo pursuit might need just one remembered moment. Check names, terminology and credit against Nik’s account. Compare the short bio with the full entry so a shorter sentence still gives credit to the right people. Preserve approved wording and paragraph breaks in the collection and copied Markdown. Keep interview notes private and handle publication separately.
+
 ### Work page · approved direction
 
 Open Work with a decision Nik made. Show why it mattered, what he weighed and what happened. When the outcome is still open, name the next question or the measure he wants to track. Keep the short professional background below the story. Put profile links in the shared Contact panel. Leave the essay list on the Blog page.
 
 **Quotation.** Use a Markdown blockquote for Nik’s exact words when they reveal his reasoning. The preview sets the quote in upright Newsreader with a 2 px neutral rule, 1.12rem of inset and 1.6rem of space above and below. It stays still and uses the same text in Copy Markdown.
+
+## Editorial voice
+
+Start with the thing Nik did, noticed or decided. Use familiar words. Keep the detail that makes the statement accurate, even if it takes a longer sentence.
+
+In [Work](../content/work.md), “I let my AI agents book meetings with me” gives the reader a concrete example of permission. Later, “before an agent makes a promise on my behalf” tells the reader exactly when Nik wants a call. Both are direct.
+
+**Editing test.** Read the sentence aloud. If a shorter version changes who is responsible, how certain Nik is or when a decision applies, restore the missing words. Check any new qualifier against the source.
+
+Candor and understatement are options. Let Nik acknowledge his own part when it matters. A specific fact can carry confidence on its own. Skip the extra sentence explaining what readers should admire.
+
+### Sentence flow
+
+Nik often thinks aloud. Give the reader the considered version of his thought. Keep what he noticed, the reasons behind his decision and any uncertainty that still matters. Remove false starts and repeated explanations. Read each sentence with the one before it to check that the connection is clear.
+
+The [Garba examples](content/design.md#sentence-flow) describe a shot in *The Next Beat*. Choose by what the reader needs first.
+
+- **Context first.** A short opening clause such as “When the spin ends” sets the scene. Keep the comma that closes it.
+- **Context woven in.** Lead with the action when the reader already knows the setting. Let the observation unfold in one continuous sentence.
+
+When a sentence feels crowded, move a condition or give it a sentence of its own. Keep punctuation that helps the reader follow the thought.
+
+### Connecting sentences
+
+**Revised B is the default for written paragraphs.** Keep related ideas together so readers can follow one thought without stopping halfway through it. Read the [Work and Lumen examples](content/design.md#connecting-sentences) aloud.
+
+- **Decision and reason.** Use “because” when the next sentence explains the decision and the source supports that connection. Keep qualifiers such as “sometimes.”
+- **Parallel observations.** Let the same subject and verb carry both details when a reader can easily compare them.
+
+Start the next paragraph when the focus changes. In Work the explanation gives way to the cost of waiting. In Lumen the reader moves from what the AI saw to what it missed. Let the thought determine the length. Keep a comma when it helps the reader.
+
+### Callback endings
+
+Nik chose [ending C for The blue loop](content/design.md#callback-endings). He named the story after the detail the second AI never mentioned. That choice shows what he valued in Lumen’s drawing.
+
+Start by asking what mattered to Nik. If a detail from the opening now answers that question, bring it back and stop there. Keep the claim as narrow as the evidence. The description tells us what the second AI mentioned. Whether it could recognize the loop is an open question.
 
 ## Publishing and maintenance
 

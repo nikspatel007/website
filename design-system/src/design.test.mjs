@@ -4,7 +4,7 @@ import {findIcons,indexIcons} from './design/catalog.mjs'
 import {runInNewContext} from 'node:vm'
 import {tokens} from './design/tokens.mjs'
 import {contactComponent} from './design/contact.mjs'
-import {renderWriting} from './design/study.mjs'
+import {renderWriting,study} from './design/study.mjs'
 import {photoGallery} from './design/photography.mjs'
 import {catalog,icon,names} from './design/icons.mjs'
 import assert from 'node:assert/strict'
@@ -307,6 +307,131 @@ test('Guide and standalone contact links and anchors resolve locally',()=>{
   }
 })
 
+test('Visual metaphors lead with the handoff and keep all four captions in Markdown',()=>{
+  for(const page of [read('design/index.html'),read('design/index.md')]){
+    const study=page.split('Visual metaphors')[1].split('Technical architecture')[0]
+    assert.ok(page.includes('Visual metaphors.'))
+    assert.ok(study.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/'))
+    const captions=['The handoff','Give Lumen the brush.','Mark what the second AI missed.',
+      'The blue loop','Let the loop hold the weight.','Pick the one with the loop.']
+    let previous=-1
+    for(const caption of captions){
+      const index=study.indexOf(caption,previous+1)
+      assert.ok(index>previous,caption)
+      previous=index
+    }
+    assert.deepEqual(study.match(/Trust|Judgment/g),['Trust','Judgment','Trust','Judgment'])
+    assert.doesNotMatch(study,/kite|<button|<details/i)
+  }
+})
+
+test('The four Lumen views share a single plate and retain their descriptions',()=>{
+  const file='studies/lumen-metaphors.webp'
+  assert.deepEqual(readFileSync('dist/'+file),readFileSync('public/'+file))
+  const html=read('design/index.html').split('id="visual-metaphors"')[1].split('Technical architecture')[0]
+  const md=read('design/index.md')
+  const views=[...html.matchAll(/<svg viewBox="([^"]+)"[^>]+role="img" aria-label="([^"]+)"/g)]
+  assert.deepEqual(views.map(v=>v[1]),['0 0 627 627','627 0 627 627','0 627 627 627','627 627 627 627'])
+  assert.equal(html.split('<image href="/'+file+'" width="1254" height="1254"').length-1,4)
+  assert.equal(new Set(views.map(v=>v[2])).size,4)
+  assert.ok(md.includes('!['+views.map(v=>v[2]).join(' ')+'](/'+file+')'))
+})
+
+test('The technical map precedes the worked example in both HTML and Markdown',()=>{
+  const html=read('design/index.html'),md=read('design/index.md')
+  const svg=read('studies/lumen-map.svg').trim()
+  const alt=svg.match(/aria-label="([^"]+)"/)[1]
+  assert.match(alt,/Lumen sends each sketch to a second AI.*intended subject stays hidden/i)
+  assert.ok(svg.includes('Intent withheld'))
+  assert.ok(md.includes('**Technical architecture.**'))
+  for(const [page,map] of [[html,svg],[md,'!['+alt+'](/studies/lumen-map.svg)']]){
+    const example=page.split('Lumen’s blind review')[1].split('Numbers and data')[0]
+    let previous=-1
+    for(const part of [map,'Sketch 1','A red pixel heart','Sketch 6',
+      'A red strawberry with green leaves, slightly shifting.','It never mentioned the',
+      'https://nik-patel.com/writing/2026-12-06-the-blue-loop/']){
+      const index=example.indexOf(part,previous+1)
+      assert.ok(index>previous,'Missing or out of order: '+part.slice(0,48))
+      previous=index
+    }
+  }
+})
+
+test('Both Lumen sketches use the original grids from The blue loop',()=>{
+  const post=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(post.includes('I asked a second AI to describe each sketch without telling it what Lumen was trying to draw.'))
+  assert.ok(post.includes('It never mentioned the blue loop above the leaves.'))
+  const plate=readFileSync('dist/lumen-strawberry.png')
+  assert.deepEqual(plate,readFileSync('../public/lumen-strawberry.png'))
+  assert.deepEqual([plate.readUInt32BE(16),plate.readUInt32BE(20)],[1200,674])
+  const figure=read('design/index.html').split('id="technical-architecture"')[1].split('</figure>')[0]
+  assert.deepEqual([...figure.matchAll(/viewBox="(\d+) 25 480 480"/g)].map(m=>m[1]),['35','655'])
+  assert.equal(figure.match(/<image href="\/lumen-strawberry.png"/g).length,2)
+  assert.match(read('design/index.md'),/!\[Sketch 1 .*Sketch 6 .*blue loop.*\]\(\/lumen-strawberry\.png\)/)
+})
+
+test('Time and change distinguishes an observed revision from two imagined outcomes',()=>{
+  const post=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(post.includes('It saw a heart in the first sketch and a strawberry by the sixth.'))
+  for(const page of [read('design/index.html'),read('design/index.md')]){
+    assert.ok(page.includes('Time and change.'))
+    const study=page.split('Time and change')[1].split('Components')[0]
+    const titles=[...study.matchAll(/(?:<h4>|#### )(\w+)/g)].map(m=>m[1])
+    assert.deepEqual(titles,['Iteration','Learning','Compounding'])
+    const [work,learner,teacher]=study.split(/(?:<h4>|#### )\w+/).slice(1)
+    assert.match(work,/same work.*improved/)
+    assert.match(work,/first sketch.*heart.*sixth.*strawberry/)
+    assert.doesNotMatch(work,/Imagined scene/)
+    assert.match(learner,/new problem without a prompt/)
+    assert.match(learner,/Imagined scene.*Lumen/)
+    assert.match(teacher,/Imagined scene.*red scarf.*teacher/)
+    assert.doesNotMatch(study,/<script|<button|<details/)
+  }
+})
+
+test('The three standalone Markdown illustrations match the guide views and reading order',()=>{
+  const plate='studies/time-and-change.webp'
+  const data=readFileSync('dist/'+plate)
+  assert.deepEqual(data,readFileSync('public/'+plate))
+  const html=read('design/index.html').split('id="time-and-change"')[1].split('Components')[0]
+  const md=read('design/index.md').split('### Time and change')[1].split('## Components')[0]
+  const matches=[...md.matchAll(/!\[([^\]]+)\]\(\/studies\/(\w+)\.svg\)/g)]
+  assert.deepEqual(matches.map(m=>m[2]),['iteration','learning','compounding'])
+  const views=[...html.matchAll(/<svg [^>]+>[\s\S]*?<\/svg>/g)]
+  assert.equal(views.length,3)
+  const source='data:image/webp;base64,'+data.toString('base64')
+  matches.forEach(([,alt,key],i)=>{
+    const svg=read('studies/'+key+'.svg').trim()
+    assert.ok(svg.includes('aria-label="'+alt+'"'))
+    assert.ok(svg.includes('viewBox="0 '+['500 1024 510','0 1024 486','1024 1024 512'][i]+'"'))
+    assert.ok(svg.includes('href="'+source+'"'))
+    assert.equal(svg.replace(source,'/'+plate),views[i][0])
+  })
+})
+
+test('What counts changes only the mark and preserves the ten outputs in both formats',()=>{
+  const source=readFileSync('../content/lens/2026-12-23-what-counts.md','utf8')
+  assert.match(source,/ten things and I throw eight away, I got two results/)
+  const html=read('design/index.html'),md=read('design/index.md')
+  assert.ok(md.includes('**Numbers and data.**'))
+  const rows=['bracket','pen'].map(key=>{
+    const path='studies/count-'+key+'.svg'
+    const svg=read(path)
+    const alt=svg.match(/aria-label="([^"]+)"/)[1]
+    assert.ok(html.includes('src="/'+path+'" alt="'+alt+'"'))
+    assert.ok(md.includes('!['+alt+'](/'+path+')'))
+    assert.equal(svg.match(/data-sheet=/g).length,10)
+    assert.equal(svg.match(/<circle /g).length,1)
+    assert.ok(svg.includes(tokens.colors.interaction))
+    assert.match(svg,/>8 discarded<.*>2 kept</)
+    return svg
+  })
+  const sheets=svg=>svg.match(/<g data-sheet="\d+".*?<\/g>/g)
+  assert.deepEqual(sheets(rows[0]),sheets(rows[1]))
+  assert.ok(rows[0].includes('M384 26v3'))
+  assert.ok(rows[1].includes('M397 31C367 27'))
+})
+
 test('Approved diagrams and illustrations answer different questions and work without scripts',async()=>{
   const {decisionStudy}=await import('./design/decision.mjs')
   const source=readFileSync('../content/work.md','utf8')
@@ -486,13 +611,23 @@ test('An isolated Polished and Raw image pair is a progressive enhancement to Ma
   assert.match(read('study.css'),/\.study\[data-mode=split\] \.divider::after/)
 })
 
-test('Raw is one action on touch and the optional range stays in sync on desktop',()=>{
+test('Compare keeps the draft on the left and escapes labels and captions',()=>{
+  const figure=study('<img src="last.png">','<img src="first.png">',{
+    labels:['Fin<ish','D&raft'], captions:['<last>','first & early']
+  })
+  assert.match(figure,/<figcaption[^>]*>.*D&amp;raft.*first &amp; early.*Fin&lt;ish.*&lt;last&gt;/)
+  assert.doesNotMatch(figure,/<last>/)
+  assert.match(read('study.css'),/\.study\[data-mode=pair\] \.layers[^}]+grid-template-columns:/)
+  assert.match(read('study.css'),/\.study\[data-mode=pair\] \.draft\{[^}]*order:-1/)
+})
+
+test('One tap compares both images on touch while desktop keeps a keyboard-operable divider',()=>{
   const control=()=>{
     const el={listeners:{},setAttribute(key,value){this[key]=value},
       addEventListener(key,handler){this.listeners[key]=handler}}
     return el
   }
-  const buttons=['polished','raw','split'].map(view=>({...control(),dataset:{view},textContent:view}))
+  const buttons=['polished','raw','split'].map(view=>({...control(),dataset:{view},textContent:view,hidden:false}))
   const views={querySelectorAll:()=>buttons}
   const rawImage={...control(),complete:true,naturalWidth:360}
   const raw={...control(),querySelector:()=>rawImage}
@@ -504,7 +639,7 @@ test('Raw is one action on touch and the optional range stays in sync on desktop
   runInNewContext(read('study.js'),{document:{querySelectorAll:()=>[figure]},matchMedia:()=>media})
   assert.equal(figure.dataset.mode,'polished')
   assert.equal(views.hidden,false)
-  assert.equal(buttons[2].hidden,true)
+  assert.equal(buttons[2].hidden,false)
   assert.equal(range.hidden,true)
   assert.equal(raw['aria-hidden'],'true')
   buttons[1].listeners.click()
@@ -512,9 +647,26 @@ test('Raw is one action on touch and the optional range stays in sync on desktop
   assert.equal(art['aria-hidden'],'true')
   assert.equal(buttons[1]['aria-pressed'],'true')
   assert.equal(raw['aria-hidden'],'false')
+  function checkPair(){
+    assert.equal(figure.dataset.mode,'pair')
+    assert.equal(buttons[2].hidden,false)
+    assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','false','true'])
+    assert.equal(range.hidden,true)
+    assert.equal(raw['aria-hidden'],'false')
+    assert.equal(art['aria-hidden'],'false')
+  }
+  buttons[2].listeners.click()
+  checkPair()
+  assert.ok(!range.focused)
+  buttons[0].listeners.click()
+  assert.equal(figure.dataset.mode,'polished')
+  assert.equal(raw['aria-hidden'],'true')
+  buttons[2].listeners.click()
+  checkPair()
   media.matches=true
   media.listeners.change()
-  assert.equal(buttons[2].hidden,false)
+  assert.equal(figure.dataset.mode,'split')
+  assert.equal(range.hidden,false)
   buttons[2].listeners.click()
   assert.equal(range.focused,true)
   assert.equal(range.hidden,false)
@@ -523,7 +675,15 @@ test('Raw is one action on touch and the optional range stays in sync on desktop
   range.listeners.input()
   assert.equal(figure.style['--reveal'],'73%')
   assert.equal(range['aria-valuetext'],'73% raw, 27% polished')
+  range.value=100
+  range.listeners.input()
+  assert.equal(art['aria-hidden'],'true')
   media.matches=false
+  media.listeners.change()
+  checkPair()
+  buttons[1].listeners.click()
+  assert.equal(figure.dataset.mode,'raw')
+  media.matches=true
   media.listeners.change()
   assert.equal(figure.dataset.mode,'raw')
   assert.equal(range.hidden,true)
@@ -587,6 +747,133 @@ test('Review sheets use the source paths at actual editorial and control sizes',
   assert.throws(()=>comparison(['missing/icon']),/existing icon keys/)
 })
 
+test('The composition notes in HTML and Markdown point to the working sketch viewer',()=>{
+  const sketch=read('design/index.html').split('id="sketches">')[1].split('</figure>')[0]
+  assert.match(sketch,/data-view="polished" aria-pressed="true">Sketch 6/)
+  assert.match(sketch,/data-view="raw" aria-pressed="false">Sketch 1/)
+  assert.match(sketch,/data-view="split" aria-pressed="false">Compare/)
+  assert.match(sketch,/<figcaption.*“A red pixel heart”.*“A red strawberry with green leaves, slightly shifting.”/)
+  assert.equal(sketch.match(/src="\/lumen-strawberry.png"/g).length,2)
+  for(const page of [read('design/index.html'),read('design/index.md')]){
+    const blog=page.split(/<h3 id="blog">Blog<\/h3>|### Blog\n/)[1].split(/<h3 id="lens">|### Lens\n/)[0]
+    assert.ok(blog.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/#sketches'))
+    for(const label of ['Sketch 6','Sketch 1','Compare'])assert.ok(blog.includes(label))
+  }
+})
+
+test('Lens pairs conviction and reflection with the published entries in both guides',()=>{
+  const md=read('design/index.md').split('### Lens\n')[1].split('\n### Pursuits')[0]
+  const html=read('design/index.html').split('<h3 id="lens">Lens</h3>')[1].split('<h3 id="pursuits">')[0]
+  for(const [form,slug] of [
+    ['B · Conviction','2026-12-23-what-counts'],
+    ['C · Reflection','2026-12-30-care']
+  ]){
+    const [heading,body]=readFileSync('../content/lens/'+slug+'.md','utf8').trim().split('\n\n')
+    const title=heading.slice(2), href='https://nik-patel.com/lens/#'+slug
+    assert.ok(md.includes('**'+form+'** · ['+title+']('+href+')\n\n> '+body))
+    assert.ok(html.includes('<strong>'+form+'</strong> · <a href="'+href+'">'+title+'</a>'))
+    assert.ok(html.split('<strong>'+form+'</strong>')[1].split('<strong>')[0].includes('<blockquote>\n<p>'+body+'</p>'))
+  }
+})
+
+test('Editorial voice uses the same published Work excerpts in HTML and Markdown',()=>{
+  const work=readFileSync('../content/work.md','utf8')
+  const md=read('design/index.md').split('## Editorial voice\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<section aria-labelledby="editorial-voice">')[1].split('</section>')[0]
+  const examples=[...md.matchAll(/^> (.+)$/gm)].map(match=>match[1])
+  assert.equal(examples.length,2)
+  assert.deepEqual([...html.matchAll(/<blockquote>\s*<p>(.+?)<\/p>/g)].map(match=>match[1]),examples)
+  for(const line of examples)assert.ok(work.split('\n').includes(line),line)
+  for(const page of [md,html])assert.ok(page.includes('https://nik-patel.com/work/'))
+})
+
+test('Pursuits shows how to ask about credit, values and experience in both guides',()=>{
+  const patterns=read('design/index.md').split('## Patterns\n')[1].split('\n## ')[0]
+  const md=patterns.split('### Pursuits\n')[1]
+  const html=read('design/index.html').split('<h3 id="pursuits">')[1].split('</section>')[0]
+  const prompts=[...md.matchAll(/^\*\*(Credit|Values|Experience)\.\*\* (.+\?)$/gm)]
+  assert.deepEqual(prompts.map(([,topic])=>topic),['Credit','Values','Experience'])
+  for(const [,topic,question] of prompts)assert.ok(html.includes('<strong>'+topic+'.</strong> '+question))
+  for(const example of [md,html]){
+    assert.ok(example.includes('Garba · B · Personal and reflective'))
+    assert.match(example,/“I” for starting the group and “we” for what the team built/)
+    assert.match(example,/What happens to the rest of your day once the music starts\?/)
+  }
+})
+
+test('A multi-paragraph pursuit keeps the same wording and breaks in HTML and copied Markdown',async()=>{
+  const {entry}=await import('./design/entry.mjs')
+  const {copyEntry}=await import('../public/entry.js')
+  const paragraphs=['One person starts a group.','The group grows together.','They look forward to the next dance.']
+  const body=paragraphs.join('\n\n')
+  const {html,markdown}=entry({title:'Garba',slug:'garba',body,mark:'garba'},{collection:'/pursuits/'})
+  assert.deepEqual([...html.matchAll(/<p>(.*?)<\/p>/g)].map(([,text])=>text),paragraphs)
+  const url='/pursuits/garba.md'
+  assert.ok(html.includes('data-action="copy" href="'+url+'"'))
+  const writes=[]
+  const result=await copyEntry(url,{
+    load:async path=>({ok:path===url,text:async()=>markdown}),
+    clipboard:{writeText:async value=>writes.push(value)}
+  })
+  assert.equal(result.state,'copied')
+  assert.deepEqual(writes,['# Garba\n\n'+body+'\n'])
+})
+
+test('The voice guide teaches both sentence structures from the Garba film in HTML and Markdown',()=>{
+  const md=read('design/index.md').split('### Sentence flow\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<h3>Sentence flow</h3>')[1].split('</section>')[0]
+  for(const example of [md,html]){
+    assert.ok(example.includes('/design/motion/')&&example.includes('The Next Beat'))
+    assert.match(example,/Context first[\s\S]*Context woven in/)
+    assert.doesNotMatch(example,/Preferred phrasing/i)
+    assert.match(example,/When the spin ends, the camera stays with the dancers for one more beat[.]/)
+    assert.match(example,/The camera stays with the dancers for one more beat after the spin[.]/)
+  }
+})
+
+test('Connected sentences are editing examples in both guides and preserve the source details',()=>{
+  const work=readFileSync('../content/work.md','utf8')
+  const story=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(work.includes('Sometimes I’m the one holding things up.'))
+  assert.ok(story.includes('It saw a heart in the first sketch and a strawberry by the sixth.'))
+  const md=read('design/index.md').split('### Connecting sentences\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<h3>Connecting sentences</h3>')[1].split('</section>')[0]
+  for(const example of [md,html]){
+    assert.ok(example.includes('https://nik-patel.com/work/'))
+    assert.ok(example.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/'))
+    assert.ok(example.includes('Revised B · Approved for written paragraphs.'))
+    assert.doesNotMatch(example,/^> |<blockquote>/m)
+  }
+  const paragraphs=[...html.matchAll(/<p>(.*?)<\/p>/gs)].map(m=>m[1])
+  for(const [first,next] of [
+    ['Nik lets his AI agents book time with him because sometimes he’s the one holding things up.',
+     'A decision they can talk through in ten or fifteen minutes shouldn’t have to wait until he remembers to check in.'],
+    ['The second AI saw a heart in the first sketch and a strawberry by the sixth.',
+     'It never mentioned the blue loop above the leaves. Nik would have missed his favorite part if he’d only asked whether the drawing looked like a strawberry.']
+  ]){
+    assert.ok(md.includes(first+'\n\n'+next))
+    const index=paragraphs.indexOf(first)
+    assert.ok(index>=0)
+    assert.equal(paragraphs[index+1],next)
+  }
+})
+
+test('The Lumen callback matches the published ending in both guides',()=>{
+  const story=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(story.includes('a strawberry was a good place to put a strand of DNA.'))
+  assert.ok(story.includes('16 pixels wide and 16 pixels tall'))
+  const ending='It never mentioned the blue loop above the leaves. Lumen had 256 pixels to work with and still found room for a strand of DNA.'
+  assert.equal(story.trim().split('\n\n').at(-1),ending)
+  const md=read('design/index.md').split('### Callback endings\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<h3>Callback endings</h3>')[1].split('</section>')[0]
+  assert.ok(md.split('\n\n').includes(ending))
+  assert.ok(html.includes('<p>'+ending+'</p>'))
+  for(const guide of [md,html]){
+    assert.ok(guide.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/'))
+    assert.doesNotMatch(guide,/^> |<blockquote>/m)
+  }
+})
+
 test('Guide and agent use the same approved decision list',()=>{
   const rules=readFileSync('../.agents/skills/nik-patel-design/references/decisions.md','utf8').trim()
   const skill=readFileSync('../.agents/skills/nik-patel-design/SKILL.md','utf8')
@@ -611,6 +898,7 @@ test('Icon search shares the command-line lookup and preserves the unfiltered fa
   assert.deepEqual(search('camera lens'),['photography'])
   assert.deepEqual(search('find'),['search'])
   assert.ok(search('danc').includes('garba'))
+  for(const word of ['spin','spins'])assert.deepEqual(search(word),['garba'])
   assert.ok(search('photogra').includes('photography'))
   assert.deepEqual(search('zzzzzzzz'),[])
   assert.ok(!read('contact/index.html').includes('gallery.js'))
@@ -796,20 +1084,28 @@ test('Contact opens and dismisses in the same event without timing the panel',()
   assert.match(read('design/index.md'),/Open and close instantly/)
 })
 
-test('Both approved films share timed direction in HTML and Markdown without embedding private media',async()=>{
+test('Approved cuts share timed direction in HTML and Markdown without embedding private media',async()=>{
   const {films,briefs,second}=await import('./design/film-guide.mjs')
   const html=read('design/motion/index.html'),md=read('design/motion/index.md')
   const guide=read('design/index.md')
-  assert.deepEqual(films.map(f=>[f.title,f.frames/f.rate]),[['Patang',18],['The Next Beat',21]])
-  for(const [i,film] of films.entries()){
+  assert.deepEqual(films.map(f=>[f.title,f.frames/f.rate]),[['Patang',18],['The Next Beat',21],['The First Tug',13]])
+  const quotes={'Patang':'roots'}
+  const dance=films.find(f=>f.title==='The Next Beat')
+  assert.equal(dance.line,undefined)
+  assert.match(dance.question,/after a spin/)
+  for(const film of films){
     const {title,rate,frames,line,beats}=film
-    const original=readFileSync(i?'../content/pursuits/garba.md':'../content/roots.md','utf8')
-    assert.ok(original.toLowerCase().includes(line.toLowerCase()))
+    if(quotes[title]){
+      const original=readFileSync('../content/'+quotes[title]+'.md','utf8')
+      assert.ok(original.toLowerCase().includes(line.toLowerCase()))
+    }
+    const lead=line?'“'+line+'”':film.question
+    assert.ok(md.includes(lead)&&html.includes(lead))
     assert.ok(guide.includes(title))
     assert.equal(beats[0][0],0)
     for(const [j,[start,label,action]] of beats.entries()){
       assert.ok(Number.isInteger(start)&&start<(beats[j+1]?.[0]??frames))
-      for(const text of [second(start,rate),label,action,line,title]){
+      for(const text of [second(start,rate),label,action,title]){
         assert.ok(md.includes(text)&&html.includes(text),text)
       }
     }
@@ -822,6 +1118,25 @@ test('Both approved films share timed direction in HTML and Markdown without emb
   assert.ok(html.includes('id="study">A closer look</h2><p class="subtitle">Illustration study · Under review'))
   assert.ok(guide.includes('Approved decisions')&&guide.includes('**Short films.**'))
   assert.doesNotMatch(html+md,/<video|data:video|\.(mp4|mov|wav|zip)\b|file:\/\/|\/mnt\//i)
+})
+
+test('The First Tug stays wide around the 32-frame insert and closes with the source credit',async()=>{
+  const {films}=await import('./design/film-guide.mjs')
+  const cut=films.find(f=>f.title==='The First Tug')
+  assert.equal(cut.line,undefined)
+  assert.equal(cut.rate,24)
+  assert.deepEqual(cut.beats.map(([start,label])=>[start,label]),
+    [[0,'Wide'],[86,'Grip'],[118,'Wide'],[216,'Painting']])
+  const timing=cut.beats.map(([start],i)=>(cut.beats[i+1]?.[0]??cut.frames)-start)
+  assert.deepEqual(timing,[86,32,98,96])
+  assert.ok(read('design/motion/index.html').includes(timing.map(n=>'<i style="flex:'+n+'"></i>').join('')))
+  for(const page of ['design/motion/index.html','design/motion/index.md']){
+    const content=read(page)
+    assert.ok(content.includes('https://lumen.codeticks.com/p/2027-01-01T02-00-00-033Z'))
+    assert.ok(content.includes('Lumen, an AI artist, made by CodeTicks.'))
+    assert.ok(!content.includes('“'+cut.question+'”'))
+    assert.ok(content.includes(cut.direction))
+  }
 })
 
 test('Collection and story previews preserve the same public destination and credit',async()=>{
