@@ -359,8 +359,8 @@ test('The technical map precedes the worked example in both HTML and Markdown',(
 
 test('Both Lumen sketches use the original grids from The blue loop',()=>{
   const post=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
-  assert.ok(post.includes('I let a second AI describe each sketch without telling it what Lumen meant to draw.'))
-  assert.ok(post.includes('It never mentioned the blue loop.'))
+  assert.ok(post.includes('I asked a second AI to describe each sketch without telling it what Lumen was trying to draw.'))
+  assert.ok(post.includes('It never mentioned the blue loop above the leaves.'))
   const plate=readFileSync('dist/lumen-strawberry.png')
   assert.deepEqual(plate,readFileSync('../public/lumen-strawberry.png'))
   assert.deepEqual([plate.readUInt32BE(16),plate.readUInt32BE(20)],[1200,674])
@@ -372,7 +372,7 @@ test('Both Lumen sketches use the original grids from The blue loop',()=>{
 
 test('Time and change distinguishes an observed revision from two imagined outcomes',()=>{
   const post=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
-  assert.ok(post.includes('It saw a heart in the first one. By the sixth, it saw a strawberry.'))
+  assert.ok(post.includes('It saw a heart in the first sketch and a strawberry by the sixth.'))
   for(const page of [read('design/index.html'),read('design/index.md')]){
     assert.ok(page.includes('Time and change.'))
     const study=page.split('Time and change')[1].split('Components')[0]
@@ -741,7 +741,7 @@ test('Connected sentences are editing examples in both guides and preserve the s
   const work=readFileSync('../content/work.md','utf8')
   const story=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
   assert.ok(work.includes('Sometimes I’m the one holding things up.'))
-  assert.ok(story.includes('It saw a heart in the first one. By the sixth, it saw a strawberry.'))
+  assert.ok(story.includes('It saw a heart in the first sketch and a strawberry by the sixth.'))
   const md=read('design/index.md').split('### Connecting sentences\n')[1].split('\n## ')[0]
   const html=read('design/index.html').split('<h3>Connecting sentences</h3>')[1].split('</section>')[0]
   for(const example of [md,html]){
@@ -764,12 +764,12 @@ test('Connected sentences are editing examples in both guides and preserve the s
   }
 })
 
-test('The Lumen callback returns to the opening and stays distinct from the published quotations',()=>{
+test('The Lumen callback matches the published ending in both guides',()=>{
   const story=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
   assert.ok(story.includes('a strawberry was a good place to put a strand of DNA.'))
-  assert.ok(story.includes('16 × 16 pixels'))
-  assert.ok(story.includes('It never mentioned the blue loop.'))
+  assert.ok(story.includes('16 pixels wide and 16 pixels tall'))
   const ending='It never mentioned the blue loop above the leaves. Lumen had 256 pixels to work with and still found room for a strand of DNA.'
+  assert.equal(story.trim().split('\n\n').at(-1),ending)
   const md=read('design/index.md').split('### Callback endings\n')[1].split('\n## ')[0]
   const html=read('design/index.html').split('<h3>Callback endings</h3>')[1].split('</section>')[0]
   assert.ok(md.split('\n\n').includes(ending))
