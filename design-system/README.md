@@ -156,7 +156,9 @@ Open **Film placement** in the [motion guide](http://127.0.0.1:4174/design/motio
 - **A · Compact** belongs in collections. Put a small still beside the play mark, title, credit and running time. The entire row is one link.
 - **B · Full frame** belongs in individual stories. Use the reading column at the poster’s natural ratio. Protect the subject when placing the title and play mark.
 
-The [preview component](src/design/film-preview.mjs) takes a public poster, destination, title, credit and duration. Choose the layout with `collection` or `story`. Use a cover with space along the bottom edge. The [guide styles](public/motion-study.css) and [example player](public/motion-study.js) stay out of ordinary pages. Link to a readable fallback and preserve the source link in Markdown.
+**Signing a film.** A handwritten signature is the entire personal sign-off. On the final frame of *Three clicks*, leave just the title and signature over the plane. Preserve attribution in the film metadata and credit other people separately.
+
+The [preview component](src/design/film-preview.mjs) takes a public poster, destination, title, credit and duration. Choose the layout with `collection` or `story`. Use a cover with space along the bottom edge. The [cover styles](public/film.css) work in the guide and on a reading page. The [film player](public/film.js) opens on request and the direct link works without scripts. Keep the motion study and its controls in the guide. Link to a readable fallback and preserve the source link in Markdown.
 
 ### Cinematic illustration · proposal
 

@@ -167,7 +167,7 @@ test('signed homepage, four destinations, entry links and discovery ship without
     assert.ok(read('pursuits/photography.md').includes('](/photography/)'))
     const pursuits = read('pursuits/index.html')
     const description = catalog.sections.find(s=>s.url===ORIGIN+'/pursuits/').description
-    for(const [slug,title,keyword] of [['flying','Flying','private pilot'],['djing','DJing','DJ']]){
+    for(const [slug,title,keyword] of [['flying','Pilot','private pilot'],['djing','DJing','DJ']]){
       const entry = read('pursuits/'+slug+'.md')
       assert.ok(entry.startsWith('# '+title+'\n\n'))
       assert.ok(pursuits.includes('class="icon drawing icon-'+slug+'"'))
@@ -204,4 +204,37 @@ test('a local Polished and Raw image pair gets one keyboard-friendly comparison'
   assert.ok(markup.includes('<details class="draft">'))
   assert.equal(markup.split('type="range"').length - 1,1)
   assert.throws(() => renderMarkdown('![Bad](//host/img.svg "Polished")\n![Notes](/notes.svg "Raw")'),/Unsafe/)
+})
+
+test('Pilot keeps the flying address and offers Three clicks on request', () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'nik-film-'))
+  const read = path => readFileSync(join(outDir, path), 'utf8')
+  try {
+    buildPersonal({outDir})
+    const page = read('pursuits/index.html')
+    const pilot = page.split('aria-labelledby="flying">')[1].split('</section>')[0]
+    const caption = JSON.parse(readFileSync(join(root,'content/films.json'),'utf8')).flying
+    const media = ORIGIN + caption.href
+    assert.match(pilot, /id="flying">Pilot<\/h2>/)
+    assert.match(pilot, /href="\/pursuits\/#flying"/)
+    assert.match(pilot, /class="film-preview" data-context="collection" href="\/films\/three-clicks.mp4"/)
+    assert.ok(pilot.includes('src="'+caption.poster+'"'))
+    assert.ok(pilot.includes('Illustrated film · 21.5 s'))
+    assert.ok(pilot.includes('<details class="film-text"><summary>Read the film</summary>'))
+    assert.doesNotMatch(pilot.split('<details')[0], /runway|taxiway/i)
+    assert.doesNotMatch(pilot, /<video|autoplay|Nik Patel/)
+    assert.ok(page.includes('src="/film.js"') && page.includes('href="/film.css"'))
+    const schema = JSON.parse(page.match(/ld\+json" data-np-meta>(.*?)<\/script>/)[1])
+    assert.equal(schema.video[0].contentUrl,media)
+    assert.equal(schema.video[0].duration,'PT21.5S')
+    assert.equal(schema.video[0].description,caption.description)
+    for (const file of ['pursuits/flying.md','pursuits/index.md','llms-full.txt']) {
+      const md = read(file)
+      assert.ok(md.includes('[Three clicks]('+media+') · Illustrated film · 21.5 s'))
+      assert.ok(md.includes(caption.description))
+    }
+    for (const file of ['index.html','lens/index.html','writing/index.html','contact/index.html']) {
+      assert.doesNotMatch(read(file), /film\.(?:css|js)|three-clicks\.mp4/)
+    }
+  } finally { rmSync(outDir,{recursive:true,force:true}) }
 })

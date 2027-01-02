@@ -11,6 +11,8 @@ function checkDirectory(path){
 const modes=['plain','section','entries']
 const attr=s=>htmlText(s).replaceAll('"','&quot;')
 
+const fullText=({body,film})=>body+(film?'\n\n'+film.md:'')
+
 // The visible title is also the accessible title. Only the two tools are actions.
 export function heading(title,{mark,slug,href,tools=''}={}){
   const level=slug?'h2':'h1'
@@ -40,7 +42,7 @@ function fallback(){
     '<div><button type="button">Copy link</button><a>Email</a></div></dialog>'
 }
 
-export function entry({slug,title,body,mark,href,first},{collection=reviewRoute,files=collection,showMark=true}={}){
+export function entry({slug,title,body,mark,href,first,film},{collection=reviewRoute,files=collection,showMark=true}={}){
   if(typeof slug!=='string'||!slug)throw Error('Missing entry slug')
   checkDirectory(collection)
   checkDirectory(files)
@@ -50,8 +52,8 @@ export function entry({slug,title,body,mark,href,first},{collection=reviewRoute,
   const head=heading(title,{slug,href,mark:showMark?mark:undefined,tools:actions(title,link,file)})
   const prose=linked?(first?'<p>'+htmlText(first)+'</p>':''):renderWriting(body)
   const tag=linked?'li':'section'
-  const html='<'+tag+' class="single-entry" aria-labelledby="'+slug+'">'+head+prose+'</'+tag+'>'
-  return {html,markdown:linked?null:'# '+title+'\n\n'+body+'\n'}
+  const html='<'+tag+' class="single-entry" aria-labelledby="'+slug+'">'+head+prose+(film?.html??'')+'</'+tag+'>'
+  return {html,markdown:linked?null:'# '+title+'\n\n'+fullText({body,film})+'\n'}
 }
 
 // Compare one variable. The index, destinations, reading measure and actions stay fixed.
@@ -79,6 +81,6 @@ export function readingList({title,mark,items,collection=reviewRoute,files=colle
   const head=heading(title,{mark:compare||layout==='section'?mark:undefined})
   const body=links?'<ul class="essay-list">'+blocks.join('\n')+'</ul>':'<div class="collection">'+blocks.join('\n')+'</div>'
   const html=(compare?picker(layout):'')+'<div class="reading-list"'+(links?' data-essays':'')+' data-marks="'+layout+'">'+head+body+'</div>'+fallback()
-  const md=links?null:['# '+title,...items.map(item=>'## '+item.title+'\n\n'+item.body)].join('\n\n')
+  const md=links?null:['# '+title,...items.map(item=>'## '+item.title+'\n\n'+fullText(item))].join('\n\n')
   return {html,md}
 }

@@ -8,6 +8,10 @@
 - Historical article references: `content/writing/archive.json`. Mark a link verified only after checking the original URL. Unverified archive links are never promoted as locally published articles.
 - Use the shared components in `design-system/src/` and styles in `design-system/public/`. Run `npm run content:build` after changes. The generator owns `src/pages/personal/home.html`. The public build includes the small web signature. Keep its master, sample copy, experiments and private preview links out of the release.
 
+## Place a film in Pursuits
+
+Write the lead-in in the existing pursuit’s Markdown file. Put only its approved web MP4 and poster in `public/films/`. Add one record in `content/films.json` under the stable pursuit slug. See `flying` for the Pilot entry. Keep a brief description of the picture and sound for readers who choose “Read the film”. The site generates the cover, video metadata, direct link and portable text from that record. Keep the project, source media and audio masters private.
+
 ## Publish photographs
 
 [Pursuits](content/pursuits/photography.md) links to [Photography](https://nik-patel.com/photography/). The gallery uses the order in `content/photography.json`. Group related frames deliberately. Set `collection` to true for independent pictures. Keep the subject, alt text and original aspect ratio of each frame. Use a short `note` for the story and an optional `technique` for verified details. The gallery, Markdown and discovery metadata come from this single list.
