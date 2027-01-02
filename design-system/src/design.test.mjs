@@ -737,6 +737,22 @@ test('The voice guide keeps both Garba sentence structures intact in HTML and Ma
   }
 })
 
+test('Connected sentences are editing examples in both guides and preserve the source details',()=>{
+  const work=readFileSync('../content/work.md','utf8')
+  const story=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8')
+  assert.ok(work.includes('Sometimes I’m the one holding things up.'))
+  assert.ok(story.includes('It saw a heart in the first one. By the sixth, it saw a strawberry.'))
+  const md=read('design/index.md').split('### Connecting sentences\n')[1].split('\n## ')[0]
+  const html=read('design/index.html').split('<h3>Connecting sentences</h3>')[1].split('</section>')[0]
+  for(const example of [md,html]){
+    assert.ok(example.includes('https://nik-patel.com/work/'))
+    assert.ok(example.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/'))
+    assert.ok(example.includes('Nik lets his AI agents book time with him because sometimes he’s the one holding things up.'))
+    assert.ok(example.includes('The second AI saw a heart in the first sketch and a strawberry by the sixth.'))
+    assert.doesNotMatch(example,/^> |<blockquote>/m)
+  }
+})
+
 test('Guide and agent use the same approved decision list',()=>{
   const rules=readFileSync('../.agents/skills/nik-patel-design/references/decisions.md','utf8').trim()
   const skill=readFileSync('../.agents/skills/nik-patel-design/SKILL.md','utf8')

@@ -401,6 +401,15 @@ Both [Garba examples](content/design.md#sentence-flow) fit his voice. Choose by 
 
 When a sentence feels crowded, move a condition or give it a sentence of its own. Keep punctuation that helps the reader follow the thought.
 
+### Connecting sentences
+
+Read the paragraph aloud before deciding where to break it. When a full stop interrupts a thought, try [one of these edits](content/design.md#connecting-sentences).
+
+- **Decision and reason.** Use “because” when the next sentence explains the decision and the source supports that connection. Keep qualifiers such as “sometimes.”
+- **Parallel observations.** Let the same subject and verb carry both details when a reader can easily compare them.
+
+Keep a sentence separate when the reader needs a moment to take in a new idea. Let the meaning determine the punctuation.
+
 ## Publishing and maintenance
 
 Keep writing in Markdown and omit presentation markup from the copyable version. Use the first person for personal writing. Explain a choice through the details that shaped it. Use examples only after editorial review. Follow [AGENTS.md](../AGENTS.md) for website changes.

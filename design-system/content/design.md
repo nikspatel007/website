@@ -161,6 +161,22 @@ Here the focus is on what Nik notices. The phrase ending in “Garba” leads st
 
 Both versions fit. Choose the one that follows most naturally from the sentence before it.
 
+### Connecting sentences
+
+Try reading these two edits aloud before deciding where a paragraph should end.
+
+**A decision and its reason**
+
+Nik lets his AI agents book time with him because sometimes he’s the one holding things up.
+
+This edit of [Work](https://nik-patel.com/work/) uses “because” to connect the decision to its reason. The word “sometimes” keeps the claim precise.
+
+**Two observations with one verb**
+
+The second AI saw a heart in the first sketch and a strawberry by the sixth.
+
+Sharing the verb “saw” makes the change easy to follow. The next sentence in [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/) deserves a pause because it tells us what the AI missed.
+
 ## Photography
 
 **Field notes · approved.** Tell the story first. Choose one detail a reader can see or something the photographer remembers. Offer Technique underneath when a verified choice helps explain the picture.
