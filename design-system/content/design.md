@@ -163,19 +163,23 @@ Both versions fit. Choose the one that follows most naturally from the sentence 
 
 ### Connecting sentences
 
-Try reading these two edits aloud before deciding where a paragraph should end.
+**Revised B · Approved for written paragraphs.** Keep a thought together until the reader has a reason to pause. These examples adapt two published passages.
 
 **A decision and its reason**
 
 Nik lets his AI agents book time with him because sometimes he’s the one holding things up.
 
-This edit of [Work](https://nik-patel.com/work/) uses “because” to connect the decision to its reason. The word “sometimes” keeps the claim precise.
+A decision they can talk through in ten or fifteen minutes shouldn’t have to wait until he remembers to check in.
+
+This edit of [Work](https://nik-patel.com/work/) keeps the decision and its reason together. The word “sometimes” keeps the claim precise. The next paragraph explains why the wait matters.
 
 **Two observations with one verb**
 
 The second AI saw a heart in the first sketch and a strawberry by the sixth.
 
-Sharing the verb “saw” makes the change easy to follow. The next sentence in [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/) deserves a pause because it tells us what the AI missed.
+It never mentioned the blue loop above the leaves. Nik would have missed his favorite part if he’d only asked whether the drawing looked like a strawberry.
+
+Both observations in [The blue loop](https://nik-patel.com/writing/2026-12-06-the-blue-loop/) share the verb “saw.” The paragraph breaks when the story moves from what the AI recognized to what it missed.
 
 ## Photography
 

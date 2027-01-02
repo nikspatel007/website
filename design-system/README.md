@@ -18,7 +18,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Contact](#contact) | Email, copy action, LinkedIn, X and GitHub | Interaction pattern in place |
 | [Reading actions](#reading-actions) | Share an entry or copy its Markdown | Separate controls and entry drawings approved |
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
-| [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen |
+| [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B approved for paragraphs. |
 
 ## Run the guide
 
@@ -403,12 +403,12 @@ When a sentence feels crowded, move a condition or give it a sentence of its own
 
 ### Connecting sentences
 
-Read the paragraph aloud before deciding where to break it. When a full stop interrupts a thought, try [one of these edits](content/design.md#connecting-sentences).
+**Revised B is the default for written paragraphs.** Keep related ideas together so readers can follow one thought without stopping halfway through it. Read the [Work and Lumen examples](content/design.md#connecting-sentences) aloud.
 
 - **Decision and reason.** Use “because” when the next sentence explains the decision and the source supports that connection. Keep qualifiers such as “sometimes.”
 - **Parallel observations.** Let the same subject and verb carry both details when a reader can easily compare them.
 
-Keep a sentence separate when the reader needs a moment to take in a new idea. Let the meaning determine the punctuation.
+Start the next paragraph when the focus changes. In Work the explanation gives way to the cost of waiting. In Lumen the reader moves from what the AI saw to what it missed. Let the thought determine the length. Keep a comma when it helps the reader.
 
 ## Publishing and maintenance
 

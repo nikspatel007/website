@@ -747,9 +747,20 @@ test('Connected sentences are editing examples in both guides and preserve the s
   for(const example of [md,html]){
     assert.ok(example.includes('https://nik-patel.com/work/'))
     assert.ok(example.includes('https://nik-patel.com/writing/2026-12-06-the-blue-loop/'))
-    assert.ok(example.includes('Nik lets his AI agents book time with him because sometimes he’s the one holding things up.'))
-    assert.ok(example.includes('The second AI saw a heart in the first sketch and a strawberry by the sixth.'))
+    assert.ok(example.includes('Revised B · Approved for written paragraphs.'))
     assert.doesNotMatch(example,/^> |<blockquote>/m)
+  }
+  const paragraphs=[...html.matchAll(/<p>(.*?)<\/p>/gs)].map(m=>m[1])
+  for(const [first,next] of [
+    ['Nik lets his AI agents book time with him because sometimes he’s the one holding things up.',
+     'A decision they can talk through in ten or fifteen minutes shouldn’t have to wait until he remembers to check in.'],
+    ['The second AI saw a heart in the first sketch and a strawberry by the sixth.',
+     'It never mentioned the blue loop above the leaves. Nik would have missed his favorite part if he’d only asked whether the drawing looked like a strawberry.']
+  ]){
+    assert.ok(md.includes(first+'\n\n'+next))
+    const index=paragraphs.indexOf(first)
+    assert.ok(index>=0)
+    assert.equal(paragraphs[index+1],next)
   }
 })
 
