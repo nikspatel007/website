@@ -13,6 +13,8 @@ Work from the website repository root. Read `AGENTS.md`, [approved decisions](re
 
 For a critique, show the tradeoff using the actual page or artwork. For a design decision, show a small visual comparison, recommend one option and ask one question at a time. For an implementation, use the approved direction and test the smallest complete change. Keep exploratory work in the guide unless the request includes integration.
 
+Start implementation with the [component reference](../../../design-system/README.md#component-reference). Its [source](../../../design-system/src/design/reference.mjs) generates HTML, Markdown and a versioned JSON index at `/design/reference/`. Use the nearest template, the existing renderer and the existing control states. Keep a link usable without scripts, make error recovery explicit and restore focus after a dialog closes. Check the bright and dark surfaces separately.
+
 ## Choose the right work
 
 | Task | How to proceed |
@@ -69,6 +71,8 @@ When Nik approves a choice, edit the relevant bullet in [approved decisions](ref
 Keep proposals in the guide and out of approved decisions. Approval of a process leaves individual candidates open for review. If a change introduces an icon, name the placement and closest alternative. Check both the gallery and the command line with the same search phrase.
 
 ## Verify and hand off
+
+Run `npm run check --prefix design-system` from the repository root for guide, site and film tests and a temporary build check. The interactive checklist at `/design/reference/#checks` covers the remaining human checks. Treat a passing build as evidence for the tested behavior only. Keep editorial changes, design examples and permission to publish separate.
 
 Use the repository's Node version. Install missing dependencies with `npm ci` in each affected package. Run `npm test --prefix design-system`. Serve the built guide with `python3 -m http.server 4174 --bind 127.0.0.1 --directory design-system/dist` and inspect `/design/` when changing visible work.
 

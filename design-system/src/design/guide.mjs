@@ -101,9 +101,9 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
       .replace(/<h3>(Blog|Lens|Pursuits)<\/h3>/g,(_,text)=>'<h3 id="'+text.toLowerCase()+'">'+text+'</h3>'),0)
     markup.push('<section aria-labelledby="'+id+'"><h2 id="'+id+'">'+label+'</h2><div>'+content+'</div></section>')
   }
-  const files='[Design tokens](/design/tokens.json) · [CSS variables](/design/tokens.css)'
+  const files='[Component reference](/design/reference/) · [Design tokens](/design/tokens.json) · [CSS variables](/design/tokens.css)'
   const intro='<div class="guide-title"><h1>'+title.replace(/^# /,'').trim()+'</h1>'+renderSkyline()+'</div>'+
-    '<nav class="section-links" aria-label="Design system sections">'+toc.join('')+'</nav>'
+    '<nav class="section-links" aria-label="Design system sections"><a href="/design/reference/">Reference</a>'+toc.join('')+'</nav>'
   const end='<div class="files">'+marked.parseInline(files)+'</div>'
   return {html:intro+markup.join('')+end,md:render(source,1)+'\n\n'+files}
 }

@@ -12,6 +12,8 @@ In the signed edition, the handwritten name forms part of the kite string. The m
 
 <!-- specimen specs -->
 
+[Try the contrast checker](/design/reference/#foundations) or [find a page template](/design/reference/#templates).
+
 Keep the name and introduction close. Leave a larger gap below the illustration. The breeze repeats at irregular intervals of 20 to 40 seconds.
 
 Contact opens and closes instantly. Keep the address one tap away.
@@ -109,7 +111,7 @@ Copying the email address shows a check and announces “Email address copied”
 
 [Compare three heading layouts](/design/reading/)
 
-[Link previews](/design/reader/#link) show what opens. Pilot uses the plane drawing. *Three clicks* uses a frame from the night flight. *The blue loop* uses the strawberry from Sketch 6. The close-up and the link after the signature are still under review.
+[Link previews](/design/reader/#link) show what opens. Pilot uses the plane drawing. *Three clicks* uses a frame from the night flight. *The blue loop* uses the strawberry from Sketch 6. The site keeps the full sketch and the signed ending. A [close-up](/design/reader/#detail) and a [link after the signature](/design/reader/#ending) are optional studies under review.
 
 Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. Keep section titles in type. Pair an entry with its subject drawing when one fits. Leave a clear left edge for the text.
 
@@ -246,6 +248,8 @@ Write in the first person. Give the reader a decision, a detail or an experience
 ### Accessibility
 
 Test with a keyboard and at phone width. Keep focus visible, give every icon control a name, and honor reduced motion preferences. The picture still opens My roots when the kite stays still.
+
+[Run through the release checks](/design/reference/#checks)
 
 ### How changes ship
 

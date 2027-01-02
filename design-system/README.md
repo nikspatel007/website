@@ -4,7 +4,8 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 
 | Area | Decision | Status |
 | --- | --- | --- |
-| [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
+| [Component reference](#component-reference) | Reusable controls, color pairs, page templates and acceptance checks | Working HTML, Markdown and JSON |
+| [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | In use. Review new patterns individually. |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
 | [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
@@ -21,8 +22,36 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Lens](#lens) | Let the wording reflect how sure Nik is. | B · Conviction and C · Reflection approved |
 | [Pursuits](#pursuits) | Ask what brings Nik back and who shares the experience. | Garba approved · B, personal and reflective. Review each entry separately. |
 | [Link previews](#link-previews) | Match the picture to the destination | Approved |
-| [Reader studies](#reader-studies) | A closer look and the next step after an essay | Proposals for review |
+| [Reader studies](#reader-studies) | Keep the sketch comparison and the signature ending. | Optional close-up and follow-up link in the guide only |
 | [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
+
+## Component reference
+
+Version 1 covers the page types on the site today. Use the [approved decisions](../.agents/skills/nik-patel-design/references/decisions.md) for guidance. Treat each study as an example and check its status before using it. The site keeps the still composition, the Sketch 6, Sketch 1 and Compare controls and the signature ending. Editorial changes have their own review.
+
+Open the [reference](http://127.0.0.1:4174/design/reference/) for working controls, all ten page and sharing patterns and the release checklist. The [longer guide](http://127.0.0.1:4174/design/) shows how Nik reached the decisions. The [reference in Markdown](http://127.0.0.1:4174/design/reference/index.md) works without scripts. The [JSON inventory](http://127.0.0.1:4174/design/reference/index.json) points to the implementation and examples for each template. Its schema version changes when the fields become incompatible.
+
+### Building a page
+
+1. Find the closest template. Start from its renderer, styling and test. Record a missing use case before adding a variant.
+2. Use the shared [values](tokens.json). Include [base styles](public/style.css) after the generated variables, then the component styles. Keep the reading surface white. Reserve the dark surface for media. The contact panel and share fallback use the same temporary sheet treatment. Use a rule between reading sections and leave permanent text on the page.
+3. For a link, provide its address first. For a button or a labeled field, import [the controls](src/design/controls.mjs) and include [controls.css](public/controls.css). Input must have an associated label and useful error text. See the [contrast checker](public/reference.js) for validation and recovery. These controls stay in the guide until a product use calls for them.
+4. For a component with an interaction, keep a useful fallback. The reference has live examples of the navigation, contact sheet and a single entry. Check the states below, then run the release checks.
+
+| State | What the reader should experience |
+| --- | --- |
+| Rest, hover and press | Use ink at rest. Limit hover to a fine pointer. Use the red accent during a press. |
+| Focus | A visible outline follows keyboard order. Closing a dialog restores the opener. |
+| Disabled and pending | Explain what is missing. Keep a stable label, announce slow work and prevent a second submission. |
+| Success | Confirm the actual result, in text as well as with the appropriate icon. |
+| Empty and failed | Preserve the input. Say what happened and give a recovery action. The icon search, contrast field and manual copy path cover these cases. |
+| Cancelled | Leave the original view and clipboard intact. |
+
+### Keeping the guide and site in step
+
+Run `npm run check --prefix design-system` from the project root after installing site and guide dependencies. This runs the guide, publishing and film tests, then checks a temporary website build for token parity, layout landmarks, local links, image alternatives and Markdown. It leaves tracked pages alone. Use the [hands-on checks](http://127.0.0.1:4174/design/reference/#checks) for keyboard, touch, zoom, focus, disabled scripts and reduced motion. The checkboxes are local to the page. The website still has its own release build.
+
+Keep proposed treatments visibly separate. A reusable pattern can be ready while a specific image, piece of writing or publication remains undecided. Record changes with the reason and a test in Git. Keep the examples in [reference.mjs](src/design/reference.mjs) in sync with the component or template they demonstrate.
 
 ## Run the guide
 
@@ -54,7 +83,7 @@ The guide builds separately from the website. The [production generator](../scri
 | Personal films | [Story and direction](../.agents/skills/nik-patel-design/references/films.md), [timed examples](src/design/film-guide.mjs) and [Remotion project](films/README.md) |
 | Identity and motion | [Artwork placement](src/identity.mjs), [kite illustration](public/kite.webp) and [motion](public/kite-motion.js) |
 | Type, layout and feedback | [Shared styles](public/style.css) and [guide styles](public/guide.css) |
-| Checks | [Tests](src/design.test.mjs) |
+| Checks | [Guide](src/design.test.mjs), [component reference](src/reference.test.mjs) and [site checks](src/check.mjs) |
 
 ## Principles
 

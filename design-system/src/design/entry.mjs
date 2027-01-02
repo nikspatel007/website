@@ -56,6 +56,12 @@ export function entry({slug,title,body,mark,href,permalink,first,film},{collecti
   return {html,markdown:linked?null:'# '+title+'\n\n'+fullText({body,film})+'\n'}
 }
 
+// A single interactive row can also sit under an existing page heading.
+export function readingExample(item,options){
+  const {html}=entry(item,options)
+  return '<div class="reading-list"><div class="collection">'+html+'</div></div>'+fallback()
+}
+
 // Compare one variable. The index, destinations, reading measure and actions stay fixed.
 function picker(layout){
   return '<fieldset class="mark-study"><legend>Where should the drawing go?</legend>'+
