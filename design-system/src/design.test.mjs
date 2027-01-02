@@ -1271,22 +1271,27 @@ test('Signed films keep the name off the closing artwork and have a direct text 
 })
 
 
-test('The three reader studies are proposals with the published art and ending',()=>{
+test('The destination selects one preview while the close-up and ending stay under review',()=>{
   const html=read('design/reader/index.html'),md=read('design/reader/index.md')
   const original=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8').trim()
   const ending=original.split('\n\n').at(-1)
   for(const page of [html,md]){
-    for(const text of ['Under review','The blue loop','Three clicks','What counts',ending])assert.ok(page.includes(text),text)
+    for(const text of ['review','The blue loop','Three clicks','Pilot',ending])assert.ok(page.includes(text),text)
     for(const key of ['link','detail','ending'])assert.ok(page.includes('#'+key))
   }
   assert.match(html,/name="robots" content="noindex,nofollow"/)
-  assert.equal(html.match(/class="pair"/g).length,3)
-  for(const key of ['lumen','agents','flying'])assert.ok(html.includes(icon(key)))
+  assert.match(html,/01 · Approved/)
+  assert.equal(html.match(/Under review/g).length,2)
+  assert.doesNotMatch(html+md,/A · The original|B · The mark|name="example"/)
+  assert.match(read('design/index.md'),/\*\*Link previews\.\*\* Show what the link opens/)
+  for(const file of ['pilot.png','three-clicks.jpg','blue-loop.png']){
+    for(const page of [html,md])assert.ok(page.includes('/previews/'+file))
+    assert.deepEqual(readFileSync('dist/previews/'+file),readFileSync('../content/previews/'+file))
+  }
   assert.match(html,/href="\/lumen-strawberry.png"/)
   assert.match(html,/class="optical"/)
   assert.ok(read('reader.css').includes('prefers-reduced-motion:no-preference'))
-  assert.deepEqual(readFileSync('dist/studies/night.webp'),readFileSync('../public/films/three-clicks.webp'))
-  assert.ok(read('design/index.md').includes('](/design/reader/)'))
+  assert.ok(read('design/index.md').includes('](/design/reader/#link)'))
   assert.doesNotMatch(html+md,/nik-signature|<video|autoplay|<script|<form/)
   assert.doesNotMatch(md,/<svg|<input|<div/)
 })

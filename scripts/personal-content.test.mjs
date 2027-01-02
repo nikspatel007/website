@@ -154,7 +154,7 @@ test('signed homepage, four destinations, entry links and discovery ship without
     assert.doesNotMatch(read('index.md'), /My roots|Ahmedabad|<svg/)
     const links = [...home.matchAll(/<a href="(.*?)"><svg[^>]+>.*?<\/svg><span>([^<]+)<\/span><\/a>/g)]
     assert.deepEqual(links.slice(0,4).map(m=>m.slice(1)), [['/writing/','Blog'],['/lens/','Lens'],['/pursuits/','Pursuits'],['/contact/','Contact']])
-    assert.equal(catalog.sections.length,6)
+    assert.equal(catalog.sections.length,8)
     for (const section of catalog.sections) {
       const route = new URL(section.url).pathname
       assert.ok(read(route+'index.html').includes('rel="canonical" href="'+section.url+'"'))
@@ -171,8 +171,10 @@ test('signed homepage, four destinations, entry links and discovery ship without
       const entry = read('pursuits/'+slug+'.md')
       assert.ok(entry.startsWith('# '+title+'\n\n'))
       assert.ok(pursuits.includes('class="icon drawing icon-'+slug+'"'))
-      assert.ok(pursuits.includes('id="'+slug+'">'+title+'</h2>'))
-      assert.ok(pursuits.includes(ORIGIN+'/pursuits/#'+slug))
+      const destination=slug==='flying'?'/pursuits/flying/':'/pursuits/#'+slug
+      const label=slug==='flying'?'<a href="'+destination+'">'+title+'</a>':title
+      assert.ok(pursuits.includes('id="'+slug+'">'+label+'</h2>'))
+      assert.ok(pursuits.includes(ORIGIN+destination))
       assert.ok(read('pursuits/index.md').includes('#'+entry.trim()))
       assert.ok(read('llms-full.txt').includes('#'+entry.trim()))
       assert.ok(read('index.md').includes(keyword))
@@ -233,8 +235,11 @@ test('Pilot keeps the flying address and offers Three clicks on request', () => 
     const pilot = page.split('aria-labelledby="flying">')[1].split('</section>')[0]
     const caption = JSON.parse(readFileSync(join(root,'content/films.json'),'utf8')).flying
     const media = ORIGIN + caption.href
-    assert.match(pilot, /id="flying">Pilot<\/h2>/)
-    assert.match(pilot, /href="\/pursuits\/#flying"/)
+    assert.ok(pilot.includes('id="flying"><a href="/pursuits/flying/">Pilot</a></h2>'))
+    assert.ok(pilot.includes('data-action="share" href="/pursuits/flying/"'))
+    assert.ok(pilot.includes('data-action="copy" href="/pursuits/flying.md"'))
+    assert.ok(pilot.includes('data-action="share" href="/pursuits/flying/three-clicks/"'))
+    assert.ok(pilot.includes('data-action="copy" href="/pursuits/flying/three-clicks/index.md"'))
     assert.match(pilot, /class="film-preview" data-context="collection" href="\/films\/three-clicks.mp4"/)
     assert.ok(pilot.includes('src="'+caption.poster+'"'))
     assert.ok(pilot.includes('Illustrated film · 21.5 s'))
@@ -255,4 +260,72 @@ test('Pilot keeps the flying address and offers Three clicks on request', () => 
       assert.doesNotMatch(read(file), /film\.(?:css|js)|three-clicks\.mp4/)
     }
   } finally { rmSync(outDir,{recursive:true,force:true}) }
+})
+
+test('Share resolves to the pursuit, film or essay with its own static preview', () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'nik-destinations-'))
+  const read = file => readFileSync(join(outDir,file),'utf8')
+  try {
+    buildPersonal({outDir})
+    const topic = '/pursuits/flying/'
+    const story = topic+'three-clicks/'
+    const essay = '/writing/2026-12-06-the-blue-loop/'
+    for (const [route,title,asset,alt] of [
+      [topic,'Pilot','pilot.png','propeller'],
+      [story,'Three clicks','three-clicks.jpg','night'],
+      [essay,'The blue loop','blue-loop.png','strawberry'],
+    ]) {
+      const html = read(route+'index.html')
+      const img = '/previews/'+asset
+      const url = ORIGIN+route
+      const index = read(route===essay?'writing/index.html':'pursuits/index.html')
+      assert.ok(index.includes('data-action="share" href="'+route+'" aria-label="Link · '+title+'"'))
+      assert.equal(html.split('property="og:image"').length-1,1)
+      assert.ok(html.includes('rel="canonical" href="'+url+'"'))
+      assert.ok(html.includes('property="og:url" content="'+url+'"'))
+      assert.ok(html.includes('property="og:title" content="'+title+' · Nik Patel"'))
+      const schema = JSON.parse(html.match(/ld\+json" data-np-meta>(.*?)<\/script>/)[1])
+      assert.equal(schema.image.contentUrl,ORIGIN+img)
+      assert.ok(schema.image.description.includes(alt))
+      for (const tag of ['property="og:image','name="twitter:image']) {
+        assert.ok(html.includes(tag+'" content="'+ORIGIN+img+'"'))
+        assert.ok(html.includes(tag+':alt" content="'+schema.image.description+'"'))
+      }
+      assert.match(html, /name="twitter:card" content="summary_large_image"/)
+      assert.deepEqual(readFileSync(join(outDir,img)),readFileSync(join(root,'content',img)))
+    }
+    assert.ok(read(topic+'index.html').includes('data-context="collection" href="'+story+'"'))
+    assert.ok(read(story+'index.html').includes('data-context="story" href="/films/three-clicks.mp4"'))
+    assert.ok(read(story+'index.html').includes('href="'+topic+'">Pilot</a>'))
+    assert.ok(read(story+'index.md').startsWith('# Three clicks\n'))
+    assert.ok(read(topic+'index.md').includes(']('+ORIGIN+story+')'))
+    assert.equal(read('llms-full.txt').split('My instructor and I timed our night flight').length-1,1)
+    assert.doesNotMatch(read('pursuits/index.html'),/property="og:image"/)
+    assert.doesNotMatch(read(story+'index.html').split('<script type="application/ld+json"')[0],/runway|taxiway/)
+  } finally {rmSync(outDir,{recursive:true,force:true})}
+})
+
+test('Unpublishing a story removes its preview without losing the collection or player', () => {
+  const tmp=mkdtempSync(join(tmpdir(),'nik-previews-'))
+  const contentDir=join(tmp,'content'),outDir=join(tmp,'out')
+  try {
+    cpSync(join(root,'content'),contentDir,{recursive:true})
+    writeFileSync(join(contentDir,'previews/unlisted.png'),'unused')
+    buildPersonal({contentDir,outDir})
+    assert.ok(!existsSync(join(outDir,'previews/unlisted.png')))
+    const source=join(contentDir,'films.json')
+    const films=JSON.parse(readFileSync(source,'utf8'))
+    delete films.flying.story
+    writeFileSync(source,JSON.stringify(films))
+    buildPersonal({contentDir,outDir})
+    assert.ok(!existsSync(join(outDir,'pursuits/flying/')))
+    assert.ok(!existsSync(join(outDir,'previews/three-clicks.jpg')))
+    assert.ok(!existsSync(join(outDir,'previews/pilot.png')))
+    const page=readFileSync(join(outDir,'pursuits/index.html'),'utf8')
+    assert.ok(page.includes('data-action="share" href="/pursuits/#flying"'))
+    assert.ok(page.includes('href="/films/three-clicks.mp4"'))
+    const config=join(contentDir,'previews.json')
+    writeFileSync(config,JSON.stringify({'/pursuits/':{src:'/previews/../private.png',alt:'Example'}}))
+    assert.throws(()=>buildPersonal({contentDir,outDir}),/Check the link preview/)
+  } finally {rmSync(tmp,{recursive:true,force:true})}
 })

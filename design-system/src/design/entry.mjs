@@ -25,11 +25,11 @@ export function heading(title,{mark,slug,href,tools=''}={}){
     (mark?icon(mark):'')+'<'+level+(slug?' id="'+slug+'"':'')+'>'+label+'</'+level+'>'+tools+'</div>'
 }
 
-function actions(title,link,file){
+export function actions(title,link,file){
   // Each link works by itself. Enhancement replaces them with native buttons.
   const action=(type,label,href)=>'<a data-action="'+type+'" href="'+attr(href)+'" aria-label="'+label+' · '+attr(title)+'">'+
     icon(type)+(type==='copy'?icon('check'):'')+'<span aria-hidden="true">'+label+'</span></a>'
-  return '<div class="entry-tools" role="group" aria-label="Actions for '+attr(title)+'">'+
+  return '<div class="entry-tools" data-title="'+attr(title)+'" role="group" aria-label="Actions for '+attr(title)+'">'+
     action('share','Link',link)+action('copy','Markdown',file)+'<span class="entry-status" role="status"></span></div>'
 }
 
@@ -42,14 +42,14 @@ function fallback(){
     '<div><button type="button">Copy link</button><a>Email</a></div></dialog>'
 }
 
-export function entry({slug,title,body,mark,href,first,film},{collection=reviewRoute,files=collection,showMark=true}={}){
+export function entry({slug,title,body,mark,href,permalink,first,film},{collection=reviewRoute,files=collection,showMark=true}={}){
   if(typeof slug!=='string'||!slug)throw Error('Missing entry slug')
   checkDirectory(collection)
   checkDirectory(files)
   const linked=Boolean(href)
-  const link=href||collection+'#'+slug
+  const link=href||permalink||collection+'#'+slug
   const file=linked?href+'index.md':files+slug+'.md'
-  const head=heading(title,{slug,href,mark:showMark?mark:undefined,tools:actions(title,link,file)})
+  const head=heading(title,{slug,href:href||permalink,mark:showMark?mark:undefined,tools:actions(title,link,file)})
   const prose=linked?(first?'<p>'+htmlText(first)+'</p>':''):renderWriting(body)
   const tag=linked?'li':'section'
   const html='<'+tag+' class="single-entry" aria-labelledby="'+slug+'">'+head+prose+(film?.html??'')+'</'+tag+'>'

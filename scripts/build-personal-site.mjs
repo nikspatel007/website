@@ -2,8 +2,9 @@ import { artwork, signoff } from '../design-system/src/identity.mjs'
 import { contactMarkdown } from '../design-system/src/design/profile.mjs'
 import { contactComponent, contactTextLabel } from '../design-system/src/design/contact.mjs'
 import { destinationLinks } from '../design-system/src/design/navigation.mjs'
-import { readingList } from '../design-system/src/design/entry.mjs'
-import { collectionFilm } from '../design-system/src/design/film-preview.mjs'
+import { actions, readingList } from '../design-system/src/design/entry.mjs'
+import { linkPreviews } from './previews.mjs'
+import { collectionFilm, filmPreview } from '../design-system/src/design/film-preview.mjs'
 import { photoGallery } from '../design-system/src/design/photography.mjs'
 import { studyRenderer } from '../design-system/src/design/study.mjs'
 import { strawberryStudy } from '../design-system/src/design/strawberry.mjs'
@@ -151,13 +152,16 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
   if (markup.includes('class="reading-list"')) { styles.push('entry'); scripts.push('entry') }
   if (markup.includes('class="film-preview"')) { styles.push('film'); scripts.push('film') }
   if (markup.includes('class="study"')) { styles.push('study'); scripts.push('study') }
-  const cover = schema['@type'] === 'ImageGallery' ? schema.image[0] : null
-  if (cover) { styles.push('photography'); scripts.push('photography') }
+  const gallery = schema['@type'] === 'ImageGallery'
+  const cover = gallery ? schema.image[0] : schema.image
+  if (gallery) { styles.push('photography'); scripts.push('photography') }
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     '<title>' + H(title) + '</title><meta name="description" content="' + H(description) + '" data-np-meta>' +
     '<link rel="canonical" href="' + H(canonical) + '" data-np-meta><meta name="theme-color" content="#ffffff">' +
     '<meta property="og:title" content="' + H(title) + '" data-np-meta><meta property="og:description" content="' + H(description) + '" data-np-meta><meta property="og:type" content="' + H(kind) + '" data-np-meta><meta property="og:url" content="' + H(canonical) + '" data-np-meta>' +
-    (cover ? '<meta property="og:image" content="' + H(cover.contentUrl) + '" data-np-meta><meta property="og:image:alt" content="' + H(cover.description) + '" data-np-meta>' : '') +
+    (cover ? '<meta property="og:image" content="' + H(cover.contentUrl) + '" data-np-meta><meta property="og:image:alt" content="' + H(cover.description) + '" data-np-meta>' +
+      '<meta property="og:image:width" content="' + cover.width + '" data-np-meta><meta property="og:image:height" content="' + cover.height + '" data-np-meta>' +
+      '<meta name="twitter:image" content="' + H(cover.contentUrl) + '" data-np-meta><meta name="twitter:image:alt" content="' + H(cover.description) + '" data-np-meta>' : '') +
     '<meta name="twitter:card" content="' + (cover ? 'summary_large_image' : 'summary') + '" data-np-meta><link rel="alternate" type="text/markdown" href="' + H(ORIGIN + markdownPath) + '" data-np-meta>' +
     '<link rel="alternate" type="application/rss+xml" title="Nik Patel — Writing" href="' + ORIGIN + '/feed.xml" data-np-meta>' +
     '<script type="application/ld+json" data-np-meta>' + J(schema) + '</script>' +
@@ -167,9 +171,11 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
     scripts.map(file => '<script type="module" src="/' + file + '.js"></script>').join('') + '</body></html>\n'
 }
 
-function readingPage({ body, route, dialog = '', article = false }) {
+function readingPage({ body, route, dialog = '', article = false, back }) {
   const gallery = route === '/photography/'
-  const parent = article ? '<a href="/writing/">Blog</a>' : route === '/work/' || gallery ? '<a href="/pursuits/">Pursuits</a>' : ''
+  if (article) back = {route:'/writing/',title:'Blog'}
+  if (route === '/work/' || gallery) back = {route:'/pursuits/',title:'Pursuits'}
+  const parent = back ? '<a href="' + H(back.route) + '">' + H(back.title) + '</a>' : ''
   return '<main class="reading' + (gallery ? ' photography' : '') + '"><header><a class="return" href="/">Nik Patel</a>' + parent + '</header>' +
     '<article>' + body + (article ? signoff : '') + '</article>' +
     '<footer><a class="copy" href="' + route + 'index.md" aria-live="polite">' + (route === '/contact/' ? contactTextLabel : 'Markdown') + '</a>' +
@@ -205,18 +211,24 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
   write(join(outDir,'index.html'),homePage)
   write(join(outDir,'index.md'),homeMd)
   const sections = []
-  function publish({ route, title, description, body, md, type = 'WebPage', data = {} }) {
+  const collected = new Set()
+  const previewFor = linkPreviews(contentDir,outDir)
+  function publish({ route, title, description, body, md, type = 'WebPage', data = {}, back }) {
     const canonical = ORIGIN + route
     const article = type === 'BlogPosting'
-    const markup = readingPage({body,route,dialog:route === '/contact/' ? '' : dialog,article})
+    const markup = readingPage({body,route,dialog:route === '/contact/' ? '' : dialog,article,back})
     const schema = {'@context':'https://schema.org','@type':type,name:title,url:canonical,author:person,...data}
+    const preview = type === 'ImageGallery' ? null : previewFor(route)
+    if (preview) {
+      schema.image = {'@type':'ImageObject',contentUrl:ORIGIN+preview.src,description:preview.alt,width:1200,height:630}
+    }
     const markupPage = page({title:title + ' · ' + NAME,description,canonical,markdownPath:route + 'index.md',markup,schema,kind:article?'article':'website'})
     write(join(outDir,route,'index.html'),markupPage)
     write(join(outDir,route,'index.md'),md.trim() + '\n')
     if (!article) sections.push({title, url:canonical, markdown:canonical + 'index.md',description})
   }
   // Own only generated directories. Unpublishing must remove each stale Markdown file too.
-  for (const dir of ['writing','pursuits','lens','photography']) rmSync(join(outDir, dir), {recursive:true,force:true})
+  for (const dir of ['writing','pursuits','lens','photography','previews']) rmSync(join(outDir, dir), {recursive:true,force:true})
   const itemList = items => ({'@type':'ItemList',itemListElement:items.map((item,i) =>
     ({'@type':'ListItem',position:i+1,url:item.url,name:item.title}))})
   const writingUrl = ORIGIN + '/writing/'
@@ -241,22 +253,46 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
     const route = '/' + folder + '/'
     const video = []
     const entries = entriesFrom(folder,contentDir).map(item => {
-      renderMarkdown(item.body,{maxH1:0})
+      const lead = renderMarkdown(item.body,{maxH1:0})
       const entry = {...item,mark:subject(folder,item.slug)}
       const film = folder === 'pursuits' && Object.hasOwn(films,item.slug) && films[item.slug]
       if (film) {
-        entry.film = collectionFilm(film,ORIGIN)
         for (const path of [film.href,film.poster]) {
           if (!existsSync(join(ROOT,'public',path))) throw Error('Missing film asset '+path)
         }
-        video.push({'@type':'VideoObject',name:film.title,description:film.description,author:person,
-          contentUrl:ORIGIN+film.href,thumbnailUrl:ORIGIN+film.poster,duration:'PT'+film.seconds+'S'})
+        const clip = {'@type':'VideoObject',name:film.title,description:film.description,author:person,
+          contentUrl:ORIGIN+film.href,thumbnailUrl:ORIGIN+film.poster,duration:'PT'+film.seconds+'S'}
+        video.push(clip)
+        if (!film.story) {
+          entry.film = collectionFilm(film,ORIGIN)
+          return entry
+        }
+        if (typeof film.story !== 'string' || !slugPattern.test(film.story)) throw Error('Invalid film story slug')
+        // Keep the existing collection anchor, compact player and portable transcript.
+        // A separate document for each subject lets a link unfurl without JavaScript.
+        const topic = route + item.slug + '/'
+        const story = topic + film.story + '/'
+        entry.permalink = topic
+        clip.url = ORIGIN + story
+        entry.film = collectionFilm(film,ORIGIN,{tools:actions(film.title,story,story+'index.md')})
+        const link = '['+MD(film.title)+']('+clip.url+')'
+        // The collection already carries the lead-in and the complete transcript.
+        collected.add(ORIGIN+topic)
+        collected.add(clip.url)
+        publish({route:topic,title:item.title,description:film.topicDescription || firstLine(item.body),type:'CollectionPage',
+          body:'<h1>'+H(item.title)+'</h1>'+lead+filmPreview({...film,href:story},'collection'),
+          md:item.md+'\n\n'+link,data:{mainEntity:itemList([{title:film.title,url:clip.url}])},back:{route,title}})
+        const full = collectionFilm(film,ORIGIN,{context:'story'})
+        publish({route:story,title:film.title,description:firstLine(item.body),
+          body:'<h1>'+H(film.title)+'</h1>'+lead+full.html,
+          md:'# '+MD(film.title)+'\n\n'+item.body+'\n\n'+full.md,
+          data:{mainEntity:clip},back:{route:topic,title:item.title}})
       }
       return entry
     })
     const result = readingList({title,items:entries,collection:route,outDir})
     publish({route,title,description,md:result.md,body:result.html,type:'CollectionPage',
-      data:{...(video.length ? {video} : {}),mainEntity:itemList(entries.map(item => ({title:item.title,url:ORIGIN + route + '#' + item.slug})))}})
+      data:{...(video.length ? {video} : {}),mainEntity:itemList(entries.map(item => ({title:item.title,url:ORIGIN + (item.permalink || route + '#' + item.slug)})))}})
   }
   const studies = JSON.parse(readFileSync(join(contentDir,'photography.json'),'utf8'))
   const gallery = photoGallery(studies)
@@ -289,7 +325,7 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
     '\n\n## Optional\n\n- [Full Markdown collection](' + ORIGIN + '/llms-full.txt): profile and locally published articles. Cite original canonical pages rather than this collection.\n'
   const readingIndex = sections.filter(s => s.url !== writingUrl).map(s => '- [' + s.title + '](' + s.markdown + '): ' + s.description).join('\n')
   write(join(outDir, 'llms.txt'), llms.replace('## Published articles','## More from Nik\n\n' + readingIndex + '\n\n## Published articles'))
-  write(join(outDir, 'llms-full.txt'), homeMd + '\n' + sections.filter(s => s.url !== writingUrl).map(s => readFileSync(join(outDir,new URL(s.markdown).pathname),'utf8')).join('\n') + '\n' + posts.map(p => '---\n\nCanonical: ' + p.canonical + '\n\n' + p.markdown).join('\n'))
+  write(join(outDir, 'llms-full.txt'), homeMd + '\n' + sections.filter(s => s.url !== writingUrl && !collected.has(s.url)).map(s => readFileSync(join(outDir,new URL(s.markdown).pathname),'utf8')).join('\n') + '\n' + posts.map(p => '---\n\nCanonical: ' + p.canonical + '\n\n' + p.markdown).join('\n'))
   const paths = [{ url: PROFILE_URL }, ...sections.map(s => ({ url: s.url })), ...posts.map(p => ({ url: p.canonical, updated: p.updated }))]
   write(join(outDir, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + paths.map(p => '<url><loc>' + H(p.url) + '</loc>' + (p.updated ? '<lastmod>' + p.updated + '</lastmod>' : '') + '</url>').join('') + '</urlset>\n')
   const items = posts.map(p => '<item><title>' + H(p.title) + '</title><link>' + H(p.canonical) + '</link><guid isPermaLink="true">' + H(p.canonical) + '</guid><description>' + H(p.description) + '</description><pubDate>' + new Date(p.date + 'T00:00:00Z').toUTCString() + '</pubDate><dc:creator>' + NAME + '</dc:creator>' + p.tags.map(t => '<category>' + H(t) + '</category>').join('') + '</item>')

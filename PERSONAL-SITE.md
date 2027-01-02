@@ -12,6 +12,15 @@
 
 Write the lead-in in the existing pursuit’s Markdown file. Put only its approved web MP4 and poster in `public/films/`. Add one record in `content/films.json` under the stable pursuit slug. See `flying` for the Pilot entry. Keep a brief description of the picture and sound for readers who choose “Read the film”. The site generates the cover, video metadata, direct link and portable text from that record. Keep the project, source media and audio masters private.
 
+## Link previews
+
+Match the image to the page a reader shares. Set a stable `story` slug in a film record to give the pursuit and the film separate pages. For example, Pilot uses `/pursuits/flying/` and Three clicks uses `/pursuits/flying/three-clicks/`. Preserve the collection anchor and its Markdown file. Ordinary entries keep their existing links.
+
+Add an approved 1200 × 630 PNG or JPEG in `content/previews/`. In `content/previews.json` key the image path and its description by the exact page path, including the trailing slash. Only mapped images for published pages are copied. Keep Photography’s first frame as its default. Leave a story without suitable art text-only until its image is ready.
+
+- Pilot uses the existing 420 px flying SVG centered on white. Three clicks uses a wide crop of the poster before the lights appear. The blue loop uses the right-hand sketch from the original plate without the caption. Re-export the relevant preview when its source changes.
+- Check the title and image at thumbnail size. Test both Share actions and the copy fallback. Fetch the shared page without JavaScript and verify its canonical URL, social image, alt text and actual image response. The receiving app controls the final crop and cache.
+
 ## Publish photographs
 
 [Pursuits](content/pursuits/photography.md) links to [Photography](https://nik-patel.com/photography/). The gallery uses the order in `content/photography.json`. Group related frames deliberately. Set `collection` to true for independent pictures. Keep the subject, alt text and original aspect ratio of each frame. Use a short `note` for the story and an optional `technique` for verified details. The gallery, Markdown and discovery metadata come from this single list.

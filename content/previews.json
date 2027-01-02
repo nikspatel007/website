@@ -1,0 +1,14 @@
+{
+  "/pursuits/flying/": {
+    "src": "/previews/pilot.png",
+    "alt": "An ink drawing of a small plane with a red propeller."
+  },
+  "/pursuits/flying/three-clicks/": {
+    "src": "/previews/three-clicks.jpg",
+    "alt": "A small plane banks above scattered lights on a dark night."
+  },
+  "/writing/2026-12-06-the-blue-loop/": {
+    "src": "/previews/blue-loop.png",
+    "alt": "Lumen’s sixth sketch of a strawberry with a blue loop above the leaves."
+  }
+}
