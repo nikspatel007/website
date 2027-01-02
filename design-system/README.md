@@ -20,6 +20,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 | [Lens](#lens) | Let the wording reflect how sure Nik is. | B · Conviction and C · Reflection approved |
 | [Pursuits](#pursuits) | Ask what brings Nik back and who shares the experience. | Garba approved · B, personal and reflective. Review each entry separately. |
+| [Reader studies](#reader-studies) | A shared link, a closer look and the next step after an essay | Proposals for review |
 | [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
 
 ## Run the guide
@@ -452,6 +453,25 @@ Start the next paragraph when the focus changes. In Work the explanation gives w
 Nik chose [ending C for The blue loop](content/design.md#callback-endings). He named the story after the detail the second AI never mentioned. That choice shows what he valued in Lumen’s drawing.
 
 Start by asking what mattered to Nik. If a detail from the opening now answers that question, bring it back and stop there. Keep the claim as narrow as the evidence. The description tells us what the second AI mentioned. Whether it could recognize the loop is an open question.
+
+## Reader studies
+
+[From a shared link to the last line](http://127.0.0.1:4174/design/reader/) follows a reader into and out of *The blue loop*. These are proposals. The site keeps the current comparison and signed ending. The guide stays unsigned.
+
+| Decision | A | B | Suggested starting point |
+| --- | --- | --- | --- |
+| Shared image | Original work | Its ink drawing | A for a picture with a story. Use B when there is no suitable image. |
+| Close-up | Let the reader study the still | Offer a closer view on request | A when the discovery is the point. B for details that are difficult to read at phone size. |
+| After the signature | Finish with the reading tools | Add one destination | B when the destination offers something new, such as Lumen’s latest painting. Otherwise choose A. |
+
+Each social app can display a shared link differently. Keep a subject clear at thumbnail size. Use an approved public image and provide a useful text description. A fragment such as `#flying` identifies a place on a page. It shares that page’s link metadata. Only promise an individual preview for a page with its own address and metadata.
+
+### Release checks
+
+1. Verify the source, credit, original images and names against the approved material. Keep remaining proposals in the guide. Run the checks in [PERSONAL-SITE.md](../PERSONAL-SITE.md#maintenance-and-deployment).
+2. Read the result on a narrow phone and a wide screen. Check keyboard focus, touch targets, wrapping, reduced motion and the no-script path. Cancel Share. Deny clipboard access and follow the manual alternative.
+3. Open each article, compare its HTML and portable Markdown, then verify the discovery files. Read a real link from outside the site. Check both the public response and the rendered page for host changes to email links or static files.
+4. After an authorized release, verify the public homepage, destinations, deep links, assets and legal pages. Include any failure or unfinished choice in the handoff.
 
 ## Publishing and maintenance
 

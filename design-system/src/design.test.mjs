@@ -290,7 +290,7 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reading/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reader/index.html','design/reading/index.html'])
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path
@@ -1268,4 +1268,25 @@ test('Signed films keep the name off the closing artwork and have a direct text 
   for(const change of [{href:'//host/movie.mp4'},{href:'/films/../bad.mp4'},{href:'/films/movie.exe'},{description:''}]){
     assert.throws(()=>collectionFilm({...film,...change},'https://nik-patel.com'))
   }
+})
+
+
+test('The three reader studies are proposals with the published art and ending',()=>{
+  const html=read('design/reader/index.html'),md=read('design/reader/index.md')
+  const original=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8').trim()
+  const ending=original.split('\n\n').at(-1)
+  for(const page of [html,md]){
+    for(const text of ['Under review','The blue loop','Three clicks','What counts',ending])assert.ok(page.includes(text),text)
+    for(const key of ['link','detail','ending'])assert.ok(page.includes('#'+key))
+  }
+  assert.match(html,/name="robots" content="noindex,nofollow"/)
+  assert.equal(html.match(/class="pair"/g).length,3)
+  for(const key of ['lumen','agents','flying'])assert.ok(html.includes(icon(key)))
+  assert.match(html,/href="\/lumen-strawberry.png"/)
+  assert.match(html,/class="optical"/)
+  assert.ok(read('reader.css').includes('prefers-reduced-motion:no-preference'))
+  assert.deepEqual(readFileSync('dist/studies/night.webp'),readFileSync('../public/films/three-clicks.webp'))
+  assert.ok(read('design/index.md').includes('](/design/reader/)'))
+  assert.doesNotMatch(html+md,/nik-signature|<video|autoplay|<script|<form/)
+  assert.doesNotMatch(md,/<svg|<input|<div/)
 })

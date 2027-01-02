@@ -1,3 +1,4 @@
+import {writeReaderStudy} from './design/reader.mjs'
 import {motionStudy} from './design/motion.mjs'
 import {writeDecisionStudy} from './design/decision.mjs'
 import {contactMarkdown} from './design/profile.mjs'
@@ -22,9 +23,10 @@ const system=guide(read('content/design.md'),{details,nav,navMarkdown,decisions}
 
 rmSync('dist',{recursive:true,force:true})
 writeAssets()
+writeReaderStudy()
 writeDecisionStudy()
 for (const file of ['decision.css','decision.js']) copyFileSync('public/'+file,'dist/'+file)
-for (const asset of ['film.css','motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['reader.css','film.css','motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
 copyFileSync('../public/lumen-strawberry.png','dist/lumen-strawberry.png')

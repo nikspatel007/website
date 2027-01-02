@@ -109,6 +109,8 @@ Copying the email address shows a check and announces “Email address copied”
 
 [Compare three heading layouts](/design/reading/)
 
+[From a shared link to the last line](/design/reader/) is a working study of preview images, a reader-controlled close-up and a single link after an essay. These three choices are under review.
+
 Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. Keep section titles in type. Pair an entry with its subject drawing when one fits. Leave a clear left edge for the text.
 
 ### Blog
