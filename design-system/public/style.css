@@ -79,7 +79,7 @@ dialog:not([open]){display:none}
 .reading article .byline{font-size:1rem;line-height:1.55;color:var(--muted);margin:-.75rem 0 1.65rem}
 .reading article :is(pre,table){display:block;overflow-x:auto;max-width:100%;font-size:1rem}
 .reading article :is(th,td){text-align:left;padding:.4rem 1rem .4rem 0;border-bottom:1px solid var(--rule)}
-.reading article :is(pre,code){background:#f5f5f5}
+.reading article :is(pre,code){background:var(--code-paper)}
 .reading article pre{padding:.9rem}
 .reading article :is(ol,ul):not(.essay-list,.contact-details ul){padding-inline-start:1.3rem}
 .reading article :is(ol,ul):not(.essay-list,.contact-details ul)>li{list-style:revert}
@@ -127,3 +127,13 @@ a:active,.portrait button:active,.contact-details button:active,.contact-sheet f
 .icon.drawing{width:var(--drawing-size);height:var(--drawing-size)}
 .icon.service{width:1.75rem;height:1.75rem}
 @media(forced-colors:active){.icon [data-detail]{color:inherit}}
+
+/* Long labels and large text must not push the page wider than its viewport. */
+.reading{overflow-wrap:anywhere}
+.reading header{flex-wrap:wrap;gap:.3rem var(--control-gap)}
+.reading :is(h1,h2,h3){hyphens:auto}
+.guide-page .reading{container-type:inline-size}
+@container (max-width:12rem){
+  .guide-page .reading h1{font-size:clamp(1.6rem,19cqi,2rem);letter-spacing:-.045em}
+  .guide-page .reading header{flex-direction:column;align-items:start}
+}

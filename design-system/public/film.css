@@ -37,3 +37,11 @@
   .film-preview,.film-label{gap:.6rem}
   .reading .collection .film-preview img{width:4.5rem}
 }
+
+.story-list{margin-block:var(--entry-gap)}
+.story-list>*+*{border-top:1px solid var(--rule)}
+.reading .story-list .film-preview{margin:0;padding-block:var(--paragraph-gap);overflow-wrap:anywhere}
+.story-list .film-label{min-width:0}
+.story-list .film-preview img{max-width:28%}
+.story-link{display:flex;min-height:var(--target);align-items:center;font:470 1rem/1.5 var(--sans)}
+.story-list .story-link{padding-block:var(--paragraph-gap);font:480 var(--entry-title)/1.3 var(--serif)}

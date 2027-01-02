@@ -4,17 +4,19 @@ import { contactComponent, contactTextLabel } from '../design-system/src/design/
 import { destinationLinks } from '../design-system/src/design/navigation.mjs'
 import { actions, pageActions, readingList } from '../design-system/src/design/entry.mjs'
 import { linkPreviews } from './previews.mjs'
-import { collectionFilm, filmPreview } from '../design-system/src/design/film-preview.mjs'
+import { pageSize } from '../design-system/src/design/discovery.mjs'
+import { storyList } from '../design-system/src/design/stories.mjs'
+import { filmsFor } from './pursuit-films.mjs'
+import { collectionFilm } from '../design-system/src/design/film-preview.mjs'
 import { photoGallery } from '../design-system/src/design/photography.mjs'
-import { studyRenderer } from '../design-system/src/design/study.mjs'
-import { strawberryStudy } from '../design-system/src/design/strawberry.mjs'
+import { renderMarkdown, safeHref } from '../design-system/src/design/prose.mjs'
+export { renderMarkdown }
 import { tokenCSS } from '../design-system/src/design/tokens.mjs'
 import { firstLine } from '../design-system/src/writing.mjs'
 import { entriesFrom, subject } from './collections.mjs'
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync, rmSync, copyFileSync } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Marked } from 'marked'
 import { parseDocument } from 'yaml'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -36,37 +38,6 @@ const dateValue = (value, field) => {
   const s = cleanLine(value, field)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(s)) || new Date(s).toISOString().slice(0, 10) !== s) throw new Error('Invalid ' + field + ': ' + s)
   return s
-}
-function safeHref(href) {
-  if (typeof href !== 'string' || /[\s\\\u0000-\u001f]/.test(href)) return false
-  if (/^https:\/\//i.test(href)) {
-    try { const u = new URL(href); return u.protocol === 'https:' && Boolean(u.hostname) && !u.username && !u.password } catch { return false }
-  }
-  return /^\/(?!\/)/.test(href) || /^#[\w-]+$/.test(href) || /^mailto:[^@/?#]+@[^@/?#]+$/i.test(href)
-}
-export function renderMarkdown(markdown, { maxH1 = 1 } = {}) {
-  const usedIds = new Set()
-  let h1 = 0
-  const marked = new Marked({
-    gfm: true,
-    walkTokens(token) {
-      if (token.type === 'html') throw new Error('Raw HTML is not allowed in repository Markdown')
-      if (token.type === 'heading' && token.depth === 1 && ++h1 > maxH1) throw new Error('Unexpected H1 heading')
-      if (['link', 'image'].includes(token.type) && !safeHref(token.href)) throw new Error('Unsafe or unsupported Markdown URL: ' + token.href)
-    },
-    renderer: {
-      paragraph: studyRenderer({imageExample:strawberryStudy}).paragraph,
-      heading({ tokens, depth, text }) {
-        const base = text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
-        let id = base
-        let suffix = 2
-        while (usedIds.has(id)) id = base + '-' + suffix++
-        usedIds.add(id)
-        return '<h' + depth + ' id="' + H(id) + '">' + this.parser.parseInline(tokens) + '</h' + depth + '>\n'
-      },
-    },
-  })
-  return marked.parse(markdown)
 }
 export function parsePost(filename, raw) {
   const slug = filename.replace(/\.md$/, '')
@@ -121,7 +92,7 @@ function articleList(posts, archive, limit = posts.length) {
 function publishAssets(outDir) {
   const source = join(ROOT, 'design-system/public')
   for (const name of ['kite.webp','style.css','entry.css','navigation.css','study.css',
-    'film.css','film.js','copy.js','contact.js','entry.js','study.js','kite-motion.js','photography.css','photography.js']) {
+    'film.css','film.js','discovery.js','discovery.css','prose.js','prose.css','copy.js','contact.js','entry.js','study.js','kite-motion.js','photography.css','photography.js']) {
     copyFileSync(join(source, name), join(outDir, name))
   }
   const credits = [readFileSync(join(source, 'credits.txt'), 'utf8')]
@@ -151,6 +122,9 @@ function page({ title, description, canonical, markdownPath, markup, schema, leg
   else if (markup.includes('class="copy"')) scripts.push('copy')
   if (markup.includes('class="reading-list"') || markup.includes('class="page-actions"')) { styles.push('entry'); scripts.push('entry') }
   if (markup.includes('class="film-preview"')) { styles.push('film'); scripts.push('film') }
+  if (markup.includes('class="prose-')) styles.push('prose')
+  if (markup.includes('class="prose-code"')) scripts.push('prose')
+  if (markup.includes('data-page-size=')) { styles.push('discovery'); scripts.push('discovery') }
   if (markup.includes('class="study"')) { styles.push('study'); scripts.push('study') }
   const gallery = schema['@type'] === 'ImageGallery'
   const cover = gallery ? schema.image[0] : schema.image
@@ -234,7 +208,7 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
   const itemList = items => ({'@type':'ItemList',itemListElement:items.map((item,i) =>
     ({'@type':'ListItem',position:i+1,url:item.url,name:item.title}))})
   const writingUrl = ORIGIN + '/writing/'
-  const blogEntries = posts.map(p => ({slug:p.slug,title:p.title,href:'/writing/' + p.slug + '/',first:firstLine(p.body),mark:subject('posts',p.slug)}))
+  const blogEntries = posts.map(p => ({slug:p.slug,title:p.title,href:'/writing/' + p.slug + '/',first:firstLine(p.body),tags:posts.length>pageSize?p.tags:undefined,mark:subject('posts',p.slug)}))
   const blog = readingList({title:'Blog',items:blogEntries,collection:'/writing/',links:true,outDir})
   const older = archive.filter(entry => entry.linkStatus === 'verified')
   const previous = older.length ? renderMarkdown('## Earlier writing\n\n' + older.map(a => '- [' + MD(a.title) + '](' + a.url + ')').join('\n')) : ''
@@ -257,11 +231,12 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
     const entries = entriesFrom(folder,contentDir).map(item => {
       const lead = renderMarkdown(item.body,{maxH1:0})
       const entry = {...item,mark:subject(folder,item.slug)}
-      const film = folder === 'pursuits' && Object.hasOwn(films,item.slug) && films[item.slug]
-      if (film) {
-        for (const path of [film.href,film.poster]) {
-          if (!existsSync(join(ROOT,'public',path))) throw Error('Missing film asset '+path)
-        }
+      if (folder !== 'pursuits' || !Object.hasOwn(films,item.slug)) return entry
+      const series = filmsFor(films[item.slug],join(ROOT,'public'))
+      const topic = route + item.slug + '/'
+      const covers = []
+      const stories = []
+      for (const [index,film] of series.entries()) {
         const clip = {'@type':'VideoObject',name:film.title,description:film.description,author:person,
           contentUrl:ORIGIN+film.href,thumbnailUrl:ORIGIN+film.poster,duration:'PT'+film.seconds+'S'}
         video.push(clip)
@@ -269,31 +244,39 @@ export function buildPersonal({ contentDir, outDir, legacyShell } = {}) {
           entry.film = collectionFilm(film,ORIGIN)
           return entry
         }
-        if (typeof film.story !== 'string' || !slugPattern.test(film.story)) throw Error('Invalid film story slug')
-        // Keep the existing collection anchor, compact player and portable transcript.
-        // A separate document for each subject lets a link unfurl without JavaScript.
-        const topic = route + item.slug + '/'
         const story = topic + film.story + '/'
-        entry.permalink = topic
+        const intro = film.lead || item.body
         clip.url = ORIGIN + story
-        entry.film = collectionFilm(film,ORIGIN,{tools:actions(film.title,story,story+'index.md')})
-        const link = '['+MD(film.title)+']('+clip.url+')'
-        // The collection already carries the lead-in and the complete transcript.
-        collected.add(ORIGIN+topic)
-        collected.add(clip.url)
-        // Introduce the pursuit in its own words. Reserve the film opening for the player.
-        const topicIntro = film.topicDescription?.trim()
-        const overview = topicIntro ? '<p>'+H(topicIntro)+'</p>' : lead
-        const topicMd = topicIntro ? '# '+MD(item.title)+'\n\n'+MD(topicIntro) : item.md
-        publish({route:topic,title:item.title,description:topicIntro || firstLine(item.body),type:'CollectionPage',standalone:true,
-          body:'<h1>'+H(item.title)+'</h1>'+overview+filmPreview({...film,href:story},'collection'),
-          md:topicMd+'\n\n'+link,data:{mainEntity:itemList([{title:film.title,url:clip.url}])},back:{route,title}})
+        covers.push({...film,href:story})
+        if (index === 0) {
+          // Keep one compact player on Pursuits. A new story must never
+          // cause the pursuit to expand into a second archive.
+          entry.permalink = topic
+          entry.body = intro
+          entry.film = collectionFilm(film,ORIGIN,{tools:actions(film.title,story,story+'index.md')})
+          collected.add(clip.url)
+        }
         const full = collectionFilm(film,ORIGIN,{context:'story'})
-        publish({route:story,title:film.title,description:firstLine(item.body),standalone:true,
-          body:'<h1>'+H(film.title)+'</h1>'+lead+full.html,
-          md:'# '+MD(film.title)+'\n\n'+item.body+'\n\n'+full.md,
+        stories.push({route:story,title:film.title,description:firstLine(intro),standalone:true,
+          body:'<h1>'+H(film.title)+'</h1>'+renderMarkdown(intro,{maxH1:0})+full.html,
+          md:'# '+MD(film.title)+'\n\n'+intro+'\n\n'+full.md,
           data:{mainEntity:clip},back:{route:topic,title:item.title}})
       }
+      const shelf = storyList(covers,ORIGIN)
+      if (series.length > 1) {
+        const label = 'All '+series.length+' stories'
+        entry.film.html += '<a class="story-link" href="'+topic+'">'+label+'</a>'
+        entry.film.md += '\n\n['+label+']('+ORIGIN+topic+')'
+      }
+      collected.add(ORIGIN+topic)
+      const description = series[0].topicDescription?.trim()
+      const overview = description ? '<p>'+H(description)+'</p>' : lead
+      const topicMd = description ? '# '+MD(item.title)+'\n\n'+MD(description) : item.md
+      publish({route:topic,title:item.title,description:description || firstLine(item.body),type:'CollectionPage',standalone:true,
+        body:'<h1>'+H(item.title)+'</h1>'+overview+shelf.html,
+        md:topicMd+'\n\n'+shelf.md,data:{mainEntity:itemList(covers.map(f=>({title:f.title,url:ORIGIN+f.href})))},
+        back:{route,title}})
+      for (const story of stories) publish(story)
       return entry
     })
     const result = readingList({title,items:entries,collection:route,outDir})

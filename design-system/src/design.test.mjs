@@ -290,7 +290,9 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reader/index.html','design/reading/index.html','design/reference/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html',
+    'design/library/index.html',...['a-closer-look','archive','canvas-sizes','checks','essay','flight-studies','pilot','pilot-drawing','three-clicks','usage'].map(key=>'design/library/'+key+'/index.html'),
+    'design/motion/index.html','design/navigation/index.html','design/reader/index.html','design/reading/index.html','design/reference/index.html'].sort())
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path

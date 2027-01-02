@@ -1,3 +1,4 @@
+import {writeLibrary} from './design/library.mjs'
 import {writeReference} from './design/reference.mjs'
 import {writeReaderStudy} from './design/reader.mjs'
 import {motionStudy} from './design/motion.mjs'
@@ -26,6 +27,7 @@ rmSync('dist',{recursive:true,force:true})
 writeAssets()
 writeReaderStudy()
 writeReference(dialog)
+writeLibrary()
 writeDecisionStudy()
 for (const file of ['decision.css','decision.js']) copyFileSync('public/'+file,'dist/'+file)
 for (const asset of ['controls.css','reference.css','reference.js','reader.css','film.css','motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {

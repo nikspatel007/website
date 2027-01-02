@@ -61,7 +61,7 @@ const samples=gaps.map(([key,label])=>`<li><span>${label}</span><i aria-hidden="
 const recipes=parts.map(({name,mark,example,rule})=>
   `<details class="recipe"><summary>${icon(mark)}${name}</summary><p>${rule}</p><a href="${example}">View example</a></details>`).join('')
 const checklist=checks.map(label=>'<label><input type="checkbox"><span>'+label+'</span></label>').join('')
-const output=['[CSS variables](/design/tokens.css)','[Design tokens](/design/tokens.json)','[Icon index](/design/icons/index.json)','[Reference JSON](index.json)']
+const output=['[Component library](/design/library/)','[CSS variables](/design/tokens.css)','[Design tokens](/design/tokens.json)','[Icon index](/design/icons/index.json)','[Reference JSON](index.json)']
 const files=output.map(link=>link.replace(/^\[(.+)\]\((.+)\)$/,'<a href="$2">$1</a>')).join('')
 const checker=`<form data-checker hidden novalidate>
   <div class="colors">${field('foreground','Text',{value:tokens.colors.interaction})}
@@ -98,7 +98,7 @@ export function writeReference(dialog){
   <main class="reference" id="top">
     <header><a href="/design/">Design system</a><a class="copy" href="index.md" aria-live="polite">Markdown</a></header>
     <h1>Component reference</h1>
-    <nav class="jump" aria-label="Reference sections"><a href="#controls">Controls</a><a href="#foundations">Foundations</a><a href="#templates">Templates</a><a href="#checks">Checks</a></nav>
+    <nav class="jump" aria-label="Reference sections"><a href="/design/library/">Library</a><a href="#controls">Controls</a><a href="#foundations">Foundations</a><a href="#templates">Templates</a><a href="#checks">Checks</a></nav>
     <section id="controls"><h2>Controls</h2><div>
       <h3>Navigation</h3>
       <p>Try the four links. When the navigation has 40rem or less, the icons take the place of the words.</p>
@@ -130,7 +130,7 @@ export function writeReference(dialog){
   </body></html>`
   const path='dist'+root
   mkdirSync(path,{recursive:true})
-  const manifest={schemaVersion:1,templates:parts,states:feedback,colorPairs:modes,checks,
+  const manifest={schemaVersion:1,library:'/design/library/index.json',templates:parts,states:feedback,colorPairs:modes,checks,
     tokens:'/design/tokens.json',icons:'/design/icons/index.json',decisions:'.agents/skills/nik-patel-design/references/decisions.md',
     controls:'design-system/src/design/controls.mjs',styles:'design-system/public/controls.css'}
   writeFileSync(path+'index.html',html+'\n')

@@ -45,6 +45,16 @@ export function writeAssets(){
 }
 
 // Paired HTML and plain Markdown keep the guide usable without any artwork.
+export const distanceStudy={
+    title:'Distance',mark:'distance',
+    frames:[
+      {src:'/kite.webp',width:1536,height:1024,alt:'A long thread connects a red kite to the Chicago skyline.'},
+      {src:'/studies/kite-detail.svg',width:990,height:660,alt:'A bowed spar stretches between the corners of the paper kite.'}
+    ],
+    note:'From the city, the kite looks like a red diamond. Up close, you can see the bow that holds the paper taut.',
+    technique:'Both views come from one illustration. The second frames a 375 × 250 area around the curved spar.'
+  }
+
 export function guide(source,{nav,navMarkdown,details,decisions}){
   const [decisionTitle,...rules]=decisions.trim().split('\n')
   if(decisionTitle!=='# Approved decisions'||!rules.some(line=>line.startsWith('- ')))throw Error('Check the approved decision list')
@@ -57,15 +67,7 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     'Use words on wide screens. At 40rem and below, use four drawings with a small red detail. Keep each link’s name available to assistive technology.',
     'Each breeze lasts '+breezeMs/1000+' seconds. Keep the skyline, signature and text still.'
   ].map(line=>'- '+line).join('\n')
-  const photography=photoGallery([{
-    title:'Distance',mark:'distance',
-    frames:[
-      {src:'/kite.webp',width:1536,height:1024,alt:'A long thread connects a red kite to the Chicago skyline.'},
-      {src:'/studies/kite-detail.svg',width:990,height:660,alt:'A bowed spar stretches between the corners of the paper kite.'}
-    ],
-    note:'From the city, the kite looks like a red diamond. Up close, you can see the bow that holds the paper taut.',
-    technique:'Both views come from one illustration. The second frames a 375 × 250 area around the curved spar.'
-  }],{level:3})
+  const photography=photoGallery([distanceStudy],{level:3})
   const architecture=architectureStudy()
   const metaphors=metaphorStudy()
   const change=changeStudy()

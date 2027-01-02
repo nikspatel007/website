@@ -12,7 +12,7 @@ In the signed edition, the handwritten name forms part of the kite string. The m
 
 <!-- specimen specs -->
 
-[Try the contrast checker](/design/reference/#foundations) or [find a page template](/design/reference/#templates).
+[Explore the component library](/design/library/), [try the contrast checker](/design/reference/#foundations) or [find a page template](/design/reference/#templates).
 
 Keep the name and introduction close. Leave a larger gap below the illustration. The breeze repeats at irregular intervals of 20 to 40 seconds.
 

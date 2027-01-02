@@ -1,3 +1,4 @@
+import {archive,indexedRow,pageSize} from './discovery.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {icon,catalog} from './icons.mjs'
 import {renderWriting} from './study.mjs'
@@ -49,7 +50,7 @@ function fallback(){
     '<div><button type="button">Copy link</button><a>Email</a></div></dialog>'
 }
 
-export function entry({slug,title,body,mark,href,permalink,first,film},{collection=reviewRoute,files=collection,showMark=true}={}){
+export function entry({slug,title,body,mark,href,permalink,first,film,tags},{collection=reviewRoute,files=collection,showMark=true}={}){
   if(typeof slug!=='string'||!slug)throw Error('Missing entry slug')
   checkDirectory(collection)
   checkDirectory(files)
@@ -59,7 +60,7 @@ export function entry({slug,title,body,mark,href,permalink,first,film},{collecti
   const head=heading(title,{slug,href:href||permalink,mark:showMark?mark:undefined,tools:actions(title,link,file)})
   const prose=linked?(first?'<p>'+htmlText(first)+'</p>':''):renderWriting(body)
   const tag=linked?'li':'section'
-  const html='<'+tag+' class="single-entry" aria-labelledby="'+slug+'">'+head+prose+(film?.html??'')+'</'+tag+'>'
+  const html='<'+tag+(tags?indexedRow(tags):'')+' class="single-entry" aria-labelledby="'+slug+'">'+head+prose+(film?.html??'')+'</'+tag+'>'
   return {html,markdown:linked?null:'# '+title+'\n\n'+fullText({body,film})+'\n'}
 }
 
@@ -92,7 +93,8 @@ export function readingList({title,mark,items,collection=reviewRoute,files=colle
     return block.html
   })
   const head=heading(title,{mark:compare||layout==='section'?mark:undefined})
-  const body=links?'<ul class="essay-list">'+blocks.join('\n')+'</ul>':'<div class="collection">'+blocks.join('\n')+'</div>'
+  const listing=links?'<ul class="essay-list">'+blocks.join('\n')+'</ul>':'<div class="collection">'+blocks.join('\n')+'</div>'
+  const body=links&&items.length>pageSize&&items.every(item=>item.tags)?archive(items,listing):listing
   const html=(compare?picker(layout):'')+'<div class="reading-list"'+(links?' data-essays':'')+' data-marks="'+layout+'">'+head+body+'</div>'+fallback()
   const md=links?null:['# '+title,...items.map(item=>'## '+item.title+'\n\n'+fullText(item))].join('\n\n')
   return {html,md}

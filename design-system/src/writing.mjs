@@ -14,7 +14,7 @@ function visibleText(tokens) {
 }
 
 export function firstLine(md) {
-  for(const token of marked.lexer(md)){
+  for(const token of marked.lexer(md.replace(/^\[\^[\w-]+\]:.*$/gm,'').replace(/\[\^[\w-]+\]/g,''))){
     if(token.type!=='paragraph')continue
     const paragraph=visibleText(token.tokens).replace(/\s+/g,' ').trim()
     if(paragraph)return sentences.segment(paragraph).containing(0).segment.trim()

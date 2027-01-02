@@ -367,3 +367,84 @@ test('Standalone reading tools share and copy the open destination once, after t
     }
   } finally {rmSync(outDir,{recursive:true,force:true})}
 })
+
+test('Multiple films stay distinct across the pursuit, story pages, feed and unpublishing',()=>{
+  const temp=mkdtempSync(join(tmpdir(),'nik-series-'))
+  const contentDir=join(temp,'content'),outDir=join(temp,'dist')
+  const read=path=>readFileSync(join(outDir,path),'utf8')
+  try{
+    cpSync(join(root,'content'),contentDir,{recursive:true})
+    const path=join(contentDir,'films.json')
+    const settings=JSON.parse(readFileSync(path,'utf8'))
+    const first=settings.flying
+    const second={...first,title:'Second fixture',story:'second',lead:'Only the second introduction.',description:'Second transcript.'}
+    const render=flying=>{
+      writeFileSync(path,JSON.stringify({...settings,flying}))
+      return buildPersonal({contentDir,outDir})
+    }
+    const {catalog}=render([first,second])
+    const topic='pursuits/flying/',story=topic+'second/'
+    const subject=read(topic+'index.html')
+    assert.match(subject,/class="story-list"/)
+    assert.ok(subject.indexOf('>Three clicks<')<subject.indexOf('>Second fixture<'))
+    assert.equal((subject.match(/class="film-preview"/g)||[]).length,2)
+    assert.match(read(topic+'index.md'),/Second fixture/)
+    assert.match(read('pursuits/index.html'),/All 2 stories/)
+    assert.equal((read('pursuits/index.html').match(/class="film-preview"/g)||[]).length,1)
+    assert.doesNotMatch(read(story+'index.html'),/Three clicks|My instructor|pilot\.png|three-clicks\.jpg/)
+    for(const ext of ['md','html']){
+      const page=read(story+'index.'+ext)
+      assert.ok(page.includes(second.lead)&&page.includes(second.description))
+      assert.ok(!read(topic+'three-clicks/index.'+ext).includes(second.lead))
+    }
+    assert.equal(read('llms-full.txt').split(second.description).length,2)
+    assert.equal(read('llms-full.txt').split(first.description).length,2)
+    assert.ok(read(story+'index.html').includes('data-action="share" href="/'+story+'"'))
+    assert.ok(read(story+'index.html').includes('data-action="copy" href="/'+story+'index.md"'))
+    assert.ok(catalog.sections.some(s=>s.url===ORIGIN+'/'+story))
+    assert.ok(read('sitemap.xml').includes(ORIGIN+'/'+story))
+    render(first)
+    assert.ok(!existsSync(join(outDir,story)))
+    assert.ok(!read('llms-full.txt').includes(second.description))
+    assert.throws(()=>render([first,first]),/unique story/)
+    assert.throws(()=>render([first,{...second,lead:''}]),/lead/)
+    assert.throws(()=>render([first,{...second,story:'../other'}]),/unique story/)
+    assert.throws(()=>render([first,{...second,lead:'<b>Invalid</b>'}]),/Raw HTML/)
+  }finally{rmSync(temp,{recursive:true,force:true})}
+})
+
+test('A short Blog stays quiet and 41 posts remain readable and searchable in their original order',()=>{
+  const temp=mkdtempSync(join(tmpdir(),'nik-archive-'))
+  const contentDir=join(temp,'content'),outDir=join(temp,'dist')
+  const read=path=>readFileSync(join(outDir,path),'utf8')
+  try{
+    cpSync(join(root,'content'),contentDir,{recursive:true})
+    const folder=join(contentDir,'posts')
+    rmSync(folder,{recursive:true,force:true})
+    mkdirSync(folder)
+    for(let n=1;n<=41;n++){
+      const source=fixture.replace('Reliable agents: what I learned','Case '+n)
+      writeFileSync(join(folder,'case-'+n+'.md'),source+'\nSee the claim.[^proof]\n\n[^proof]: [Reference](/writing/).\n')
+      if(n===8){
+        buildPersonal({contentDir,outDir})
+        assert.doesNotMatch(read('writing/index.html'),/data-page-size|discovery.js/)
+      }
+    }
+    const {posts}=buildPersonal({contentDir,outDir})
+    const html=read('writing/index.html')
+    assert.match(html,/data-page-size="8"/)
+    assert.match(html,/src="\/discovery.js"/)
+    assert.match(html,/<option value="agents">/)
+    assert.deepEqual([...html.matchAll(/<h2 id="(case-\d+)">/g)].map(m=>m[1]),posts.map(p=>p.slug))
+    assert.equal(posts.length,41)
+    assert.equal((html.match(/data-item data-topics=/g)||[]).length,41)
+    assert.doesNotMatch(html,/data-item[^>]+hidden/)
+    for(const post of posts){
+      assert.ok(read('writing/index.md').includes(post.canonical))
+      const page=read('writing/'+post.slug+'/index.html')
+      assert.match(page,/prose.js/)
+      assert.match(page,/href="#note-1"/)
+      assert.ok(read('writing/'+post.slug+'/index.md').includes('[^proof]:'))
+    }
+  }finally{rmSync(temp,{recursive:true,force:true})}
+})

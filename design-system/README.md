@@ -4,6 +4,7 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 
 | Area | Decision | Status |
 | --- | --- | --- |
+| [Component library](BUILDING.md) | Twelve families with use cases, working examples and portable sources | Release candidate · review the proposed treatments individually |
 | [Component reference](#component-reference) | Reusable controls, color pairs, page templates and acceptance checks | Working HTML, Markdown and JSON |
 | [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | In use. Review new patterns individually. |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
@@ -27,7 +28,9 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 
 ## Component reference
 
-Version 1 covers the page types on the site today. Use the [approved decisions](../.agents/skills/nik-patel-design/references/decisions.md) for guidance. Treat each study as an example and check its status before using it. The site keeps the still composition, the Sketch 6, Sketch 1 and Compare controls and the signature ending. Editorial changes have their own review.
+Start with the [component library](http://127.0.0.1:4174/design/library/) and [assembly guide](BUILDING.md). The [inventory](src/design/inventory.mjs) lists each family, its use, files, status and checks. The guide shows the website, existing patterns and proposed additions separately. Open the [layout inspector](http://127.0.0.1:4174/design/library/checks/) to review three widths, double the text or disable scripts inside the preview. Saving a measured layout records sizes and positions in this browser only. Compare with the same fonts and viewport. The inspector cannot verify color, keyboard behavior or screen reader output.
+
+The ten templates describe page types and sharing contexts. They are a separate index from the components used to build them. Use the [approved decisions](../.agents/skills/nik-patel-design/references/decisions.md) for guidance. Treat each study as an example and check its status before using it. The site keeps the still composition, the Sketch 6, Sketch 1 and Compare controls and the signature ending. Editorial changes have their own review.
 
 Open the [reference](http://127.0.0.1:4174/design/reference/) for working controls, all ten page and sharing patterns and the release checklist. The [longer guide](http://127.0.0.1:4174/design/) shows how Nik reached the decisions. The [reference in Markdown](http://127.0.0.1:4174/design/reference/index.md) works without scripts. The [JSON inventory](http://127.0.0.1:4174/design/reference/index.json) points to the implementation and examples for each template. Its schema version changes when the fields become incompatible.
 
