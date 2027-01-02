@@ -47,8 +47,8 @@ function imageExample({href}){
   if(href!=='/lumen-strawberry.png')return
   const frame=(which,alt)=>'<div class="strawberry '+which+'"><img src="/lumen-strawberry.png" alt="'+alt+'"></div>'
   return '<div id="sketches">'+study(
-    frame('last','Sketch 6. A blue loop above the green leaves of a red strawberry.'),
-    frame('first','Sketch 1. A red pixel heart with a small white highlight.'),
+    frame('last','Sketch 6. A blue loop rises above the leaves. The second AI described a red strawberry with green leaves.'),
+    frame('first','Sketch 1. A red shape that the second AI described as a pixel heart.'),
     {labels:['Sketch 6','Sketch 1'],name:'Lumen’s strawberry sketches'}
   )+'</div>'
 }
