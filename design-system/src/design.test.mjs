@@ -290,7 +290,9 @@ test('Copy confirms the actual address, selects it on failure, and hides if unsu
 })
 
 test('Guide and standalone contact links and anchors resolve locally',()=>{
-  assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html','design/motion/index.html','design/navigation/index.html','design/reading/index.html'])
+  assert.deepEqual(paths.sort(),['contact/index.html','design/decisions/index.html','design/index.html',
+    'design/layout/index.html','design/typography/index.html','design/library/index.html',...['a-closer-look','archive','canvas-sizes','checks','essay','flight-studies','pilot','pilot-drawing','three-clicks','usage'].map(key=>'design/library/'+key+'/index.html'),
+    'design/motion/index.html','design/navigation/index.html','design/reader/index.html','design/reading/index.html','design/reference/index.html'].sort())
   for(const path of paths){
     const html=read(path)
     const base='https://localhost/'+path
@@ -477,6 +479,7 @@ test('The ink stays on the nib and clear of the paper even when seeking to the c
 
 test('Contact has a plain Markdown fallback and uses the published profile',()=>{
   const page=read('contact/index.html')
+  assert.match(page,/href="index.md">Email and profiles in plain text<\/a>/)
   const fragment=page.match(/<div class="contact-details">.*?<\/div>/s)[0]
   const md=read('contact/index.md')
   const profile=readFileSync('../content/profile.md','utf8')
@@ -618,7 +621,7 @@ test('Compare keeps the draft on the left and escapes labels and captions',()=>{
   assert.match(figure,/<figcaption[^>]*>.*D&amp;raft.*first &amp; early.*Fin&lt;ish.*&lt;last&gt;/)
   assert.doesNotMatch(figure,/<last>/)
   assert.match(read('study.css'),/\.study\[data-mode=pair\] \.layers[^}]+grid-template-columns:/)
-  assert.match(read('study.css'),/\.study\[data-mode=pair\] \.draft\{[^}]*order:-1/)
+  assert.ok(figure.indexOf('class="finish"')<figure.indexOf('class="draft"'),'no-script fallback opens on the finished image')
 })
 
 test('One tap compares both images on touch while desktop keeps a keyboard-operable divider',()=>{
@@ -634,6 +637,8 @@ test('One tap compares both images on touch while desktop keeps a keyboard-opera
   const media={...control(),matches:false}
   const range={...control(),get valueAsNumber(){return Number(this.value)},focus(){this.focused=true}}
   const art=control()
+  const order=[art,raw]
+  art.before=el=>{order.splice(order.indexOf(el),1);order.unshift(el)}
   const figure={dataset:{},style:{setProperty(key,val){this[key]=val}},
     querySelector:selector=>({'.views':views,'.finish':art,'.draft':raw,'input':range})[selector]}
   runInNewContext(read('study.js'),{document:{querySelectorAll:()=>[figure]},matchMedia:()=>media})
@@ -648,6 +653,8 @@ test('One tap compares both images on touch while desktop keeps a keyboard-opera
   assert.equal(buttons[1]['aria-pressed'],'true')
   assert.equal(raw['aria-hidden'],'false')
   function checkPair(){
+    assert.equal(order[0],raw,'the earlier drawing comes first in reading order')
+    assert.equal(order[1],art)
     assert.equal(figure.dataset.mode,'pair')
     assert.equal(buttons[2].hidden,false)
     assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','false','true'])
@@ -1000,7 +1007,7 @@ test('Copy writes only source Markdown, starts in the tap and keeps a manual fal
 })
 
 test('Navigation uses four named links in the same order with optional visible labels',async()=>{
-  const {destinationLinks}=await import('./design/navigation.mjs')
+  const {destinationLinks,readingDestination}=await import('./design/navigation.mjs')
   const study=read('design/navigation/index.html')
   const md=read('design/navigation/index.md')
   const nav=study.match(/<nav aria-label="Explore">(.+?)<\/nav>/)[1]
@@ -1019,13 +1026,18 @@ test('Navigation uses four named links in the same order with optional visible l
   assert.throws(()=>destinationLinks([['Blog','#lens']]),/navigation/)
   assert.doesNotMatch(read('design/index.html'),/class="nav-choices"/)
   assert.throws(()=>destinationLinks([['Contact','//example.test']]),/navigation/)
+  assert.throws(()=>readingDestination('Lens','//example.test'),/return link/)
+  assert.ok(readingDestination('Lens','/lens/').includes('icon-lens'))
+  assert.equal(readingDestination('Pilot','/pursuits/flying/'),'<a href="/pursuits/flying/">Pilot</a>')
   assert.ok(read('design/index.html').includes('href="/design/navigation/"'))
   const style=read('navigation.css')
-  assert.match(style,/@container destinations \(max-width:40rem\)\{\s*\.destinations nav\{--nav-detail:var\(--interaction\);/)
-  assert.ok(style.includes('.destinations nav .icon{display:none}'))
-  assert.ok(style.includes('a:active span')&&style.includes('a:hover span{opacity:1}'))
-  assert.ok(style.includes('min-width:var(--target);min-height:var(--target)'))
-  assert.ok(style.includes('a:focus-visible span{opacity:1}'))
+  const base=style.split('/* Alternatives')[0]
+  assert.doesNotMatch(base,/@container|(?:min|max)-width:\s*\d+rem\)|\.icon\s*\{display:none/)
+  assert.match(base,/\.destinations nav \.icon,\.reading a\.destination \.icon\{\s*display:block;width:var\(--nav-drawing\)/)
+  assert.ok(base.includes('a:hover span')&&base.includes('a.destination:is(:active,:focus-visible) span{opacity:1}'))
+  assert.ok(base.includes('min-width:var(--target);min-height:var(--target)'))
+  assert.ok(style.includes('.nav-study .destinations:has([value="words"]:checked) nav .icon{display:none}'))
+  assert.ok(read('design/index.md').includes('at every width'))
 })
 test('Every drawing, control and service link has one red signature dot on the page, sheet and file',()=>{
   const plate=readFileSync('drawings.svg','utf8')
@@ -1267,4 +1279,30 @@ test('Signed films keep the name off the closing artwork and have a direct text 
   for(const change of [{href:'//host/movie.mp4'},{href:'/films/../bad.mp4'},{href:'/films/movie.exe'},{description:''}]){
     assert.throws(()=>collectionFilm({...film,...change},'https://nik-patel.com'))
   }
+})
+
+
+test('The destination selects one preview while the close-up and ending stay under review',()=>{
+  const html=read('design/reader/index.html'),md=read('design/reader/index.md')
+  const original=readFileSync('../content/posts/2026-12-06-the-blue-loop.md','utf8').trim()
+  const ending=original.split('\n\n').at(-1)
+  for(const page of [html,md]){
+    for(const text of ['review','The blue loop','Three clicks','Pilot',ending])assert.ok(page.includes(text),text)
+    for(const key of ['link','detail','ending'])assert.ok(page.includes('#'+key))
+  }
+  assert.match(html,/name="robots" content="noindex,nofollow"/)
+  assert.match(html,/01 · Approved/)
+  assert.equal(html.match(/Under review/g).length,2)
+  assert.doesNotMatch(html+md,/A · The original|B · The mark|name="example"/)
+  assert.match(read('design/index.md'),/\*\*Link previews\.\*\* Show what the link opens/)
+  for(const file of ['pilot.png','three-clicks.jpg','blue-loop.png']){
+    for(const page of [html,md])assert.ok(page.includes('/previews/'+file))
+    assert.deepEqual(readFileSync('dist/previews/'+file),readFileSync('../content/previews/'+file))
+  }
+  assert.match(html,/href="\/lumen-strawberry.png"/)
+  assert.match(html,/class="optical"/)
+  assert.ok(read('reader.css').includes('prefers-reduced-motion:no-preference'))
+  assert.ok(read('design/index.md').includes('](/design/reader/#link)'))
+  assert.doesNotMatch(html+md,/nik-signature|<video|autoplay|<script|<form/)
+  assert.doesNotMatch(md,/<svg|<input|<div/)
 })

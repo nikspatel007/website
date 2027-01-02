@@ -26,9 +26,12 @@
 .entry-tools button:not([data-done]) .icon-check,.entry-tools a .icon-check,.entry-tools button[data-done] .icon-copy{display:none}
 .entry-tools :focus-visible span,.entry-tools [data-done] span{opacity:1}
 .entry-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+/* A single set of tools at the start of a story footer. Keep hints on screen. */
+.page-actions .entry-tools{padding:0;margin:0 0 0 -.75rem}
+.page-actions :is(a,button) span{left:.55rem;right:auto}
 /* A share fallback and manual copy form, shown only on request. */
 .entry-sheet{width:min(24rem,calc(100% - 2rem));margin:auto;padding:1.5rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--sheet-radius);box-shadow:var(--sheet-shadow)}
-.entry-sheet::backdrop{background:rgb(27 30 34 / .19)}
+.entry-sheet::backdrop{background:var(--sheet-backdrop)}
 .entry-sheet form{position:absolute;top:.65rem;right:.65rem}
 .reading .entry-sheet h2{font:480 1.75rem/1.12 var(--serif);margin:0 2rem 1rem 0;overflow-wrap:anywhere}
 .entry-sheet textarea{width:100%;padding:.5rem;resize:vertical;background:var(--paper);border:1px solid var(--underline);border-radius:.35rem;color:var(--text);font:400 1rem/1.4 var(--sans)}

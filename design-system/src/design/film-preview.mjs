@@ -5,7 +5,7 @@ const movie=/^\/films\/[a-z0-9-]+\.mp4$/
 
 // The same public source can appear in two reading contexts. Keep a single
 // native link so the destination remains available without the player script.
-export function filmPreview({title,credit,seconds,poster,href},context){
+export function filmPreview({title,credit,seconds,poster,href},context,{titled=false}={}){
   if(!['collection','story'].includes(context))throw Error('Choose collection or story')
   if(!title?.trim()||!credit?.trim()||!Number.isFinite(seconds)||seconds<=0)
     throw Error('Supply a title, credit and duration')
@@ -18,18 +18,19 @@ export function filmPreview({title,credit,seconds,poster,href},context){
   const attrs=localFilm?' data-title="'+label+'" aria-label="Play '+label+' · '+seconds+' seconds"':''
   return `<a class="film-preview" data-context="${context}" href="${href}"${attrs}>
     <img src="${poster}" alt="" loading="lazy">
-    <span class="film-label">${icon('play')}<span>${htmlText(title)}
+    <span class="film-label">${localFilm||href.startsWith('#')?icon('play'):''}<span>${titled?'':'<span>'+htmlText(title)+'</span>'}
       <small>${htmlText(credit)} · ${seconds} s</small></span></span>
   </a>`
 }
 
 // A direct link before enhancement. Include the description in portable text,
 // but let readers choose when to open it beside the player.
-export function collectionFilm(film,origin){
+export function collectionFilm(film,origin,{context='collection',tools=''}={}){
   const {href,title,credit,seconds,description}=film
   if(!movie.test(href)||!description?.trim())
     throw Error('Supply a local film and a description')
-  const html=filmPreview(film,'collection')+
+  const cover=filmPreview(film,context,{titled:context==='story'})
+  const html=(tools?'<div class="film-row">'+cover+tools+'</div>':cover)+
     '<details class="film-text"><summary>Read the film</summary><p>'+htmlText(description)+'</p></details>'
   const md='['+markdownText(title)+']('+origin+href+') · '+markdownText(credit)+' · '+seconds+' s\n\n'+markdownText(description)
   return {html,md}

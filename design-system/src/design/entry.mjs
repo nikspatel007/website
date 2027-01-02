@@ -1,3 +1,4 @@
+import {archive,indexedRow,pageSize} from './discovery.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {icon,catalog} from './icons.mjs'
 import {renderWriting} from './study.mjs'
@@ -25,15 +26,22 @@ export function heading(title,{mark,slug,href,tools=''}={}){
     (mark?icon(mark):'')+'<'+level+(slug?' id="'+slug+'"':'')+'>'+label+'</'+level+'>'+tools+'</div>'
 }
 
-function actions(title,link,file){
+export function actions(title,link,file){
   // Each link works by itself. Enhancement replaces them with native buttons.
   const action=(type,label,href)=>'<a data-action="'+type+'" href="'+attr(href)+'" aria-label="'+label+' · '+attr(title)+'">'+
     icon(type)+(type==='copy'?icon('check'):'')+'<span aria-hidden="true">'+label+'</span></a>'
-  return '<div class="entry-tools" role="group" aria-label="Actions for '+attr(title)+'">'+
+  return '<div class="entry-tools" data-title="'+attr(title)+'" role="group" aria-label="Actions for '+attr(title)+'">'+
     action('share','Link',link)+action('copy','Markdown',file)+'<span class="entry-status" role="status"></span></div>'
 }
 
-// One fallback for the entire collection, opened only when the platform needs it.
+// A standalone story has one destination. Leave the heading clear and
+// offer the same actions where the reader finishes the story.
+export function pageActions(title,route){
+  checkDirectory(route)
+  return '<div class="page-actions">'+actions(title,route,route+'index.md')+'</div>'+fallback()
+}
+
+// One fallback for the entire page, opened only when the platform needs it.
 function fallback(){
   return '<dialog class="entry-sheet" aria-labelledby="entry-sheet-title">'+
     '<form method="dialog"><button aria-label="Close" autofocus>'+icon('close')+'</button></form>'+
@@ -42,18 +50,24 @@ function fallback(){
     '<div><button type="button">Copy link</button><a>Email</a></div></dialog>'
 }
 
-export function entry({slug,title,body,mark,href,first,film},{collection=reviewRoute,files=collection,showMark=true}={}){
+export function entry({slug,title,body,mark,href,permalink,first,film,tags},{collection=reviewRoute,files=collection,showMark=true}={}){
   if(typeof slug!=='string'||!slug)throw Error('Missing entry slug')
   checkDirectory(collection)
   checkDirectory(files)
   const linked=Boolean(href)
-  const link=href||collection+'#'+slug
+  const link=href||permalink||collection+'#'+slug
   const file=linked?href+'index.md':files+slug+'.md'
-  const head=heading(title,{slug,href,mark:showMark?mark:undefined,tools:actions(title,link,file)})
+  const head=heading(title,{slug,href:href||permalink,mark:showMark?mark:undefined,tools:actions(title,link,file)})
   const prose=linked?(first?'<p>'+htmlText(first)+'</p>':''):renderWriting(body)
   const tag=linked?'li':'section'
-  const html='<'+tag+' class="single-entry" aria-labelledby="'+slug+'">'+head+prose+(film?.html??'')+'</'+tag+'>'
+  const html='<'+tag+(tags?indexedRow(tags):'')+' class="single-entry" aria-labelledby="'+slug+'">'+head+prose+(film?.html??'')+'</'+tag+'>'
   return {html,markdown:linked?null:'# '+title+'\n\n'+fullText({body,film})+'\n'}
+}
+
+// A single interactive row can also sit under an existing page heading.
+export function readingExample(item,options){
+  const {html}=entry(item,options)
+  return '<div class="reading-list"><div class="collection">'+html+'</div></div>'+fallback()
 }
 
 // Compare one variable. The index, destinations, reading measure and actions stay fixed.
@@ -79,7 +93,8 @@ export function readingList({title,mark,items,collection=reviewRoute,files=colle
     return block.html
   })
   const head=heading(title,{mark:compare||layout==='section'?mark:undefined})
-  const body=links?'<ul class="essay-list">'+blocks.join('\n')+'</ul>':'<div class="collection">'+blocks.join('\n')+'</div>'
+  const listing=links?'<ul class="essay-list">'+blocks.join('\n')+'</ul>':'<div class="collection">'+blocks.join('\n')+'</div>'
+  const body=links&&items.length>pageSize&&items.every(item=>item.tags)?archive(items,listing):listing
   const html=(compare?picker(layout):'')+'<div class="reading-list"'+(links?' data-essays':'')+' data-marks="'+layout+'">'+head+body+'</div>'+fallback()
   const md=links?null:['# '+title,...items.map(item=>'## '+item.title+'\n\n'+fullText(item))].join('\n\n')
   return {html,md}

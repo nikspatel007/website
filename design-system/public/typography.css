@@ -1,0 +1,39 @@
+.review-type .tools h1{font-size:clamp(1.5rem,15vw,3.35rem);overflow-wrap:anywhere}
+.review-type .plan{display:block;padding-inline:var(--page-gutter)}
+.review-type .plan h2,.review-type .caption{margin-inline:0}
+.review-type .caption{margin-top:.38rem;text-wrap:balance}
+.review-type .reading,.review-type .scale{width:100%;max-width:var(--measure);margin-inline:auto;padding:0}
+.review-type .reading article{margin:2.7rem 0 0}
+.review-type .story-title,.review-type .story-heading{
+  color:var(--ink);font:var(--name-weight) clamp(2.6rem,5vw,3.5rem)/1.06 var(--serif);
+  letter-spacing:var(--name-tracking);text-wrap:balance;margin:0 0 1.7rem
+}
+.review-type .story-heading{font-size:var(--blog-title);font-weight:500;letter-spacing:-.045em}
+.review-type .paragraphs{font:400 clamp(1.12rem,1.48vw,1.22rem)/1.62 var(--sans);letter-spacing:-.015em;color:var(--text)}
+.review-type [data-plan="b"] .paragraphs{font-family:var(--serif);letter-spacing:normal}
+.review-type [data-plan="c"] :is(.story-title,.story-heading){font-family:var(--sans);font-weight:550}
+.review-type .specimen-art{margin:2rem 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--control-gap) 1rem}
+.specimen-art svg{width:4.6rem;flex:none}
+.specimen-art figcaption,.review-type .art-caption{font:430 1rem/1.52 var(--sans);color:var(--muted);letter-spacing:-.012em}
+.specimen-art figcaption{flex:1 1 10rem;text-wrap:pretty}
+.review-type .art-label{display:block;color:var(--ink);font:500 var(--nav-label)/1.5 var(--sans)}
+.review-type .scale{margin-top:2.7rem;display:none}
+.review-type:has([value="scale"]:checked) .reading{display:none}
+.review-type:has([value="scale"]:checked) .scale{display:block}
+.scale>div+div{margin-top:1.7rem}
+.scale dt{font-size:.875rem;color:var(--muted);margin-bottom:.4rem}
+.review-type .scale dd{margin:0}
+.scale .byline{font:400 1rem/1.55 var(--sans);color:var(--muted);letter-spacing:-.015em}
+.review-type footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+@media(min-width:64rem){
+  .review-type:has([value="all"]:checked) .story-title{font-size:2.6rem}
+  .review-type:has([value="all"]:checked) .paragraphs{font-size:1.12rem}
+  .review-type:has([name="view"]:not([value="all"]):checked) .plan{max-width:var(--measure);width:100%;margin-inline:auto;padding-inline:0}
+}
+@media(max-width:63.99rem){
+  .review-type .plan{max-width:var(--measure);width:100%;margin-inline:auto;padding-inline:0}
+}
+@media(max-width:45rem){
+  .review-type .tools fieldset:last-child{width:auto;gap:1.65rem}
+  .review-type .reading article,.review-type .scale{margin-top:1.9rem}
+}

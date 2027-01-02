@@ -45,6 +45,16 @@ export function writeAssets(){
 }
 
 // Paired HTML and plain Markdown keep the guide usable without any artwork.
+export const distanceStudy={
+    title:'Distance',mark:'distance',
+    frames:[
+      {src:'/kite.webp',width:1536,height:1024,alt:'A long thread connects a red kite to the Chicago skyline.'},
+      {src:'/studies/kite-detail.svg',width:990,height:660,alt:'A bowed spar stretches between the corners of the paper kite.'}
+    ],
+    note:'From the city, the kite looks like a red diamond. Up close, you can see the bow that holds the paper taut.',
+    technique:'Both views come from one illustration. The second frames a 375 × 250 area around the curved spar.'
+  }
+
 export function guide(source,{nav,navMarkdown,details,decisions}){
   const [decisionTitle,...rules]=decisions.trim().split('\n')
   if(decisionTitle!=='# Approved decisions'||!rules.some(line=>line.startsWith('- ')))throw Error('Check the approved decision list')
@@ -53,19 +63,11 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
     'Limit the reading column to '+tokens.space.measure+'. Allow '+tokens.space['entry-gap']+' between Lens entries and pursuits.',
     'Share and Copy use '+tokens.controls['action-size']+' symbols in separate '+tokens.controls.target+' targets. Align both with the first line of the title.',
     'Leave '+tokens.space['mark-gap']+' between a drawing and its entry title. Put the drawing in the margin on wide screens.',
-    'The Blog heading ranges from 1.875rem to 2.25rem. Give each mobile drawing a '+tokens.controls.target+' or larger touch target.',
-    'Use words on wide screens. At 40rem and below, use four drawings with a small red detail. Keep each link’s name available to assistive technology.',
+    'The Blog heading ranges from 1.875rem to 2.25rem. Give each navigation drawing a '+tokens.controls.target+' or larger touch target.',
+    'Keep four drawings with a small red detail at every width. Keep each link’s name available to assistive technology.',
     'Each breeze lasts '+breezeMs/1000+' seconds. Keep the skyline, signature and text still.'
   ].map(line=>'- '+line).join('\n')
-  const photography=photoGallery([{
-    title:'Distance',mark:'distance',
-    frames:[
-      {src:'/kite.webp',width:1536,height:1024,alt:'A long thread connects a red kite to the Chicago skyline.'},
-      {src:'/studies/kite-detail.svg',width:990,height:660,alt:'A bowed spar stretches between the corners of the paper kite.'}
-    ],
-    note:'From the city, the kite looks like a red diamond. Up close, you can see the bow that holds the paper taut.',
-    technique:'Both views come from one illustration. The second frames a 375 × 250 area around the curved spar.'
-  }],{level:3})
+  const photography=photoGallery([distanceStudy],{level:3})
   const architecture=architectureStudy()
   const metaphors=metaphorStudy()
   const change=changeStudy()
@@ -101,9 +103,9 @@ export function guide(source,{nav,navMarkdown,details,decisions}){
       .replace(/<h3>(Blog|Lens|Pursuits)<\/h3>/g,(_,text)=>'<h3 id="'+text.toLowerCase()+'">'+text+'</h3>'),0)
     markup.push('<section aria-labelledby="'+id+'"><h2 id="'+id+'">'+label+'</h2><div>'+content+'</div></section>')
   }
-  const files='[Design tokens](/design/tokens.json) · [CSS variables](/design/tokens.css)'
+  const files='[Component reference](/design/reference/) · [Design tokens](/design/tokens.json) · [CSS variables](/design/tokens.css)'
   const intro='<div class="guide-title"><h1>'+title.replace(/^# /,'').trim()+'</h1>'+renderSkyline()+'</div>'+
-    '<nav class="section-links" aria-label="Design system sections">'+toc.join('')+'</nav>'
+    '<nav class="section-links" aria-label="Design system sections"><a href="/design/reference/">Reference</a>'+toc.join('')+'</nav>'
   const end='<div class="files">'+marked.parseInline(files)+'</div>'
   return {html:intro+markup.join('')+end,md:render(source,1)+'\n\n'+files}
 }

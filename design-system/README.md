@@ -4,10 +4,13 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 
 | Area | Decision | Status |
 | --- | --- | --- |
-| [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | Reviewing one at a time |
+| [Component library](BUILDING.md) | Twelve families with use cases, working examples and portable sources | Release candidate · review the proposed treatments individually |
+| [Component reference](#component-reference) | Reusable controls, color pairs, page templates and acceptance checks | Working HTML, Markdown and JSON |
+| [Principles](#principles) | Keep the first view simple. Let the illustration carry a personal detail. | In use. Review new patterns individually. |
 | [Identity](#identity) | Signature, Gujarati kite, Chicago skyline | Approved |
 | [Foundations](#foundations) | Newsreader, DM Sans, ink, white, restrained red accents, balanced spacing | Approved for the homepage |
-| [Mobile navigation](#mobile-navigation) | Four ink drawings with red details on phones, text links on wider screens | Approved · A |
+| [Homepage layout](#homepage-spacing--approved) | Center the kite, name, introduction and destinations | Approved · A |
+| [Navigation](#navigation) | Four ink drawings with red details at every width | Approved · Icons |
 | [Icons](#icons) | Ink and one red signature dot on each drawing, control and service link | Approved color treatment. Review new drawings individually |
 | [Photography](#photography) | Story first, optional technique underneath | Field notes approved · D. Pairs and single frames in use |
 | [Humanity](#humanity) | Polished first, one-tap comparison on phones | Approved |
@@ -20,7 +23,39 @@ The design system for Nik-Patel.com. Start here to see which decisions are settl
 | [Reading](#reading) | Blog, Lens and Pursuits | Navigation and Blog layout approved |
 | [Lens](#lens) | Let the wording reflect how sure Nik is. | B · Conviction and C · Reflection approved |
 | [Pursuits](#pursuits) | Ask what brings Nik back and who shares the experience. | Garba approved · B, personal and reflective. Review each entry separately. |
+| [Link previews](#link-previews) | Match the picture to the destination | Approved |
+| [Reader studies](#reader-studies) | Keep the sketch comparison and the signature ending. | Optional close-up and follow-up link in the guide only |
 | [Editorial voice](#editorial-voice) | Write complete, connected thoughts in plain, precise English. | Opening, wording and sentence flow chosen. Revised B for paragraphs and C for the Lumen ending. |
+
+## Component reference
+
+Start with the [component library](http://127.0.0.1:4174/design/library/) and [assembly guide](BUILDING.md). The [inventory](src/design/inventory.mjs) lists each family, its use, files, status and checks. The guide shows the website, existing patterns and proposed additions separately. Open the [layout inspector](http://127.0.0.1:4174/design/library/checks/) to review three widths, double the text or disable scripts inside the preview. Saving a measured layout records sizes and positions in this browser only. Compare with the same fonts and viewport. The inspector cannot verify color, keyboard behavior or screen reader output.
+
+The ten templates describe page types and sharing contexts. They are a separate index from the components used to build them. Use the [approved decisions](../.agents/skills/nik-patel-design/references/decisions.md) for guidance. Treat each study as an example and check its status before using it. The site keeps the still composition, the Sketch 6, Sketch 1 and Compare controls and the signature ending. Editorial changes have their own review.
+
+Open the [reference](http://127.0.0.1:4174/design/reference/) for working controls, all ten page and sharing patterns and the release checklist. The [longer guide](http://127.0.0.1:4174/design/) shows how Nik reached the decisions. The [reference in Markdown](http://127.0.0.1:4174/design/reference/index.md) works without scripts. The [JSON inventory](http://127.0.0.1:4174/design/reference/index.json) points to the implementation and examples for each template. Its schema version changes when the fields become incompatible.
+
+### Building a page
+
+1. Find the closest template. Start from its renderer, styling and test. Record a missing use case before adding a variant.
+2. Use the shared [values](tokens.json). Include [base styles](public/style.css) after the generated variables, then the component styles. Keep the reading surface white. Reserve the dark surface for media. The contact panel and share fallback use the same temporary sheet treatment. Use a rule between reading sections and leave permanent text on the page.
+3. For a link, provide its address first. For a button or a labeled field, import [the controls](src/design/controls.mjs) and include [controls.css](public/controls.css). Input must have an associated label and useful error text. See the [contrast checker](public/reference.js) for validation and recovery. These controls stay in the guide until a product use calls for them.
+4. For a component with an interaction, keep a useful fallback. The reference has live examples of the navigation, contact sheet and a single entry. Check the states below, then run the release checks.
+
+| State | What the reader should experience |
+| --- | --- |
+| Rest, hover and press | Use ink at rest. Limit hover to a fine pointer. Use the red accent during a press. |
+| Focus | A visible outline follows keyboard order. Closing a dialog restores the opener. |
+| Disabled and pending | Explain what is missing. Keep a stable label, announce slow work and prevent a second submission. |
+| Success | Confirm the actual result, in text as well as with the appropriate icon. |
+| Empty and failed | Preserve the input. Say what happened and give a recovery action. The icon search, contrast field and manual copy path cover these cases. |
+| Cancelled | Leave the original view and clipboard intact. |
+
+### Keeping the guide and site in step
+
+Run `npm run check --prefix design-system` from the project root after installing site and guide dependencies. This runs the guide, publishing and film tests, then checks a temporary website build for token parity, layout landmarks, local links, image alternatives and Markdown. It leaves tracked pages alone. Use the [hands-on checks](http://127.0.0.1:4174/design/reference/#checks) for keyboard, touch, zoom, focus, disabled scripts and reduced motion. The checkboxes are local to the page. The website still has its own release build.
+
+Keep proposed treatments visibly separate. A reusable pattern can be ready while a specific image, piece of writing or publication remains undecided. Record changes with the reason and a test in Git. Keep the examples in [reference.mjs](src/design/reference.mjs) in sync with the component or template they demonstrate.
 
 ## Run the guide
 
@@ -45,14 +80,14 @@ The guide builds separately from the website. The [production generator](../scri
 | Reading actions | [Renderer](src/design/entry.mjs), [behavior](public/entry.js) and [styles](public/entry.css) |
 | Guide wording and working examples | [Guide text](content/design.md) and [renderer](src/design/guide.mjs) |
 | Values for CSS and automation | [JSON tokens](tokens.json) and [CSS generator](src/design/tokens.mjs) |
-| Mobile navigation | [Destinations](src/design/navigation.mjs), [styles](public/navigation.css) and [comparison links](public/navigation.js) |
+| Navigation | [Destinations](src/design/navigation.mjs), [styles](public/navigation.css) and [comparison links](public/navigation.js) |
 | Icon library | [Drawings](src/design/drawings.mjs), [controls and exports](src/design/icons.mjs), [gallery](src/design/gallery.mjs) and [service logos](src/design/brands/) |
 | Diagram reveal | [Markup and Markdown](src/design/study.mjs), [behavior](public/study.js) and [styles](public/study.css) |
 | Contact | [Markup](src/design/contact.mjs), [behavior](public/contact.js) and [published links](../content/profile.md) |
 | Personal films | [Story and direction](../.agents/skills/nik-patel-design/references/films.md), [timed examples](src/design/film-guide.mjs) and [Remotion project](films/README.md) |
 | Identity and motion | [Artwork placement](src/identity.mjs), [kite illustration](public/kite.webp) and [motion](public/kite-motion.js) |
 | Type, layout and feedback | [Shared styles](public/style.css) and [guide styles](public/guide.css) |
-| Checks | [Tests](src/design.test.mjs) |
+| Checks | [Guide](src/design.test.mjs), [component reference](src/reference.test.mjs) and [site checks](src/check.mjs) |
 
 ## Principles
 
@@ -92,6 +127,8 @@ Use the whole illustration as a native disclosure. Its accessible name is “My 
 
 ### Typography
 
+[Compare the three reading treatments](http://127.0.0.1:4174/design/typography/). A uses the current pairing. B changes paragraph type and C changes heading type. These studies leave the homepage name and shared tokens intact.
+
 Set “Nik Patel” in upright Newsreader as selectable text. Keep both words in the same style.
 
 - Homepage name uses weight 455, optical size 66 and letter spacing of −0.048 em.
@@ -116,7 +153,7 @@ On touchscreens use the press state. Limit hover color to devices with a fine po
 
 ### Homepage spacing · approved
 
-Use balanced spacing. Keep the name and introduction close together. Leave the largest gap below the illustration and a smaller break above the links. Each navigation link has a minimum height of 44 px.
+[A · Centered](http://127.0.0.1:4174/design/layout/?view=a) is the homepage layout. Center the skyline, name, introduction and one row of links in that order. Keep reading pages left aligned. Use balanced spacing. Keep the name and introduction close together. Leave the largest gap below the illustration and a smaller break above the links. Each navigation link has a minimum height of 44 px.
 
 Use the default spacing scale of 1. Values come from the home group in [tokens.json](tokens.json).
 
@@ -188,15 +225,15 @@ Watch [A closer look](http://127.0.0.1:4174/design/motion/#study). This 19-secon
 
 **Review.** Check an ordinary phone first. Start only on Play. Pause on Escape or when the document is hidden. Keep the reader in control of scrolling. No automatic loop, full-screen flash or delay before reading. With reduced motion, offer chapter stills and manual seeking only. Without scripts, show the opening image, shot descriptions and source link in the normal page flow. Keep films outside the production build until approved individually.
 
-## Mobile navigation
+## Navigation
 
-[Compare the phone layouts](http://127.0.0.1:4174/design/navigation/). The homepage uses A with Red detail for navigation up to 40rem wide. A single set of links keeps the same order and names at every width.
+[Compare the navigation treatments](http://127.0.0.1:4174/design/navigation/). The homepage uses A with Red detail at every width. A single set of links keeps the same order and names at every width.
 
 - **A · Icons (approved).** The nib, eye, trail and sealed letter lead to Blog, Lens, Pursuits and Contact. Each link has a text name. Keyboard focus, pointer hover and a press reveal that name. One tap opens the destination. Keep the link names in the HTML and Markdown.
-- **B · Labeled.** Keep the same four drawings with a 14 px label beneath each. Consider this when a visitor could mistake the mountains for a travel section.
-- **C · Words.** Use underlined links. Compare readability at 320 and 390 px, keeping the same destinations.
+- **B · Labeled (study only).** Keep the same four drawings with a 14 px label beneath each. Consider this when a visitor could mistake the mountains for a travel section.
+- **C · Words (study only).** Use underlined links. Compare readability at 320 and 390 px, keeping the same destinations.
 
-The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. A container wider than 40 rem shows words. The study stays at phone width for review on a desktop. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
+The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets at least 44 px square. Set `compare: true` only inside the guide. Use `readingDestination` for matching header and footer links. Keep a more specific return destination like Pilot in words. In the public guide the links lead to local examples. Contact opens the email and social panel with a direct page as a fallback.
 
 **Contact and Email.** The editorial envelope has a rising fold and a dot at the seal. It stands for the whole Contact panel. Keep the simpler 24-unit `mail` control inside the panel beside the email address. The square and upward arrow open Share.
 
@@ -206,7 +243,7 @@ The shared [component](src/design/navigation.mjs) uses 32 px drawings in targets
 
 ![Editorial drawings, controls and service links with red details](drawings.svg)
 
-**Placement.** Use the four drawings for mobile navigation. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
+**Placement.** Use the four drawings for navigation at every width. Keep section titles in words. A drawing earns a place if readers can use it to find a subject faster. A camera can help someone scan for Photography. An eye may add very little to “Through my lens”. Leave the text visible and keep artwork out of copied Markdown.
 
 | Family | Drawing rules | Example sizes |
 | --- | --- | --- |
@@ -349,14 +386,16 @@ Keep **Contact** last on the homepage and beside Copy Markdown on reading pages.
 | Clipboard access fails | Select the address and offer manual copying. Hide the copy control when the browser has no clipboard support. |
 | Press Escape, use Close or click outside | Return focus to the control that opened the panel. |
 
-The [site profile](../content/profile.md) supplies each destination once. The panel, examples and standalone page read those same links. Links and the visible address work without JavaScript. An unfamiliar service keeps a text label until a mark is available.
+The [site profile](../content/profile.md) supplies each destination once. The panel, examples and standalone page read those same links. On the standalone page keep one clear link to the address and profiles in plain text. Some hosts mask the HTML address until JavaScript runs. Verify the actual link and its response on the public host. Only show Copy Markdown when the browser offers clipboard access. An unfamiliar service keeps a text label until a mark is available.
 
 ## Reading actions
 
 Use separate **Share** and **Copy Markdown** controls at the end of each entry title. Align both with the first line. Each 18 px symbol sits in its own 44 × 44 px target. Keep the title selectable and give each control an accessible name that includes the title. Reveal the action on hover or keyboard focus.
 
-- **Share** opens the platform share sheet with the original address. An essay has its own URL. A Lens entry or pursuit has a stable fragment on its collection page. If sharing is unavailable, offer Copy link and Email. Respect cancellation and let Escape return focus. The Link drawing represents a connection. The smaller Share control signals sending the entry.
+- **Share** opens the platform share sheet with the original address. An essay has its own URL. Share a dedicated page when one exists. Other entries keep a stable fragment on the collection page. If sharing is unavailable, offer Copy link and Email. Respect cancellation and let Escape return focus. The Link drawing represents a connection. The smaller Share control signals sending the entry.
 - **Copy Markdown** copies the full essay or the individual title and body directly. Show a check and announce success after the write. If copying fails, select the source for manual copying. If the source fails to load, offer the Markdown link. Without scripts, both controls are links. The footer still covers the whole page.
+
+On a standalone essay, pursuit or film, put one pair of actions in the footer after the work. Share the page that is open and copy its own Markdown. On an essay the signature stays with the writing. In a collection the actions remain beside each entry title. A pursuit with its own summary uses that summary on the dedicated page and introduces the film beside its player.
 
 ### Entry drawings · approved
 
@@ -452,6 +491,34 @@ Start the next paragraph when the focus changes. In Work the explanation gives w
 Nik chose [ending C for The blue loop](content/design.md#callback-endings). He named the story after the detail the second AI never mentioned. That choice shows what he valued in Lumen’s drawing.
 
 Start by asking what mattered to Nik. If a detail from the opening now answers that question, bring it back and stop there. Keep the claim as narrow as the evidence. The description tells us what the second AI mentioned. Whether it could recognize the loop is an open question.
+
+## Link previews
+
+A friend who opens a link should recognize what drew them to it. [See the three examples](http://127.0.0.1:4174/design/reader/#link).
+
+| Destination | Image | Why |
+| --- | --- | --- |
+| Pilot | The ink plane with the red propeller | It stands for flying across many trips. |
+| Three clicks | The plane banking at night | This is the flight in the film. Leave the runway dark. |
+| The blue loop | Lumen’s sixth strawberry sketch | The reader can spot the loop above the leaves. |
+
+Choose by destination every time, even when two links start on the same page. Give each independently shareable work a canonical path. A fragment can scroll to a section but shares the parent page’s metadata. Keep the old anchors working. Use the [publishing guide](../PERSONAL-SITE.md#link-previews) for artwork and verification.
+
+## Reader studies
+
+[From a shared link to the last line](http://127.0.0.1:4174/design/reader/) follows a reader into and out of *The blue loop*. The last two choices are proposals. The site keeps the current comparison and signed ending. The guide stays unsigned.
+
+| Decision | A | B | Suggested starting point |
+| --- | --- | --- | --- |
+| Close-up | Let the reader study the still | Offer a closer view on request | A when the discovery is the point. B for details that are difficult to read at phone size. |
+| After the signature | Finish with the reading tools | Add one destination | B when the destination offers something new, such as Lumen’s latest painting. Otherwise choose A. |
+
+### Release checks
+
+1. Verify the source, credit, original images and names against the approved material. Keep remaining proposals in the guide. Run the checks in [PERSONAL-SITE.md](../PERSONAL-SITE.md#maintenance-and-deployment).
+2. Read the result on a narrow phone and a wide screen. Check keyboard focus, touch targets, wrapping, reduced motion and the no-script path. Cancel Share. Deny clipboard access and follow the manual alternative.
+3. Open each article, compare its HTML and portable Markdown, then verify the discovery files. Read a real link from outside the site. Check both the public response and the rendered page for host changes to email links or static files.
+4. After an authorized release, verify the public homepage, destinations, deep links, assets and legal pages. Include any failure or unfinished choice in the handoff.
 
 ## Publishing and maintenance
 

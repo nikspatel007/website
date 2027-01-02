@@ -1,0 +1,71 @@
+/* Keep the column width steady when jumping to a section before the first paint. */
+:root{scrollbar-gutter:stable}
+.reference{width:min(61rem,100% - 2 * var(--page-gutter));margin:auto;padding-block:clamp(1.4rem,5vw,3.25rem) 3rem;font:425 1.0625rem/1.55 var(--sans);letter-spacing:-.012em}
+.reference :is(header,footer,.jump,.buttons,.nav-demo nav){display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(.85rem,3vw,1.75rem)}
+.reference :is(header,footer){justify-content:space-between;color:var(--muted);font-size:1rem}
+.reference :is(header,footer,.jump,.recipe) a,.reference summary{display:inline-flex;align-items:center;min-height:var(--target)}
+.reference h1{font-size:clamp(2.75rem,7vw,4.4rem);letter-spacing:-.051em;margin:2.2rem 0 .55rem;text-wrap:balance}
+.reference .jump{font-size:1rem}
+.reference>.jump{margin-bottom:1.25rem}
+.reference>section{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);gap:1.5rem 2rem;border-top:1px solid var(--rule);padding:clamp(2rem,4vw,3.4rem) 0;scroll-margin-top:.5rem}
+.reference>section>h2{font-size:clamp(1.85rem,3vw,2.2rem);font-weight:455;letter-spacing:-.035em}
+.reference h3{font-size:1.06rem;line-height:1.5;font-weight:590;letter-spacing:-.012em;margin:2rem 0 .5rem}
+.reference h3:first-child{margin-top:0}
+.reference p{color:var(--text);max-width:55ch;text-wrap:pretty}
+.reference .nav-demo{margin:1.5rem 0 2rem}
+.nav-demo nav a{display:inline-flex;align-items:center;min-height:var(--target);font-size:1rem;font-weight:505}
+.reference .reading{padding:0;width:auto;max-width:var(--measure);margin-inline:0}
+.reference .reading article{margin:1.25rem 0 .7rem;padding:1.6rem 0 1.25rem;border-block:1px solid var(--rule)}
+.reference .reading .subject{margin-bottom:.75rem}
+.reference summary{cursor:pointer;list-style:none;gap:.7rem;font:500 1rem/1.4 var(--sans)}
+.reference summary::-webkit-details-marker{display:none}
+.reference summary::after{content:"+";color:var(--muted);font-size:1.12rem}
+.reference details[open]>summary::after{content:"−"}
+.reference .more{margin:1rem 0}
+.reference dl{margin:.5rem 0 1.5rem}
+.reference dl>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.25rem 1rem;border-bottom:1px solid var(--rule);padding:.78rem 0;font-size:1rem}
+.reference dt{font-weight:550}
+.reference dd{margin:0;color:var(--text)}
+.reference .type{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:baseline;padding:1rem 0;font-size:1.65rem;letter-spacing:-.04em}
+.reference .type small{display:block;margin-top:.5rem;color:var(--muted);font:425 .95rem/1.4 var(--sans);letter-spacing:-.01em}
+.reference .type span:first-child{font:var(--name-weight) 2.5rem/1.06 var(--serif);letter-spacing:var(--name-tracking)}
+.reference ul{max-width:32rem;padding:0;margin:1rem 0}
+.reference li{display:grid;grid-template-columns:minmax(8rem,1fr) 4rem 5rem;align-items:center;gap:.5rem;list-style:none;min-height:2.7rem;font-size:1rem}
+.reference .gaps i{background:var(--ink);height:.425rem}
+.reference li small{font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.reference .pairs li{grid-template-columns:3rem 1fr auto;padding:.5rem 0}
+.reference .pairs li>span:first-child{display:grid;place-items:center;width:var(--target);height:var(--target);font:455 1.4rem var(--serif);border-radius:4px;box-shadow:inset 0 0 0 1px var(--rule)}
+.reference .pairs span small{display:block;text-align:left}
+.reference .colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:1rem;max-width:31rem;margin:1.25rem 0 1rem}
+.reference .field small:empty{display:none}
+.reference .buttons{gap:.7rem}
+.reference output{display:block;min-height:1.5rem;font-size:1rem;margin:.8rem 0}
+.reference section .jump{margin-top:1.1rem}
+.reference .recipe{border-bottom:1px solid var(--rule)}
+.reference .recipe:first-child{margin-top:-.65rem}
+.reference .recipe summary{display:flex;min-height:3.5rem;font:455 1.4rem/1.25 var(--serif);letter-spacing:-.032em}
+.reference .recipe .icon{width:1.75rem;height:1.75rem;flex:none}
+.reference .recipe summary::after{margin-left:auto;font-family:var(--sans)}
+.reference .recipe :is(a,p){margin:0 0 .5rem 2.45rem;font-size:1rem}
+.reference [data-checks] label{display:flex;align-items:flex-start;min-height:var(--target);gap:.85rem;padding:.86rem 0;font-size:1rem;max-width:55ch;cursor:pointer}
+.reference [data-checks] input{flex:none;accent-color:var(--ink);width:1.15rem;height:1.15rem;margin:.18rem 0 0}
+.reference footer{padding-top:1rem;border-top:1px solid var(--rule)}
+@media(hover:hover) and (pointer:fine){.reference summary:hover{color:var(--interaction)}}
+@media(max-width:51rem){
+  .reference>section{grid-template-columns:minmax(0,1fr)}
+  .reference .reading{padding:0}
+  .reference .reading .drawing{position:static}
+}
+@media(max-width:32rem){
+  .reference dl>div{grid-template-columns:1fr}
+  .reference .jump{column-gap:1rem}
+  .reference .nav-demo nav{gap:0}
+  .reference .type{gap:1rem 1.25rem}
+  .reference .type span:first-child{font-size:2rem}
+  .reference .type span+span{font-size:1.35rem}
+  .reference li{grid-template-columns:1fr 3rem 4rem}
+}
+@media(max-width:24rem){
+  .reference>nav.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start}
+}
+@media print{.reference form,.reference>nav,.reference footer,.reference .entry-tools{display:none}}

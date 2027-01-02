@@ -6,11 +6,15 @@ One handwritten mark, one accent, one moving element. The kite catches the breez
 
 <!-- specimen type -->
 
+[Compare the reading styles](/design/typography/) with the same passage from *The blue loop*.
+
 <!-- specimen colors -->
 
 In the signed edition, the handwritten name forms part of the kite string. The mark also closes each essay. This guide uses the unsigned illustration.
 
 <!-- specimen specs -->
+
+[Explore the component library](/design/library/), [try the contrast checker](/design/reference/#foundations) or [find a page template](/design/reference/#templates).
 
 Keep the name and introduction close. Leave a larger gap below the illustration. The breeze repeats at irregular intervals of 20 to 40 seconds.
 
@@ -93,9 +97,9 @@ Keep one detail recognizable across two moments. Choose the pair by what changes
 
 [Compare navigation layouts](/design/navigation/)
 
-The homepage shows four drawings on phones and words on wider screens. A red line trails the pen, a red dot sits in the eye, a red path crosses the mountains and a red seal closes the envelope. Press or focus an icon to see its name. One tap opens its destination.
+Center the skyline, name, introduction and navigation in a single column. [Layout A](/design/layout/) shows the approved order. Use the same four drawings at every width and on matching navigation links inside stories. A red line trails the pen, a red dot sits in the eye, a red path crosses the mountains and a red seal closes the envelope. Hover, press or focus an icon to see its name. One tap opens its destination.
 
-Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. The [full contact page](/contact/) works without JavaScript.
+Choose Contact to try the panel. Tab stays inside it. Escape closes it and returns focus. Without JavaScript, Contact opens the [full contact page](/contact/). Its plain text link shows the address even if the host masks it in HTML.
 
 Keep the email address visible. Show LinkedIn, X and GitHub as icons alone on every screen. Reveal each name on hover or keyboard focus and keep it available to screen readers.
 
@@ -109,7 +113,9 @@ Copying the email address shows a check and announces “Email address copied”
 
 [Compare three heading layouts](/design/reading/)
 
-Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. Keep section titles in type. Pair an entry with its subject drawing when one fits. Leave a clear left edge for the text.
+[Link previews](/design/reader/#link) show what opens. Pilot uses the plane drawing. *Three clicks* uses a frame from the night flight. *The blue loop* uses the strawberry from Sketch 6. The site keeps the full sketch and the signed ending. A [close-up](/design/reader/#detail) and a [link after the signature](/design/reader/#ending) are optional studies under review.
+
+Share opens the device’s share sheet or offers a link and email. Copy takes the entry’s Markdown in one tap. In a collection, place the actions beside each title. On an essay, pursuit or film page, put them together at the end. Keep section titles in type. Pair an entry with its subject drawing when one fits. Leave a clear left edge for the text.
 
 ### Blog
 
@@ -244,6 +250,8 @@ Write in the first person. Give the reader a decision, a detail or an experience
 ### Accessibility
 
 Test with a keyboard and at phone width. Keep focus visible, give every icon control a name, and honor reduced motion preferences. The picture still opens My roots when the kite stays still.
+
+[Run through the release checks](/design/reference/#checks)
 
 ### How changes ship
 

@@ -82,8 +82,9 @@ export function enableEntryTools(list,sheet){
   if(!list||!sheet?.showModal)return
   const open=sheetController(sheet)
   let active=0
-  for(const row of list.querySelectorAll('.single-entry')){
-    const title=row.querySelector('h2').textContent
+  // A pursuit and a film inside it each own their Share and Copy targets.
+  for(const row of list.querySelectorAll('.entry-tools')){
+    const title=row.dataset.title
     const status=row.querySelector('.entry-status')
     for(const anchor of row.querySelectorAll('[data-action]')){
       const share=anchor.dataset.action==='share'
@@ -128,7 +129,7 @@ export function enableEntryTools(list,sheet){
 }
 
 if(typeof document!=='undefined'){
-  enableEntryTools(document.querySelector('.reading-list'),document.querySelector('.entry-sheet'))
+  enableEntryTools(document.querySelector('.reading-list, .page-actions'),document.querySelector('.entry-sheet'))
   const picker=document.querySelector('.mark-study')
   if(picker){
     const url=new URL(location.href)

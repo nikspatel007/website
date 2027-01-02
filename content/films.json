@@ -1,6 +1,8 @@
 {
   "flying": {
     "title": "Three clicks",
+    "story": "three-clicks",
+    "topicDescription": "I’m a private pilot.",
     "credit": "Illustrated film",
     "seconds": 21.5,
     "href": "/films/three-clicks.mp4",

@@ -1,32 +1,43 @@
-/* Render the same four links at every width. Text is the fallback without container queries. */
-.destinations{container:destinations / inline-size}
-.destinations nav .icon{display:none}
+/* Every destination keeps one named link across all widths and input methods. */
 .home:has(.roots[open]) .destinations{display:none}
-@container destinations (max-width:40rem){
-  .destinations nav{--nav-detail:var(--interaction);width:min(100% - 2rem,19rem);margin-inline:auto;justify-content:space-between;gap:0;min-height:4rem}
-  .destinations nav a{min-width:var(--target);min-height:var(--target);justify-content:center;position:relative}
-  .destinations:not(:has([value="words"]:checked)) nav a{
-    flex-direction:column;flex:1 0 var(--target);gap:.32rem;padding:.25rem 0;
-    text-decoration:none;font-size:var(--nav-label);letter-spacing:-.01em;font-weight:480;line-height:1.25
-  }
-  .destinations:not(:has([value="words"]:checked)) nav .icon{
-    display:block;width:var(--nav-drawing);height:var(--nav-drawing);color:var(--nav-ink,inherit)
-  }
-  .destinations:not(:has([value="words"]:checked)) nav [data-detail]{color:var(--nav-detail,inherit)}
-  .destinations:where(:not(:has([value="labels"]:checked,[value="words"]:checked))) nav span{
-    position:absolute;top:calc(50% + 1.65rem);opacity:0;pointer-events:none
-  }
-  .destinations:has([value="ink"]:checked) nav{--nav-detail:currentColor}
-  .destinations:has([value="lake"]:checked) nav{--nav-ink:var(--lake);--nav-detail:currentColor}
-  .destinations nav a:active,.destinations nav a:focus-visible{--nav-ink:var(--interaction);--nav-detail:var(--interaction);color:var(--interaction);outline-offset:0}
-  .destinations nav a:active span,.destinations nav a:focus-visible span{opacity:1}
-  @media (hover:hover) and (pointer:fine){
-    .destinations nav a:hover{--nav-ink:var(--interaction);--nav-detail:var(--interaction);color:var(--interaction)}
-    .destinations nav a:hover span{opacity:1}
-  }
+.destinations nav{--nav-detail:var(--interaction);display:flex;flex-wrap:wrap;align-items:center;width:min(100% - 2rem,19rem);margin-inline:auto;justify-content:space-between;gap:0;min-height:4rem}
+.home .destinations nav,.nav-example .destinations nav,.nav-demo .destinations nav{gap:0}
+.destinations nav a,.reading a.destination{
+  display:inline-flex;align-items:center;justify-content:center;position:relative;
+  min-width:var(--target);min-height:var(--target);flex-direction:column;gap:.32rem;padding:.25rem 0;
+  text-decoration:none;font:480 var(--nav-label)/1.25 var(--sans);letter-spacing:-.01em
+}
+.destinations nav a{flex:1 0 var(--target)}
+.destinations nav .icon,.reading a.destination .icon{
+  display:block;width:var(--nav-drawing);height:var(--nav-drawing);color:var(--nav-ink,inherit)
+}
+/* Leave air between adjacent drawings when the reader enlarges text. */
+.destinations nav .icon{max-width:80%}
+.reading a.destination{color:var(--ink)}
+.destinations nav [data-detail]{color:var(--nav-detail,inherit)}
+.destinations nav span,.reading a.destination span{
+  position:absolute;top:calc(50% + 1.65rem);opacity:0;pointer-events:none;white-space:nowrap
+}
+.reading a.destination span{inset-inline-end:0}
+.destinations nav a:is(:active,:focus-visible),.reading a.destination:is(:active,:focus-visible){
+  --nav-ink:var(--interaction);--nav-detail:var(--interaction);color:var(--interaction);outline-offset:0
+}
+.destinations nav a:is(:active,:focus-visible) span,.reading a.destination:is(:active,:focus-visible) span{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .destinations nav a:hover,.reading a.destination:hover{--nav-ink:var(--interaction);--nav-detail:var(--interaction);color:var(--interaction)}
+  .destinations nav a:hover span,.reading a.destination:hover span{opacity:1}
+}
+@media (forced-colors:active){
+  .destinations nav [data-detail],.reading a.destination [data-detail]{color:inherit}
 }
 
-/* Only the comparison page constrains the home layout and offers switches. */
+/* Alternatives stay in the guide. The website never needs :has() to show icons. */
+.nav-study .destinations:has([value="ink"]:checked) nav{--nav-detail:currentColor}
+.nav-study .destinations:has([value="lake"]:checked) nav{--nav-ink:var(--lake);--nav-detail:currentColor}
+.nav-study .destinations:has([value="labels"]:checked) nav span,
+.nav-study .destinations:has([value="words"]:checked) nav span{position:static;opacity:1;pointer-events:auto}
+.nav-study .destinations:has([value="words"]:checked) nav .icon{display:none}
+.nav-study .destinations:has([value="words"]:checked) nav a{flex:0 0 auto;font-size:1rem;text-decoration:underline;text-underline-offset:.27em}
 .nav-choices{display:none}
 .nav-study .home{width:min(100%,24.375rem);min-width:0;--art-gap:2.4rem;--bio-gap:.3rem;--nav-gap:1.1rem;padding:clamp(1.5rem,5svh,4rem) 0}
 .nav-study .portrait{width:98%;margin-inline:auto}
@@ -34,10 +45,8 @@
 .nav-study .intro h1{font-size:3.25rem}
 .nav-study .intro p{font-size:1.12rem}
 .nav-study .guide-link{display:inline-flex;min-height:var(--target);align-items:center;font-size:.875rem;color:var(--muted)}
-@container destinations (max-width:40rem){
-  @supports selector(:has(input:checked)){
-    .nav-choices{display:grid;gap:.5rem;width:min(100% - 2.5rem,19rem);border-top:1px solid var(--rule);margin:clamp(2.25rem,7svh,4.5rem) auto 0;padding-top:1.2rem;color:var(--muted)}
-  }
+@supports selector(:has(input:checked)){
+  .nav-choices{display:grid;gap:.5rem;width:min(100% - 2.5rem,19rem);border-top:1px solid var(--rule);margin:clamp(2.25rem,7svh,4.5rem) auto 0;padding-top:1.2rem;color:var(--muted)}
 }
 .nav-choices fieldset{display:flex;flex-wrap:wrap;justify-content:space-around;min-width:0;gap:0 .35rem;margin:0;padding:0;border:0}
 .nav-choices legend{margin-inline:auto;color:var(--muted);font-size:.875rem}

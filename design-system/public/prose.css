@@ -1,0 +1,27 @@
+.prose-table,.prose-code,.prose-figure,.prose-contents{margin:var(--entry-gap) 0}
+.prose-figure figcaption,.prose-contents,.prose-notes li,.prose-code>div{font:430 1rem/1.52 var(--sans);color:var(--muted);letter-spacing:-.012em}
+.reading article .prose-figure img{margin:0 auto .8rem}
+.prose-contents summary,.prose-contents a,.prose-code button,.prose-notes a{display:inline-flex;align-items:center;min-height:var(--target);cursor:pointer;text-decoration:underline 1px var(--underline);text-underline-offset:.22em}
+.prose-contents summary:after{content:'+';margin-left:.55em}
+.prose-contents[open] summary:after{content:'−'}
+.prose-contents summary::-webkit-details-marker{display:none}
+.prose-contents nav{display:grid;justify-items:start}
+.prose-contents a{color:var(--ink)}
+.prose-ref{vertical-align:super;font:500 .8em/1 var(--sans);margin-inline-start:.18em}
+.prose-ref a{color:var(--muted)}
+.prose-notes{margin-top:var(--entry-gap);border-top:1px solid var(--rule)}
+.prose-notes li,.prose-ref a,.reading h2{scroll-margin-top:1rem}
+.prose-notes li:target,.prose-ref a:target{outline:2px solid var(--interaction);outline-offset:.25rem}
+.prose-code{background:var(--code-paper);padding-inline:.85rem;min-width:0}
+.prose-code>div{display:flex;align-items:center;gap:0 1em;flex-wrap:wrap;min-height:var(--target)}
+.prose-code button{margin-left:auto;background:none;border:0;font:inherit;color:var(--ink);padding:0}
+.prose-code button[hidden]{display:none}
+.prose-code [role=status]:empty{display:none}
+.reading article .prose-code pre{background:none;border-top:1px solid var(--rule);padding:.85rem 0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:normal}
+.reading article .prose-code code{background:none}
+.prose-table{max-width:100%;overflow-x:auto}
+.reading article .prose-table table{display:table;width:100%;border-collapse:collapse;letter-spacing:-.01em;line-height:1.5}
+.reading article .prose-table :is(td,th){padding:.75rem .65rem .75rem 0;min-width:5rem}
+.prose-table [align=right]{text-align:right!important;font-variant-numeric:tabular-nums}
+.prose-table [align=center]{text-align:center!important}
+@media(hover:hover){.prose-contents summary:hover,.prose-code button:hover{color:var(--interaction)}}

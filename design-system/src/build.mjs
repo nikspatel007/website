@@ -1,3 +1,9 @@
+import {writeReviewAssets} from './design/review.mjs'
+import {writeTypography} from './design/typography.mjs'
+import {writeLayout} from './design/layout.mjs'
+import {writeLibrary} from './design/library.mjs'
+import {writeReference} from './design/reference.mjs'
+import {writeReaderStudy} from './design/reader.mjs'
 import {motionStudy} from './design/motion.mjs'
 import {writeDecisionStudy} from './design/decision.mjs'
 import {contactMarkdown} from './design/profile.mjs'
@@ -6,7 +12,7 @@ import {renderSkyline} from './identity.mjs'
 import {readingList,reviewRoute} from './design/entry.mjs'
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {contactComponent} from './design/contact.mjs'
+import {contactComponent,contactTextLabel} from './design/contact.mjs'
 import {guide, writeAssets} from './design/guide.mjs'
 
 // Never write into the site's production output, even when invoked from its root.
@@ -22,9 +28,12 @@ const system=guide(read('content/design.md'),{details,nav,navMarkdown,decisions}
 
 rmSync('dist',{recursive:true,force:true})
 writeAssets()
+writeReaderStudy()
+writeReference(dialog)
+writeLibrary()
 writeDecisionStudy()
 for (const file of ['decision.css','decision.js']) copyFileSync('public/'+file,'dist/'+file)
-for (const asset of ['film.css','motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
+for (const asset of ['controls.css','reference.css','reference.js','reader.css','film.css','motion-study.css','motion-study.js','navigation.css','navigation.js','entry.js','entry.css','style.css','gallery.js','photography.js','photography.css','study.js','study.css','studies/lens-draft.svg','guide.css','copy.js','contact.js','kite-motion.js','kite.webp']) {
   copyFileSync('public/'+asset,'dist/'+asset)
 }
 copyFileSync('../public/lumen-strawberry.png','dist/lumen-strawberry.png')
@@ -57,7 +66,7 @@ function render(folder,title,body,md) {
     '<header><a class="return" href="/design/">Nik Patel</a>'+
     (isStudy?'<a href="/design/#patterns">Design system</a>':'<a href="index.md">View Markdown</a>')+'</header>',
     '<article>'+body+'</article>',
-    '<footer><a class="copy" aria-live="polite" href="index.md">Markdown</a>',
+    '<footer><a class="copy" aria-live="polite" href="index.md">'+(folder==='contact'?contactTextLabel:'Markdown')+'</a>',
     isGuide||isStudy?'<a href="/contact/">Contact</a>':'<a href="/design/">Design system</a>',
     '</footer></main>', isGuide?dialog:'',
     '<script src="/copy.js" defer></script><script src="/contact.js" type="module"></script>',
@@ -70,11 +79,14 @@ render('design','Design system',system.html,system.md)
 const navDir='dist'+navigationRoute
 mkdirSync(navDir,{recursive:true})
 const guideLinks=links.map(([text,path])=>[text,path.startsWith('#')?'/design/'+path:path])
+writeReviewAssets()
+writeTypography()
+writeLayout(guideLinks,read('../content/profile.md'))
 writeFileSync(navDir+'index.md','# Nik Patel\n\n'+guideLinks.map(([name,path])=>'['+name+']('+path+')').join(' · ')+'\n')
 writeFileSync(navDir+'index.html',[
   '<!doctype html><html lang="en"><head><meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">',
-  '<title>Mobile navigation · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">',
+  '<title>Navigation · Nik Patel</title><link rel="alternate" type="text/markdown" href="index.md">',
   '<link rel="stylesheet" href="/design/tokens.css"><link rel="stylesheet" href="/style.css">',
   '<link rel="stylesheet" href="/navigation.css"></head><body class="landing nav-study">',
   '<main class="home"><div class="portrait">'+renderSkyline()+'</div><div class="intro"><h1>Nik Patel</h1></div>',
