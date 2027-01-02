@@ -1,6 +1,6 @@
 # Nik Patel
 
-I build AI agents at CodeTicks and teach Garba in Chicago.
+I founded and lead CodeTicks, where we put AI agents on the org chart.
 
 ## Now
 
@@ -17,7 +17,7 @@ I'm focused on making AI agents reliable enough to own real responsibilities: du
 
 ## Outside work
 
-I’m a private pilot. I also run, train for strength, teach Garba, take photographs and DJ.
+I’m a private pilot. I also run, train for strength, take photographs and DJ. I founded [Rangtaal](https://nik-patel.com/pursuits/#garba) in Chicago.
 
 ## Background
 
